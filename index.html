@@ -229,9 +229,8 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
         <div class="specs">
           <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 NVMe 2280 · 2 TB max</span></div>
-          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · 2 TB</span></div>
-          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · 2 TB</span></div>
-          <div class="sr"><span class="sr-k">PSU</span><span class="sr-v">180–260W</span></div>
+          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 2 TB</span></div>
+          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 2 TB</span></div>
           <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">K8s control plane</span></div>
         </div>
       </div>
@@ -252,8 +251,9 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
         <div class="specs">
           <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 NVMe 2280 · 4 TB max</span></div>
-          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · 2 TB</span></div>
-          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · 1 TB</span></div>
+          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 2 TB</span></div>
+          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 1 TB</span></div>
+          <div class="sr"><span class="sr-k">Note</span><span class="sr-v warn">2nd bay: 3.5" or 2.5" (shared w/ caddy)</span></div>
           <div class="sr"><span class="sr-k">Role</span><span class="sr-v warn">Backup server only</span></div>
         </div>
       </div>
@@ -274,8 +274,8 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
         <div class="specs">
           <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 NVMe 2280 · 2 TB max</span></div>
-          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · 4 TB</span></div>
-          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · 4 TB</span></div>
+          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 4 TB</span></div>
+          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 4 TB</span></div>
           <div class="sr"><span class="sr-k">PSU</span><span class="sr-v">200W SFF</span></div>
           <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">K8s workers + 1 spare</span></div>
         </div>
@@ -300,8 +300,10 @@ mono{font-family:'JetBrains Mono',monospace}
           <tr><td class="rl">M.2 Type</td><td>PCIe 3.0 x4 NVMe</td><td>PCIe NVMe</td><td>SATA or PCIe NVMe</td></tr>
           <tr><td class="rl">Max NVMe</td><td class="mono">2 TB</td><td class="mono">4 TB</td><td class="mono">2 TB</td></tr>
           <tr class="cat"><td colspan="4">Storage Bays</td></tr>
-          <tr><td class="rl">3.5"</td><td class="mono">1 × 2 TB</td><td class="mono">1 × 2 TB</td><td class="mono">1 × 4 TB</td></tr>
-          <tr><td class="rl">2.5"</td><td class="mono">1 × 2 TB</td><td class="mono">1 × 1 TB</td><td class="mono">1 × 4 TB</td></tr>
+          <tr><td class="rl">Interface</td><td class="mono">SATA 3 (6Gb/s)</td><td class="mono">SATA 3 (6Gb/s)</td><td class="mono">SATA 3 (6Gb/s)</td></tr>
+          <tr><td class="rl">3.5"</td><td class="mono">1 bay · 2 TB</td><td class="mono">1 bay · 2 TB</td><td class="mono">1 bay · 4 TB</td></tr>
+          <tr><td class="rl">2.5"</td><td class="mono">1 bay · 2 TB</td><td class="mono">1 bay · 1 TB (shared caddy)</td><td class="mono">1 bay · 4 TB</td></tr>
+          <tr><td class="rl">Form factor</td><td class="mono">Standard</td><td class="mono">Standard · 2nd bay shared</td><td class="mono">Standard</td></tr>
           <tr class="cat"><td colspan="4">Compatibility</td></tr>
           <tr><td class="rl">Lenovo ↔ Dell</td><td colspan="2" class="mono" style="color:var(--green)">Full RAM + drive swap</td><td class="mono" style="color:var(--green)">Full RAM + drive swap</td></tr>
           <tr><td class="rl">HP ↔ others</td><td class="mono" style="color:var(--red)">RAM different</td><td class="mono" style="color:var(--green)">Drives compatible</td><td class="mono" style="color:var(--green)">Drives compatible</td></tr>
@@ -339,11 +341,15 @@ mono{font-family:'JetBrains Mono',monospace}
         <div class="part">
           <div class="part-head"><span class="part-name">Primary Storage — 3 machines (HDD or SSD)</span><span class="part-price">SSD: ~€94–110 / HDD: ~€145–165 ea</span></div>
           <div class="part-dets">
-            <strong style="color:var(--text)">Option 1 — SATA SSD (faster):</strong><br>
-            <strong>Kingston A400 480 GB</strong> (SA400S37/480G) · Amazon.ie: <a href="https://www.amazon.ie/dp/B01N0TQPQB" target="_blank">€93.57</a> · Alternate.de: <a href="https://www.alternate.de/Kingston/A400-480-GB-SSD/html/product/1351900" target="_blank">€93.90</a><br>
+            <strong style="color:var(--text)">SATA 3 (6Gb/s) required</strong> — all 3 cluster machines use SATA 3. Any standard SATA 3 drive works (backward compatible — SATA 2 drives will work but at slower speeds).<br><br>
+            <strong style="color:var(--text)">Form factor:</strong> 3.5" HDD or 2.5" SSD/HDD. Standard desktop 3.5" (width) and standard 2.5" (7mm SSD / 9.5mm HDD thickness) fit all machines. No special caddy needed for Dell/Lenovo 2.5" bays. HP 2.5" bay requires a caddy (included with the machine).<br><br>
+            <strong style="color:var(--text)">Option 1 — 2.5" SATA SSD (faster):</strong><br>
+            <strong>Kingston A400 480 GB</strong> (SA400S37/480G) · 2.5" SATA 3 · 7mm · 500 MB/s · 3 units<br>
+            Amazon.ie: <a href="https://www.amazon.ie/dp/B01N0TQPQB" target="_blank">€93.57</a> · Alternate.de: <a href="https://www.alternate.de/Kingston/A400-480-GB-SSD/html/product/1351900" target="_blank">€93.90</a><br>
             Total: <strong>3 × ~€94–110 = ~€282–330</strong><br><br>
-            <strong style="color:var(--text)">Option 2 — SATA HDD (more space):</strong><br>
-            <strong>WD Blue 2 TB</strong> (WD20EZBX) · 3.5" SATA · Amazon.de: <a href="https://www.amazon.de/dp/B08VH8R94B" target="_blank">~€165</a> · Amazon.it: <a href="https://www.amazon.it/dp/B08VH8R94B" target="_blank">~€144</a><br>
+            <strong style="color:var(--text)">Option 2 — 3.5" SATA HDD (more space):</strong><br>
+            <strong>WD Blue 2 TB</strong> (WD20EZBX) · 3.5" SATA 3 · 256 MB cache · 3 units<br>
+            Amazon.de: <a href="https://www.amazon.de/dp/B08VH8R94B" target="_blank">~€165</a> · Amazon.it: <a href="https://www.amazon.it/dp/B08VH8R94B" target="_blank">~€144</a><br>
             Total: <strong>3 × ~€145–165 = ~€435–495</strong>
           </div>
         </div>
@@ -352,8 +358,8 @@ mono{font-family:'JetBrains Mono',monospace}
           <div class="part-head"><span class="part-name">HP Backup Server — RAM + Storage</span><span class="part-price">~€419–625</span></div>
           <div class="part-dets">
             <strong>Crucial 32 GB (2×16 GB) DDR4-3200 CL22</strong> (CT2K16G4DFRA32A) · Amazon.ie: <a href="https://www.amazon.ie/dp/B08C4LXXCJ" target="_blank">€291.69</a><br>
-            <strong>Crucial P3 500 GB NVMe</strong> · ~€65–90<br>
-            <strong>Primary drive:</strong> SSD (~€94–110) or HDD (~€145–165) — your choice
+            <strong>Crucial P3 500 GB NVMe</strong> (M.2 2280) · ~€65–90<br>
+            <strong>Primary drive:</strong> SATA 3 (6Gb/s) — 2.5" SSD (~€94–110, needs caddy for HP bay) or 3.5" HDD (~€145–165, fits direct)
           </div>
         </div>
 
@@ -712,13 +718,14 @@ mono{font-family:'JetBrains Mono',monospace}
           <li><span>Restic or BorgBackup for file backups</span><span class="n-price">free</span></li>
           <li><span>kubectl for K8s config exports</span><span class="n-price">free</span></li>
           <li><span>Cron jobs for scheduled backups</span><span class="n-price">free</span></li>
-          <li><span>Offsite: rclone to cloud (optional)</span><span class="n-price">free</span></li>
+          <li><span>SATA 3 (6Gb/s) drive — 3.5" fits directly, 2.5" needs caddy</span><span class="n-price">note</span></li>
         </ul>
       </div>
     </div>
 
     <div class="note g" style="margin-top:1rem">
-      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200) + 500 GB NVMe boot + primary storage (SSD or HDD). See the Shop page for pricing. ~€419–625 total.
+      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200) + 500 GB NVMe boot + primary storage.<br>
+      SATA 3 (6Gb/s) — same interface as all other machines. Standard 3.5" HDD fits directly in the HP bay; 2.5" SSD/HDD requires the included caddy adapter. ~€419–625 total.
     </div>
 
     <div class="note a">
@@ -745,15 +752,16 @@ mono{font-family:'JetBrains Mono',monospace}
         <ul>
           <li>🔗 <strong>PSREF:</strong> <a href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">psref.lenovo.com</a></li>
           <li>🔗 <strong>Spec PDF:</strong> <a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">ThinkCentre_M720_Tower_Spec.PDF</a></li>
-          <li class="v">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" + 1× 2.5" bay</li>
+          <li class="v">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" + 1× 2.5" bay · <strong>SATA 3 (6Gb/s)</strong></li>
         </ul>
       </div>
       <div class="src-block">
         <h3>HP ProDesk 295 G6 Microtower</h3>
         <ul>
           <li>🔗 <strong>HP Support:</strong> <a href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com</a></li>
+          <li>🔗 <strong>QuickSpecs PDF:</strong> <a href="https://gzhls.at/blob/ldb/4/d/4/f/fa8651af8eff95817879c59d2d0a86521b42.pdf" target="_blank">HP 295 G6 MT datasheet</a></li>
           <li>🔗 <strong>Kingston Compatibility:</strong> <a href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com</a></li>
-          <li class="v">Verified: DDR4-3200 UDIMM, 2 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" + 1× 2.5" bay</li>
+          <li class="v">Verified: DDR4-3200 UDIMM, 2 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" + 1× 2.5" (shared caddy) bay · <strong>SATA 3</strong> (QuickSpecs: "SATA3 - 3.5" or 2.5" HDDs")</li>
         </ul>
       </div>
       <div class="src-block">
@@ -762,7 +770,8 @@ mono{font-family:'JetBrains Mono',monospace}
           <li>🔗 <strong>Memory:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/memory" target="_blank">dell.com — Memory</a></li>
           <li>🔗 <strong>Storage:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage" target="_blank">dell.com — Storage</a></li>
           <li>🔗 <strong>System Specs:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">dell.com — System Specs</a></li>
-          <li class="v">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 SATA/NVMe · 1× 3.5" + 1× 2.5" bay · 200W PSU</li>
+          <li>🔗 <strong>Spec Sheet PDF:</strong> <a href="https://downloads.dell.com/topicspdf/optiplex-5060-desktop_Specifications2_en-us.pdf" target="_blank">Dell specifications PDF</a></li>
+          <li class="v">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 SATA/NVMe · 1× 3.5" + 1× 2.5" bay · <strong>SATA 3 (6Gb/s)</strong> (manual: "2 x SATA Gen 3 for 2.5-inch or 3.5-inch HDD/SSD") · 200W PSU</li>
         </ul>
       </div>
       <div class="src-block">

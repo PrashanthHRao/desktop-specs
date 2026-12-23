@@ -3,777 +3,812 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Desktop Specs Comparison &amp; Upgrade Guide — 5 Machines</title>
+<title>Home Lab — Specs, Upgrades &amp; Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --purple:#a78bfa; --pink:#f472b6; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  .hero { text-align:center; padding:2rem 1rem 1.5rem; background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%); border-bottom:1px solid var(--border); }
-  .hero h1 { font-size:1.6rem; font-weight:700; background:linear-gradient(135deg,var(--accent),var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.2rem; }
-  .hero p { color:var(--muted); font-size:.9rem; max-width:700px; margin:0 auto; }
-  .container { max-width:1200px; margin:0 auto; padding:1.5rem 1rem; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1.25rem; margin-bottom:1.5rem; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; }
-  .card-header { display:flex; align-items:center; gap:.6rem; margin-bottom:.75rem; padding-bottom:.6rem; border-bottom:1px solid var(--border); }
-  .badge { display:inline-block; padding:.2rem .6rem; border-radius:999px; font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
-  .badge-lenovo { background:#1e3a5f; color:#60a5fa; }
-  .badge-hp { background:#1a3a2a; color:#4ade80; }
-  .badge-dell { background:#3a1a1a; color:#f87171; }
-  .badge-buy { background:#3b1a4a; color:var(--purple); }
-  .card-header h2 { font-size:1.1rem; font-weight:600; }
-  .card-header .model { color:var(--muted); font-size:.78rem; }
-  .section-title { display:block; margin-top:.7rem; margin-bottom:.25rem; padding:.25rem .6rem; background:rgba(56,189,248,.08); border-left:3px solid var(--accent); border-radius:0 6px 6px 0; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); }
-  .specs-table { width:100%; border-collapse:collapse; }
-  .specs-table td { padding:.4rem .4rem; border-bottom:1px solid var(--border); font-size:.82rem; vertical-align:top; }
-  .specs-table tr:last-child td { border-bottom:none; }
-  .specs-table .label { color:var(--muted); font-weight:500; white-space:nowrap; width:38%; padding-top:.45rem; }
-  .specs-table .value { color:var(--text); }
-  .highlight { color:var(--accent); font-weight:600; }
-  .green { color:var(--green); }
-  .amber { color:var(--amber); }
-  .red { color:var(--red); }
-  .purple { color:var(--purple); }
-  .strike { text-decoration: line-through; color: var(--muted); }
-  .tag { display:inline-block; padding:.12rem .4rem; border-radius:4px; font-size:.68rem; font-weight:600; margin:.08rem; }
-  .tag-slot { background:rgba(56,189,248,.15); color:var(--accent); }
-  .tag-max { background:rgba(34,197,94,.15); color:var(--green); }
-  .tag-used { background:rgba(239,68,68,.15); color:var(--red); }
-  .tag-free { background:rgba(34,197,94,.15); color:var(--green); }
-  .tag-buy { background:rgba(167,139,250,.15); color:var(--purple); }
-  .comparison { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-top:1.5rem; overflow-x:auto; }
-  .comparison h2 { font-size:1.3rem; margin-bottom:.75rem; text-align:center; }
-  .comp-table { width:100%; border-collapse:collapse; min-width:700px; }
-  .comp-table th { text-align:left; padding:.6rem; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); border-bottom:2px solid var(--border); }
-  .comp-table td { padding:.6rem; border-bottom:1px solid var(--border); font-size:.82rem; text-align:center; }
-  .comp-table tr:last-child td { border-bottom:none; }
-  .comp-table .row-label { text-align:left; font-weight:600; color:var(--muted); background:rgba(56,189,248,.03); }
-  .comp-table .cat-row td { background:rgba(56,189,248,.05); font-weight:700; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); padding:.35rem .6rem; }
-  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
-  @media(max-width:700px){ .grid-2{grid-template-columns:1fr} }
-  .note { background:var(--card); border-left:3px solid var(--amber); padding:.6rem .8rem; margin:.7rem 0; border-radius:0 8px 8px 0; font-size:.8rem; color:var(--amber); }
-  .note-green { border-left-color:var(--green); color:var(--green); background:rgba(34,197,94,.05); }
-  .note-purple { border-left-color:var(--purple); color:var(--purple); background:rgba(167,139,250,.05); }
-  .price { font-size:1.1rem; font-weight:700; color:var(--green); }
-  .price-total { font-size:1.3rem; font-weight:800; color:var(--green); }
-  .summary-box { background:linear-gradient(135deg, rgba(167,139,250,.08), rgba(34,197,94,.08)); border:1px solid var(--border); border-radius:12px; padding:1rem; text-align:center; }
-  .summary-box h3 { font-size:1rem; color:var(--purple); margin-bottom:.4rem; }
-  .currency-toggle { display:flex; justify-content:center; gap:.5rem; margin:1rem 0; }
-  .currency-btn { padding:.4rem 1rem; border:1px solid var(--border); border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; font-size:.85rem; font-weight:600; transition:all .2s; }
-  .currency-btn:hover { border-color:var(--accent); color:var(--accent); }
-  .currency-btn.active { background:var(--accent); color:var(--bg); border-color:var(--accent); }
-  .tab-row { display:flex; justify-content:center; gap:.5rem; margin:1rem 0; flex-wrap:wrap; }
-  .tab-btn { padding:.4rem 1.2rem; border:1px solid var(--border); border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; font-size:.85rem; font-weight:600; transition:all .2s; }
-  .tab-btn:hover { border-color:var(--purple); color:var(--purple); }
-  .tab-btn.active { background:var(--purple); color:var(--bg); border-color:var(--purple); }
-  .tab-content { display:none; }
-  .tab-content.active { display:block; }
-  a.buy-link { color:var(--accent); text-decoration:none; font-size:.8rem; }
-  a.buy-link:hover { text-decoration:underline; color:var(--green); }
-  .compat-grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:.5rem 0; }
-  .compat-item { display:flex; align-items:center; gap:.4rem; font-size:.82rem; padding:.4rem .6rem; background:rgba(34,197,94,.05); border-radius:6px; border:1px solid rgba(34,197,94,.15); }
-  .compat-item.no { background:rgba(239,68,68,.05); border-color:rgba(239,68,68,.15); }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fafaf8;--card:#fff;--border:#e8e8e4;--text:#1a1a1a;--muted:#8a8a86;--green:#15803d;--red:#dc2626;--amber:#b45309;--blue:#1d4ed8;--purple:#7c3aed;--surface:#f3f3ef;--radius:6px}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+mono{font-family:'JetBrains Mono',monospace}
+
+/* TOP BAR */
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;height:52px}
+.top h1{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.top .nav{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+.top .nav a{font-size:11px;font-weight:500;padding:4px 10px;border-radius:4px;color:var(--muted)}
+.top .nav a:hover{background:var(--surface);color:var(--text);text-decoration:none}
+.top .nav a.active{background:var(--text);color:#fff}
+
+/* PAGES */
+.page{display:none}.page.on{display:block}
+
+/* LAYOUT */
+.shell{max-width:1260px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+/* SECTION HEADERS */
+.section{margin-bottom:3rem}
+.section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.5rem}
+.section h2{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:1.25rem}
+.section h3{font-size:16px;font-weight:700;margin-bottom:.75rem;margin-top:1.25rem}
+.section h4{font-size:13px;font-weight:600;margin-bottom:.5rem;margin-top:1rem}
+
+/* MACHINE CARDS */
+.machines{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
+.mc{background:var(--card);padding:1.5rem}
+.mc-head{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.mc-brand{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:2px;line-height:1.6}
+.mc.lenovo .mc-brand{background:#dbeafe;color:#1d4ed8}
+.mc.hp .mc-brand{background:#dcfce7;color:#15803d}
+.mc.dell .mc-brand{background:#fee2e2;color:#dc2626}
+.mc.hp-excl .mc-head{opacity:.45}
+.mc.hp-excl .specs{opacity:.45}
+.mc.hp-excl .ram-block{opacity:.45}
+.mc.hp-excl .mc-foot{opacity:.45}
+.mc-name{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.mc-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+
+/* RAM BAR */
+.ram-block{margin-bottom:1rem}
+.ram-label{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.ram-bar{height:6px;background:var(--surface);border-radius:3px;overflow:hidden}
+.ram-fill{height:100%;border-radius:3px;transition:width .3s}
+.ram-fill.ok{background:#22c55e}.ram-fill.warn{background:#f59e0b}.ram-fill.bad{background:#ef4444}
+.ram-values{display:flex;justify-content:space-between;font-size:10px;margin-top:4px}
+.ram-values .curr{font-weight:700}.ram-values .mx{color:var(--muted)}
+
+/* SPEC ROWS */
+.specs{display:flex;flex-direction:column;gap:0}
+.sr{display:grid;grid-template-columns:72px 1fr;padding:5px 0;border-bottom:1px solid var(--surface);font-size:12px;align-items:baseline}
+.sr:last-child{border-bottom:none}
+.sr-k{color:var(--muted);font-weight:500}
+.sr-v{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400}
+.sr-v.ok{color:var(--green)}.sr-v.warn{color:var(--amber)}.sr-v.bad{color:var(--red)}.sr-v.hl{color:var(--blue)}
+
+/* FOOTER PRICE */
+.mc-foot{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline}
+.mc-foot .ft-label{font-size:10px;color:var(--muted);font-weight:500}
+.mc-foot .ft-price{font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--green)}
+
+/* COMPARISON TABLE */
+.comp{width:100%;border-collapse:collapse}
+.comp th{text-align:left;padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--border)}
+.comp td{padding:8px 12px;font-size:12px;border-bottom:1px solid var(--surface);vertical-align:top}
+.comp .cat td{background:var(--surface);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:5px 12px}
+.comp .rl{font-weight:600;color:var(--muted);white-space:nowrap}
+.comp .mono{font-family:'JetBrains Mono',monospace;font-size:11px}
+
+/* COMPAT GRID */
+.compat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem;margin-top:.75rem}
+.ci{display:flex;align-items:center;gap:.4rem;padding:.5rem .7rem;border-radius:4px;font-size:12px;font-weight:500}
+.ci.y{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--green)}
+.ci.n{background:#fef2f2;border:1px solid #fecaca;color:var(--red)}
+.ci .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.ci.y .dot{background:#22c55e}.ci.n .dot{background:#ef4444}
+
+/* NOTE */
+.note{padding:.75rem 1rem;border-radius:var(--radius);font-size:12px;margin:.75rem 0;line-height:1.6}
+.note.g{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.note.a{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.note.b{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.note.p{background:#f5f3ff;border:1px solid #ddd6fe;color:#5b21b6}
+
+/* TABS */
+.tabs{display:flex;gap:.25rem;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:4px;font-size:11px;font-weight:600;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);transition:all .15s}
+.tab:hover{border-color:var(--muted);color:var(--text)}
+.tab.on{background:var(--text);color:#fff;border-color:var(--text)}
+.tc{display:none}.tc.on{display:block}
+
+/* PARTS */
+.parts{display:grid;gap:.5rem}
+.part{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem}
+.part-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem}
+.part-name{font-size:13px;font-weight:700}
+.part-price{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--green)}
+.part-dets{font-size:11px;color:var(--muted);line-height:1.6}
+.part-dets a{font-family:'JetBrains Mono',monospace;font-size:10px}
+
+/* COST TABLE */
+.cost{width:100%;border-collapse:collapse}
+.cost th{text-align:left;padding:8px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--border)}
+.cost td{padding:8px 12px;font-size:12px;border-bottom:1px solid var(--surface)}
+.cost .total td{font-weight:800;border-top:2px solid var(--green);font-size:13px}
+.cost .total td:last-child{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:15px}
+
+/* NAS SECTION */
+.nas-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:.75rem}
+.nas-card{background:var(--card);padding:1.25rem}
+.nas-card h3{font-size:14px;font-weight:800;margin-bottom:.25rem}
+.nas-card .nas-sub{font-size:10px;color:var(--muted);margin-bottom:.75rem}
+.nas-list{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.nas-list li{font-size:11px;padding:3px 0;border-bottom:1px solid var(--surface);display:flex;justify-content:space-between}
+.nas-list li:last-child{border-bottom:none}
+.nas-list .n-price{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--green);font-size:11px}
+.nas-total{margin-top:.75rem;padding-top:.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+
+/* SOURCES */
+.sources{display:grid;gap:1rem}
+.src-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem}
+.src-block h3{font-size:12px;font-weight:700;margin-bottom:.5rem}
+.src-block ul{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.src-block li{font-size:11px;line-height:1.5}
+.src-block li strong{color:var(--text)}
+.src-block li a{font-size:10px;font-family:'JetBrains Mono',monospace}
+.src-block .v{color:var(--muted);font-size:10px;margin-top:.35rem;padding-top:.35rem;border-top:1px solid var(--surface)}
+
+/* ARCHITECTURE */
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:.75rem}
+.arch-card{background:var(--card);padding:1.25rem}
+.arch-card h3{font-size:14px;font-weight:800;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.arch-card h3 .badge{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:2px}
+.arch-card h3 .badge.green{background:#dcfce7;color:#15803d}
+.arch-card h3 .badge.blue{background:#dbeafe;color:#1d4ed8}
+.arch-card h3 .badge.purple{background:#ede9fe;color:#7c3aed}
+.arch-card h3 .badge.amber{background:#fef3c7;color:#b45309}
+.arch-card p{font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:.75rem}
+.arch-card ul{list-style:none;display:flex;flex-direction:column;gap:.25rem}
+.arch-card li{font-size:11px;padding:2px 0;font-family:'JetBrains Mono',monospace}
+.arch-card li .label{font-family:'Inter',sans-serif;color:var(--muted);font-weight:400}
+
+/* ARCH DIAGRAM */
+.arch-diag{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1rem 0}
+.arch-diag h3{font-size:13px;font-weight:700;margin-bottom:1rem}
+.layer{border:1px solid var(--border);border-radius:4px;padding:8px 12px;margin-bottom:6px;font-size:11px}
+.layer-head{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.layer-items{display:flex;gap:6px;flex-wrap:wrap}
+.layer-item{padding:3px 8px;border-radius:3px;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:500}
+.layer-item.ctl{background:#dbeafe;color:#1d4ed8}
+.layer-item.wrk{background:#dcfce7;color:#15803d}
+.layer-item.svc{background:#fef3c7;color:#b45309}
+.layer-item.bkp{background:#f3f3ef;color:var(--muted)}
+.layer.phy{background:#f5f3ff;border-color:#ddd6fe}.layer.phy .layer-head{color:#7c3aed}
+.layer.hyp{background:#eff6ff;border-color:#bfdbfe}.layer.hyp .layer-head{color:#1e40af}
+.layer.k8s{background:#f0fdf4;border-color:#bbf7d0}.layer.k8s .layer-head{color:#15803d}
+.layer.app{background:#fffbeb;border-color:#fde68a}.layer.app .layer-head{color:#b45309}
+.layer.net{background:#fff;border-color:var(--border)}.layer.net .layer-head{color:var(--muted)}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:.5rem}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;display:grid;grid-template-columns:32px 1fr;gap:.75rem;align-items:start}
+.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.step-num.s1{background:#1d4ed8}.step-num.s2{background:#7c3aed}.step-num.s3{background:#15803d}.step-num.s4{background:#b45309}.step-num.s5{background:#dc2626}
+.step-content h4{font-size:13px;font-weight:700;margin-bottom:.25rem}
+.step-content p{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:900px){.machines{grid-template-columns:1fr}.nas-grid{grid-template-columns:1fr}.arch-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{text-align:center;padding:2rem 1rem 1.5rem;font-size:10px;color:var(--muted);border-top:1px solid var(--border);margin-top:3rem}
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <h1>Desktop Specs Comparison &amp; Upgrade Guide</h1>
-  <p>3-Machine Comparison · Upgrade Plan for 5 Machines (1× Lenovo, 3× Dell, 1× HP) · Prices in EUR &amp; INR</p>
+<!-- TOP BAR -->
+<div class="top">
+  <h1>HOMELAB</h1>
+  <div class="nav">
+    <a href="#" class="active" onclick="showPage('specs',this)">Specs</a>
+    <a href="#" onclick="showPage('shop',this)">Shop</a>
+    <a href="#" onclick="showPage('arch',this)">Architecture</a>
+    <a href="#" onclick="showPage('hp',this)">HP Backup</a>
+    <a href="#" onclick="showPage('sources',this)">Sources</a>
+  </div>
 </div>
 
-<div class="container">
+<div class="shell">
 
-  <!-- ═══════════════════════════════════════════════════════ -->
-  <!--                     PART 1: MACHINE CARDS             -->
-  <!-- ═══════════════════════════════════════════════════════ -->
+<!-- ═══════════════ PAGE 1: SPECS ═══════════════ -->
+<div class="page on" id="specs">
 
-  <div class="cards">
+  <div class="section">
+    <div class="section-label">Fleet Overview</div>
+    <h2>3 Models · 5 Machines · 3 in Cluster</h2>
+    <div class="note g" style="margin-bottom:1rem">
+      <strong>Home Lab cluster:</strong> 1× Lenovo M720 Tower + 2× Dell 5060 SFF run Proxmox VE + Kubernetes (3-node HA). The 3rd Dell sits outside the cluster for now. HP ProDesk 295 G6 is excluded from the cluster — reserved as backup server.
+    </div>
 
-    <!-- ─── LENOVO M720 TOWER ─── -->
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <span class="badge badge-lenovo">Lenovo</span>
-          <h2>ThinkCentre M720 Tower</h2>
-          <div class="model">Type 10ST · i7-8th Gen · Model: 004EUK · S/N: PC14GBM8</div>
+    <div class="machines">
+
+      <!-- LENOVO M720 TOWER — IN CLUSTER -->
+      <div class="mc lenovo">
+        <div class="mc-head">
+          <span class="mc-brand">Lenovo</span>
+          <div>
+            <div class="mc-name">ThinkCentre M720 Tower</div>
+            <div class="mc-sub">i7-8th Gen · Type 10ST · 004EUK</div>
+          </div>
+        </div>
+        <div class="ram-block">
+          <div class="ram-label"><span>RAM</span><span>24 / 64 GB</span></div>
+          <div class="ram-bar"><div class="ram-fill ok" style="width:37.5%"></div></div>
+          <div class="ram-values"><span class="curr">24 GB (3×8)</span><span class="mx">DDR4-2666 · 4 slots</span></div>
+        </div>
+        <div class="specs">
+          <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 NVMe 2280 · 2 TB max</span></div>
+          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · 2 TB</span></div>
+          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · 2 TB</span></div>
+          <div class="sr"><span class="sr-k">PSU</span><span class="sr-v">180–260W</span></div>
+          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">K8s control plane</span></div>
         </div>
       </div>
 
-      <span class="section-title">Memory (RAM)</span>
-      <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value"><span class="highlight">DDR4 UDIMM 2666 MHz</span></td></tr>
-        <tr><td class="label">Slots</td><td class="value"><span class="tag tag-slot">4 × DIMM</span> dual-channel</td></tr>
-        <tr><td class="label">Installed</td><td class="value"><span class="tag tag-used">3 × 8 GB</span> = <strong>24 GB</strong></td></tr>
-        <tr><td class="label">Free Slots</td><td class="value"><span class="tag tag-free">1 free</span></td></tr>
-        <tr><td class="label">Max RAM</td><td class="value"><span class="tag tag-max">64 GB</span> (4 × 16 GB)</td></tr>
-      </table>
-
-      <span class="section-title">Boot Drive (M.2)</span>
-      <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value"><span class="green">M.2 2280 PCIe 3.0 x4 NVMe</span></td></tr>
-        <tr><td class="label">Slots</td><td class="value"><span class="tag tag-slot">1 × M.2 2280</span></td></tr>
-        <tr><td class="label">Max Supported</td><td class="value"><span class="tag tag-max">2 TB NVMe</span></td></tr>
-      </table>
-
-      <span class="section-title">Primary Storage (3.5")</span>
-      <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 3.5" HDD bay</span> (SATA 6 Gb/s)</td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">2 TB</span> (7200 RPM, per Lenovo PSREF)</td></tr>
-      </table>
-
-      <span class="section-title">Secondary Storage (2.5")</span>
-      <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 2.5" bay</span> (optional, SATA 6 Gb/s)</td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">2 TB SSD / 1 TB HDD</span></td></tr>
-      </table>
-
-      <table class="specs-table">
-        <tr><td class="label">Total Drives</td><td class="value">3 — 1× M.2 NVMe + 1× 3.5" + 1× 2.5" SATA</td></tr>
-        <tr><td class="label">PSU</td><td class="value">180W / 210W / 260W (configurable)</td></tr>
-        <tr><td class="label">Expansion</td><td class="value">1× PCIe x16 + 2× PCIe x1</td></tr>
-      </table>
-    </div>
-
-    <!-- ─── HP 295 G6 MT ─── -->
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <span class="badge badge-hp">HP</span>
-          <h2>ProDesk 295 G6 Microtower</h2>
-          <div class="model">AMD Ryzen 5 4600G · S/N: 4CE211BPRH</div>
+      <!-- HP 295 G6 MT — EXCLUDED -->
+      <div class="mc hp hp-excl">
+        <div class="mc-head">
+          <span class="mc-brand">HP</span>
+          <div>
+            <div class="mc-name">ProDesk 295 G6 Microtower</div>
+            <div class="mc-sub">Ryzen 5 4600G · S/N: 4CE211BPRH</div>
+          </div>
+        </div>
+        <div class="ram-block">
+          <div class="ram-label"><span>RAM</span><span>8 / 64 GB</span></div>
+          <div class="ram-bar"><div class="ram-fill bad" style="width:12.5%"></div></div>
+          <div class="ram-values"><span class="curr">8 GB (1×8)</span><span class="mx">DDR4-3200 · 2 slots</span></div>
+        </div>
+        <div class="specs">
+          <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 NVMe 2280 · 4 TB max</span></div>
+          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · 2 TB</span></div>
+          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · 1 TB</span></div>
+          <div class="sr"><span class="sr-k">Role</span><span class="sr-v warn">Backup server only</span></div>
         </div>
       </div>
 
-      <span class="section-title">Memory (RAM)</span>
-      <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value"><span class="highlight">DDR4 UDIMM 3200 MHz</span></td></tr>
-        <tr><td class="label">Slots</td><td class="value"><span class="tag tag-slot">2 × DIMM</span></td></tr>
-        <tr><td class="label">Installed</td><td class="value"><span class="tag tag-used">1 × 8 GB</span> = <strong>8 GB</strong></td></tr>
-        <tr><td class="label">Free Slots</td><td class="value"><span class="tag tag-free">1 free</span></td></tr>
-        <tr><td class="label">Max RAM</td><td class="value"><span class="tag tag-max">64 GB</span> (2 × 32 GB)</td></tr>
-      </table>
-
-      <span class="section-title">Boot Drive (M.2)</span>
-      <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value"><span class="green">M.2 2280 PCIe NVMe</span></td></tr>
-        <tr><td class="label">Slots</td><td class="value"><span class="tag tag-slot">1 × M.2 2280</span></td></tr>
-        <tr><td class="label">Max Supported</td><td class="value"><span class="tag tag-max">4 TB NVMe</span></td></tr>
-      </table>
-
-      <span class="section-title">Primary Storage (3.5")</span>
-      <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 3.5" bay</span></td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">2 TB</span></td></tr>
-      </table>
-
-      <span class="section-title">Secondary Storage (2.5")</span>
-      <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 2.5" bay</span></td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">1 TB SSD</span></td></tr>
-      </table>
-
-      <table class="specs-table">
-        <tr><td class="label">Total Drives</td><td class="value">3 — 1× M.2 + 1× 3.5" + 1× 2.5"</td></tr>
-        <tr><td class="label">Expansion</td><td class="value">1× PCIe x16 + 2× PCIe x1</td></tr>
-      </table>
-    </div>
-
-    <!-- ─── DELL 5060 SFF ─── -->
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <span class="badge badge-dell">Dell</span>
-          <h2>OptiPlex 5060 SFF</h2>
-          <div class="model">Intel Core i5-8th Gen · Service Tag: 5JQCHZ2</div>
+      <!-- DELL 5060 SFF — IN CLUSTER ×3 -->
+      <div class="mc dell">
+        <div class="mc-head">
+          <span class="mc-brand">Dell ×3</span>
+          <div>
+            <div class="mc-name">OptiPlex 5060 SFF</div>
+            <div class="mc-sub">i5-8th Gen · 5JQCHZ2 + 2 more</div>
+          </div>
+        </div>
+        <div class="ram-block">
+          <div class="ram-label"><span>RAM</span><span>16 / 64 GB</span></div>
+          <div class="ram-bar"><div class="ram-fill ok" style="width:25%"></div></div>
+          <div class="ram-values"><span class="curr">16 GB (2×8)</span><span class="mx">DDR4-2666 · 4 slots</span></div>
+        </div>
+        <div class="specs">
+          <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 NVMe 2280 · 2 TB max</span></div>
+          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · 4 TB</span></div>
+          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · 4 TB</span></div>
+          <div class="sr"><span class="sr-k">PSU</span><span class="sr-v">200W SFF</span></div>
+          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">K8s workers + 1 spare</span></div>
         </div>
       </div>
 
-      <span class="section-title">Memory (RAM)</span>
-      <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value"><span class="highlight">DDR4 UDIMM 2666 MHz</span></td></tr>
-        <tr><td class="label">Slots</td><td class="value"><span class="tag tag-slot">4 × UDIMM</span> dual-channel</td></tr>
-        <tr><td class="label">Installed</td><td class="value"><span class="tag tag-used">2 × 8 GB</span> = <strong>16 GB</strong></td></tr>
-        <tr><td class="label">Free Slots</td><td class="value"><span class="tag tag-free">2 free</span></td></tr>
-        <tr><td class="label">Max RAM</td><td class="value"><span class="tag tag-max">64 GB</span> (4 × 16 GB)</td></tr>
-      </table>
-
-      <span class="section-title">Boot Drive (M.2)</span>
-      <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value"><span class="green">M.2 2280 — SATA or PCIe NVMe</span></td></tr>
-        <tr><td class="label">Slots</td><td class="value"><span class="tag tag-slot">1 × M.2 2280</span></td></tr>
-        <tr><td class="label">Max Supported</td><td class="value"><span class="tag tag-max">2 TB NVMe</span></td></tr>
-      </table>
-
-      <span class="section-title">Primary Storage (3.5")</span>
-      <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 3.5" bay</span></td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">4 TB</span></td></tr>
-      </table>
-
-      <span class="section-title">Secondary Storage (2.5")</span>
-      <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 2.5" bay</span></td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">4 TB</span></td></tr>
-      </table>
-
-      <table class="specs-table">
-        <tr><td class="label">Total Drives</td><td class="value">3 — 1× M.2 + 1× 3.5" + 1× 2.5"</td></tr>
-        <tr><td class="label">PSU</td><td class="value">200W (internal SFF)</td></tr>
-      </table>
     </div>
-
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════ -->
-  <!--              PART 2: SIDE-BY-SIDE COMPARISON           -->
-  <!-- ═══════════════════════════════════════════════════════ -->
-
-  <div class="comparison">
+  <!-- COMPARISON TABLE -->
+  <div class="section">
+    <div class="section-label">Specifications</div>
     <h2>Side-by-Side Comparison</h2>
-    <table class="comp-table">
-      <thead>
-        <tr>
-          <th style="text-align:left">Specification</th>
-          <th>Lenovo M720 Tower</th>
-          <th>HP 295 G6 MT</th>
-          <th>Dell 5060 SFF</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="cat-row"><td colspan="4">Memory</td></tr>
-        <tr>
-          <td class="row-label">RAM Type</td>
-          <td>DDR4-2666 UDIMM</td>
-          <td><strong class="green">DDR4-3200 UDIMM</strong></td>
-          <td>DDR4-2666 UDIMM</td>
-        </tr>
-        <tr>
-          <td class="row-label">RAM Slots</td>
-          <td><span class="tag tag-slot">4</span></td>
-          <td><span class="tag tag-slot">2</span></td>
-          <td><span class="tag tag-slot">4</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Installed</td>
-          <td>3 × 8 GB = <strong>24 GB</strong></td>
-          <td>1 × 8 GB = <strong class="red">8 GB</strong></td>
-          <td>2 × 8 GB = <strong>16 GB</strong></td>
-        </tr>
-        <tr>
-          <td class="row-label">Free Slots</td>
-          <td><span class="tag tag-free">1</span></td>
-          <td><span class="tag tag-free">1</span></td>
-          <td><span class="tag tag-free">2</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Max RAM</td>
-          <td><span class="tag tag-max">64 GB</span></td>
-          <td><span class="tag tag-max">64 GB</span></td>
-          <td><span class="tag tag-max">64 GB</span></td>
-        </tr>
-        <tr class="cat-row"><td colspan="4">Boot Drive (M.2 NVMe)</td></tr>
-        <tr>
-          <td class="row-label">M.2 Interface</td>
-          <td>PCIe 3.0 x4 NVMe</td>
-          <td>PCIe NVMe</td>
-          <td>SATA or PCIe NVMe</td>
-        </tr>
-        <tr>
-          <td class="row-label">Max NVMe Size</td>
-          <td><span class="tag tag-max">2 TB</span></td>
-          <td><span class="tag tag-max">4 TB</span></td>
-          <td><span class="tag tag-max">2 TB</span></td>
-        </tr>
-        <tr class="cat-row"><td colspan="4">Primary Storage (3.5")</td></tr>
-        <tr>
-          <td class="row-label">3.5" Bays</td>
-          <td><span class="tag tag-slot">1</span></td>
-          <td><span class="tag tag-slot">1</span></td>
-          <td><span class="tag tag-slot">1</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">3.5" Max</td>
-          <td><span class="tag tag-max">2 TB</span></td>
-          <td><span class="tag tag-max">2 TB</span></td>
-          <td><span class="tag tag-max">4 TB</span></td>
-        </tr>
-        <tr class="cat-row"><td colspan="4">Secondary Storage (2.5")</td></tr>
-        <tr>
-          <td class="row-label">2.5" Bays</td>
-          <td><span class="tag tag-slot">1 (optional)</span></td>
-          <td><span class="tag tag-slot">1</span></td>
-          <td><span class="tag tag-slot">1</span></td>
-        </tr>
-        <tr class="cat-row"><td colspan="4">Other</td></tr>
-        <tr>
-          <td class="row-label">PSU</td>
-          <td>180–260W</td>
-          <td>—</td>
-          <td>200W</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════ -->
-  <!--              PART 3: COMPATIBILITY & SWAP INFO         -->
-  <!-- ═══════════════════════════════════════════════════════ -->
-
-  <div class="comparison">
-    <h2>Component Compatibility — Swap Guide</h2>
-
-    <div class="note note-green">
-      <strong>Lenovo M720 Tower and Dell 5060 SFF use identical component types:</strong>
-      same RAM (DDR4-2666 UDIMM 288-pin), same M.2 NVMe (2280), same SATA (6 Gb/s).
-      All storage and RAM is <strong>freely interchangeable</strong> between these two machines.
-      If you get more Lenovo units and don't want Dell, you can redistribute all components.
-    </div>
-
-    <div style="margin:1rem 0">
-      <span class="section-title">Lenovo M720 Tower ↔ Dell 5060 SFF</span>
-      <div class="compat-grid">
-        <div class="compat-item"><strong class="green">RAM</strong> — DDR4-2666 UDIMM · identical</div>
-        <div class="compat-item"><strong class="green">M.2 NVMe</strong> — 2280 PCIe · identical</div>
-        <div class="compat-item"><strong class="green">2.5" SATA SSD</strong> — SATA 6 Gb/s · identical</div>
-        <div class="compat-item"><strong class="green">3.5" HDD</strong> — SATA 6 Gb/s · identical</div>
-        <div class="compat-item"><strong class="green">OS Drives</strong> — SATA & NVMe are platform-agnostic · boot from either</div>
-        <div class="compat-item"><strong class="green">Data</strong> — full data compatibility</div>
-      </div>
-    </div>
-
-    <div>
-      <span class="section-title" style="color:var(--amber);border-left-color:var(--amber)">HP 295 G6 MT (Different)</span>
-      <div class="compat-grid">
-        <div class="compat-item no"><strong class="red">RAM</strong> — DDR4-3200 (vs 2666) · won't work in Lenovo/Dell</div>
-        <div class="compat-item"><strong class="green">M.2 NVMe</strong> — 2280 PCIe · compatible with all</div>
-        <div class="compat-item"><strong class="green">2.5" SATA SSD</strong> — SATA 6 Gb/s · compatible with all</div>
-        <div class="compat-item"><strong class="green">3.5" HDD</strong> — SATA 6 Gb/s · compatible with all</div>
-      </div>
-    </div>
-
-    <div class="note" style="margin-top:1rem">
-      <strong>Key Takeaway:</strong> Lenovo &amp; Dell are fully interchangeable for RAM + all storage. HP's RAM is different (faster speed), but HP's drives work everywhere.
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
+      <table class="comp">
+        <thead><tr><th>Specification</th><th>Lenovo M720 Tower</th><th>HP 295 G6 MT</th><th>Dell 5060 SFF</th></tr></thead>
+        <tbody>
+          <tr class="cat"><td colspan="4">Memory</td></tr>
+          <tr><td class="rl">RAM Type</td><td class="mono">DDR4-2666 UDIMM</td><td class="mono"><strong style="color:var(--amber)">DDR4-3200 UDIMM</strong></td><td class="mono">DDR4-2666 UDIMM</td></tr>
+          <tr><td class="rl">Installed</td><td>3×8 = <strong>24 GB</strong></td><td>1×8 = <strong style="color:var(--red)">8 GB</strong></td><td>2×8 = <strong>16 GB</strong></td></tr>
+          <tr><td class="rl">Slots / Max</td><td>4 / 64 GB</td><td>2 / 64 GB</td><td>4 / 64 GB</td></tr>
+          <tr class="cat"><td colspan="4">Boot Drive</td></tr>
+          <tr><td class="rl">M.2 Type</td><td>PCIe 3.0 x4 NVMe</td><td>PCIe NVMe</td><td>SATA or PCIe NVMe</td></tr>
+          <tr><td class="rl">Max NVMe</td><td class="mono">2 TB</td><td class="mono">4 TB</td><td class="mono">2 TB</td></tr>
+          <tr class="cat"><td colspan="4">Storage Bays</td></tr>
+          <tr><td class="rl">3.5"</td><td class="mono">1 × 2 TB</td><td class="mono">1 × 2 TB</td><td class="mono">1 × 4 TB</td></tr>
+          <tr><td class="rl">2.5"</td><td class="mono">1 × 2 TB</td><td class="mono">1 × 1 TB</td><td class="mono">1 × 4 TB</td></tr>
+          <tr class="cat"><td colspan="4">Compatibility</td></tr>
+          <tr><td class="rl">Lenovo ↔ Dell</td><td colspan="2" class="mono" style="color:var(--green)">Full RAM + drive swap</td><td class="mono" style="color:var(--green)">Full RAM + drive swap</td></tr>
+          <tr><td class="rl">HP ↔ others</td><td class="mono" style="color:var(--red)">RAM different</td><td class="mono" style="color:var(--green)">Drives compatible</td><td class="mono" style="color:var(--green)">Drives compatible</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════ -->
-  <!--              PART 4: SHOPPING LIST                     -->
-  <!-- ═══════════════════════════════════════════════════════ -->
+</div>
 
-  <div class="card" style="margin-top:1.5rem">
-    <div class="card-header">
-      <div>
-        <span class="badge badge-buy">Shopping</span>
-        <h2>Parts &amp; Prices — EU (Ireland) / India</h2>
-        <div class="model">Prices from Amazon.ie, Amazon.de, MicroAid.ie, Item.ie, Amazon.in · Dec 2026 · confirm at checkout</div>
+<!-- ═══════════════ PAGE 2: SHOP ═══════════════ -->
+<div class="page" id="shop">
+
+  <div class="section">
+    <div class="section-label">Parts &amp; Prices</div>
+    <h2>Shopping List</h2>
+    <div class="tabs" id="shop-tabs">
+      <button class="tab on" onclick="showShop('eu')">EU / Ireland (EUR)</button>
+      <button class="tab" onclick="showShop('in')">India (INR)</button>
+    </div>
+
+    <!-- EU TAB -->
+    <div id="shop-eu" class="tc on">
+      <div class="parts">
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">500 GB NVMe Boot — 3 machines (cluster)</span><span class="part-price">~€65–90 ea</span></div>
+          <div class="part-dets">
+            <strong>Crucial P3 500 GB</strong> (CT500P3SSD8) · Gen3 · 3,500 MB/s · 3 units<br>
+            Amazon.ie: <a href="https://www.amazon.ie/dp/B0B25LQQPC" target="_blank">check price</a> · Amazon.de: <a href="https://www.amazon.de/dp/B0B25LQQPC" target="_blank">check price</a><br>
+            Total: <strong>3 × ~€65–90 = ~€195–270</strong>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">Primary Storage — 3 machines (HDD or SSD)</span><span class="part-price">SSD: ~€94–110 / HDD: ~€145–165 ea</span></div>
+          <div class="part-dets">
+            <strong style="color:var(--text)">Option 1 — SATA SSD (faster):</strong><br>
+            <strong>Kingston A400 480 GB</strong> (SA400S37/480G) · Amazon.ie: <a href="https://www.amazon.ie/dp/B01N0TQPQB" target="_blank">€93.57</a> · Alternate.de: <a href="https://www.alternate.de/Kingston/A400-480-GB-SSD/html/product/1351900" target="_blank">€93.90</a><br>
+            Total: <strong>3 × ~€94–110 = ~€282–330</strong><br><br>
+            <strong style="color:var(--text)">Option 2 — SATA HDD (more space):</strong><br>
+            <strong>WD Blue 2 TB</strong> (WD20EZBX) · 3.5" SATA · Amazon.de: <a href="https://www.amazon.de/dp/B08VH8R94B" target="_blank">~€165</a> · Amazon.it: <a href="https://www.amazon.it/dp/B08VH8R94B" target="_blank">~€144</a><br>
+            Total: <strong>3 × ~€145–165 = ~€435–495</strong>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP Backup Server — RAM + Storage</span><span class="part-price">~€419–625</span></div>
+          <div class="part-dets">
+            <strong>Crucial 32 GB (2×16 GB) DDR4-3200 CL22</strong> (CT2K16G4DFRA32A) · Amazon.ie: <a href="https://www.amazon.ie/dp/B08C4LXXCJ" target="_blank">€291.69</a><br>
+            <strong>Crucial P3 500 GB NVMe</strong> · ~€65–90<br>
+            <strong>Primary drive:</strong> SSD (~€94–110) or HDD (~€145–165) — your choice
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">Networking — Switch + LAN cables</span><span class="part-price">~€22–40 + ~€7–10</span></div>
+          <div class="part-dets">
+            <strong style="color:var(--text)">8-Port Gigabit Switch:</strong> TP-Link TL-SG108 · Unmanaged<br>
+            Amazon.ie: <a href="https://www.amazon.ie/dp/B0F8V7DXG8" target="_blank">~€40</a> · expert.ie: <a href="https://item.ie/p/tp-link-8-port-desktop-gigabit-switch-38152" target="_blank">~€22</a><br><br>
+            <strong style="color:var(--text)">LAN Cables (Cat5e 2m, 5-pack):</strong> Amazon.ie: <a href="https://www.amazon.ie/dp/B078VXCMGT" target="_blank">~€9.63</a> · Crothers.ie: <a href="https://crothers.ie/product/haydon-marketing-rj45-cat5e-patch-lead-5-pack-2m-red/" target="_blank">~€6.44</a>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">Power Cables — IEC C13</span><span class="part-price">~€6–9 ea</span></div>
+          <div class="part-dets">
+            IEC C13 power cables · 1.5–2m · LINDY 2m: <a href="https://www.amazon.ie/s?k=lindy+c13+power+cable" target="_blank">~€6.22</a> · C2G 2m: <a href="https://www.amazon.ie/s?k=c2g+c13+power+cable" target="_blank">~€5.97</a><br>
+            Need: 3 for cluster PCs + 1 for switch = 4 total (~€24–36) · HP gets its own if needed
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <div class="tab-row">
-      <button class="tab-btn active" onclick="showTab('eu')">EU / Ireland (EUR)</button>
-      <button class="tab-btn" onclick="showTab('in')">India (INR)</button>
-    </div>
+    <!-- INR TAB -->
+    <div id="shop-in" class="tc">
+      <div class="parts">
 
-    <!-- EU PRICES TAB -->
-    <div id="tab-eu" class="tab-content active">
+        <div class="part">
+          <div class="part-head"><span class="part-name">500 GB NVMe Boot — 3 machines</span><span class="part-price">~₹3,000–4,000 ea</span></div>
+          <div class="part-dets"><strong>Crucial P3 500 GB</strong> · 3 units · Amazon.in: search "Crucial P3 500GB"<br>Total: <strong>~₹9–12K</strong></div>
+        </div>
 
-      <span class="section-title">RAM — Lenovo/Dell (DDR4-2666) — 32 GB Kit (2×16 GB)</span>
-      <table class="specs-table">
-        <tr>
-          <td class="label">Best Value</td>
-          <td class="value">
-            <strong>Crucial 32 GB (2×16 GB) DDR4-2666 CL19</strong> (CT2K16G4DFRA266)<br>
-            <span class="price">~ €155 – €310</span><br>
-            <small class="muted">
-              Saturn (DE): <a class="buy-link" href="https://www.saturn.de/de/product/_crucial-32gb-kit-2x-16gb-2666-mt-s-2608259.html" target="_blank">€154.99</a> · 
-              Amazon.ie: <a class="buy-link" href="https://www.amazon.ie/dp/B08C4VGJL3" target="_blank">€309.44</a><br>
-              HardwareWelt: <a class="buy-link" href="https://hardwarewelt.com/en/product/crucial-32gb-kit-ddr4-2666-cl16-ct2k16g4dfd8266" target="_blank">€241</a>
-            </small>
-          </td>
-        </tr>
-      </table>
+        <div class="part">
+          <div class="part-head"><span class="part-name">Primary Storage — 3 machines (HDD or SSD)</span><span class="part-price">SSD: ~₹2.8–3.5K / HDD: ~₹3.5–4.5K ea</span></div>
+          <div class="part-dets">
+            <strong style="color:var(--text)">SSD:</strong> Kingston A400 480 GB · <strong>~₹8.4–10.5K</strong><br>
+            <strong style="color:var(--text)">HDD:</strong> WD Blue 2 TB · <strong>~₹10.5–13.5K</strong>
+          </div>
+        </div>
 
-      <span class="section-title">RAM — HP Only (DDR4-3200) — 32 GB Kit (2×16 GB)</span>
-      <table class="specs-table">
-        <tr>
-          <td class="label">Budget</td>
-          <td class="value">
-            <strong>Crucial 32 GB (2×16 GB) DDR4-3200 CL22</strong> (CT2K16G4DFRA32A)<br>
-            <span class="price">~ €260 – €370</span><br>
-            <small class="muted">
-              Amazon.ie: <a class="buy-link" href="https://www.amazon.ie/dp/B08C4LXXCJ" target="_blank">€291.69</a> (import) · 
-              Idealoo (DE): <a class="buy-link" href="https://www.idealo.de/preisvergleich/OffersOfProduct/200565710_-32gb-kit-ddr4-3200-cl22-ct2k16g4dfra32a-crucial.html" target="_blank">€325</a><br>
-              Beat-It (NL): <a class="buy-link" href="https://www.beat-it.nl/micron-cp2k16g4dfra32a" target="_blank">€287</a> · 
-              Amazon.ie Pro: <a class="buy-link" href="https://www.amazon.ie/dp/B0C29R9LNL" target="_blank">€370</a>
-            </small>
-          </td>
-        </tr>
-      </table>
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP Backup — RAM + Storage</span><span class="part-price">~₹13–18K</span></div>
+          <div class="part-dets">RAM 32 GB DDR4-3200: ~₹7–9K · NVMe 500 GB: ~₹3–4K · Primary: ~₹2.8–4.5K</div>
+        </div>
 
-      <span class="section-title">Boot Drive — 500 GB M.2 2280 NVMe SSD</span>
-      <table class="specs-table">
-        <tr>
-          <td class="label">Best Value</td>
-          <td class="value">
-            <strong>Crucial P3 500 GB NVMe Gen3 M.2 2280</strong> (CT500P3SSD8) · 3,500 MB/s<br>
-            <span class="price">~ €65 – €90</span><br>
-            <small class="muted">
-              eBay.ie: <a class="buy-link" href="https://www.ebay.ie/itm/880224371560" target="_blank">~€89</a> · 
-              Amazon.ie: <a class="buy-link" href="https://www.amazon.ie/dp/B0B25LQQPC" target="_blank">check price</a> · 
-              Amazon.de: <a class="buy-link" href="https://www.amazon.de/dp/B0B25LQQPC" target="_blank">check price</a>
-            </small>
-          </td>
-        </tr>
-        <tr>
-          <td class="label">Faster (Gen4)</td>
-          <td class="value">
-            <strong>Crucial P310 500 GB NVMe Gen4 M.2 2280</strong> · 6,600 MB/s<br>
-            <span class="price">~ €100 – €135</span><br>
-            <small class="muted">
-              Amazon.ie: <a class="buy-link" href="https://www.amazon.ie/dp/B0DC8K6KQD" target="_blank">€99.99</a> · 
-              <a class="buy-link" href="https://www.amazon.ie/dp/B0DM8RW2TK" target="_blank">€145</a>
-            </small>
-          </td>
-        </tr>
-      </table>
+        <div class="part">
+          <div class="part-head"><span class="part-name">Networking + Power Cables</span><span class="part-price">~₹3–4.8K</span></div>
+          <div class="part-dets">Switch TP-Link TL-SG108: ~₹1,200–1,800 · LAN cables 5-pack: ~₹300–500 · Power cables (×4): ~₹600–1,000</div>
+        </div>
 
-      <span class="section-title">Primary Storage — Option A: HDD</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>WD Blue 2 TB 3.5" HDD 5400 RPM</strong> (WD20EARZ / WD20EZAZ)<br>
-            <span class="price">~ €149 – €180</span><br>
-            <small class="muted">
-              MicroAid.ie: <a class="buy-link" href="https://www.microaid.ie/product/14418/wd_blue_wd20ezbx__hard_drive__2_tb__internal__3_5%22__sata_6gbs__7200_rpm__buffer:_256_mb" target="_blank">€149.82</a> · 
-              Item.ie: <a class="buy-link" href="https://item.ie/p/western-digital-wd-blue-wd20earz-hard-drive-2-tb-internal-3-5-sata-6gb-s-5400-rp-55732" target="_blank">€155</a> · 
-              Amazon.ie: <a class="buy-link" href="https://www.amazon.ie/dp/B00D8170NS" target="_blank">€180.87</a>
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <span class="section-title">Primary Storage — Option B: SATA SSD (Recommended)</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>Kingston A400 480 GB 2.5" SATA SSD</strong> (SA400S37/480G) · 500 MB/s<br>
-            <span class="price">~ €90 – €96</span><br>
-            <small class="muted">
-              Amazon.ie: <a class="buy-link" href="https://www.amazon.ie/dp/B01N0TQPQB" target="_blank">€93.57</a> · 
-              Alternate (DE): <a class="buy-link" href="https://www.alternate.de/Kingston/A400-480-GB-SSD/html/product/1351900" target="_blank">€93.90</a>
-            </small>
-          </td>
-        </tr>
-        <tr>
-          <td class="value" style="padding-top:.6rem">
-            <strong>Crucial MX500 1 TB 2.5" SATA SSD</strong> (CT1000MX500SSD1) · 560 MB/s<br>
-            <span class="price">~ €100 – €110</span><br>
-            <small class="muted">
-              Limerick Computers: <a class="buy-link" href="https://limerickcomputers.ie/shop/2-5-crucial-mx500-1tb-ssd/" target="_blank">€100</a> · 
-              Coininger: <a class="buy-link" href="https://www.coininger.com/produkt/ssd-2-5-1tb-crucial-mx500" target="_blank">€109.89</a>
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <div class="note note-green" style="margin-top:1rem">
-        <strong>Option B (all-SSD) is recommended:</strong> Kingston A400 480 GB (~€94) or Crucial MX500 1 TB (~€100) — both faster than HDD and similarly priced.
       </div>
     </div>
-
-    <!-- INDIA PRICES TAB -->
-    <div id="tab-in" class="tab-content">
-
-      <span class="section-title">RAM — Lenovo/Dell (DDR4-2666) — 32 GB Kit (2×16 GB)</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>Crucial 32 GB (2×16 GB) DDR4-2666 CL19</strong> (CT2K16G4DFRA266)<br>
-            <span class="price">~ ₹6,500 – ₹8,000</span><br>
-            <small class="muted">
-              Amazon.in · PickPCParts — check current price
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <span class="section-title">RAM — HP Only (DDR4-3200) — 32 GB Kit (2×16 GB)</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>Crucial 32 GB (2×16 GB) DDR4-3200 CL22</strong> (CT2K16G4DFD832A)<br>
-            <span class="price">~ ₹7,000 – ₹9,000</span><br>
-            <small class="muted">
-              Amazon.in: <a class="buy-link" href="https://www.amazon.in/dp/B07Q3HNXCC" target="_blank">check price</a> · 
-              PickPCParts: <a class="buy-link" href="https://pickpcparts.in/rams/crucial-pro-32gb-ddr4-2-x-16gb-3200mhz-22-cp2k16g4dfra32a/" target="_blank">check price</a>
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <span class="section-title">Boot Drive — 500 GB M.2 2280 NVMe SSD</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>Crucial P3 500 GB NVMe Gen3 M.2 2280</strong> (CT500P3SSD8) · 3,500 MB/s<br>
-            <span class="price">~ ₹3,000 – ₹4,000</span><br>
-            <small class="muted">
-              Amazon.in — search "Crucial P3 500GB"
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <span class="section-title">Primary Storage — Option A: HDD</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>WD Blue 2 TB 3.5" HDD 7200 RPM</strong> (WD20EZBX)<br>
-            <span class="price">~ ₹3,500 – ₹4,500</span><br>
-            <small class="muted">
-              MDComputers.in, Amazon.in
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <span class="section-title">Primary Storage — Option B: SATA SSD (Recommended)</span>
-      <table class="specs-table">
-        <tr>
-          <td class="value">
-            <strong>Kingston A400 480 GB 2.5" SATA SSD</strong> (SA400S37/480G) · 500 MB/s<br>
-            <span class="price">~ ₹2,800 – ₹3,500</span><br>
-            <small class="muted">
-              Amazon.in: <a class="buy-link" href="https://www.amazon.in/dp/B01N0TQPQB" target="_blank">check price</a>
-            </small>
-          </td>
-        </tr>
-      </table>
-
-      <div class="note note-green" style="margin-top:1rem">
-        <strong>Option B (all-SSD) is recommended:</strong> Kingston A400 480 GB (~₹2,800–3,500) — faster than HDD and cheaper or similarly priced.
-      </div>
-    </div>
-
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════ -->
-  <!--              PART 5: COST BREAKDOWN                    -->
-  <!-- ═══════════════════════════════════════════════════════ -->
-
-  <div class="card" style="margin-top:1.5rem">
-    <div class="card-header">
-      <div>
-        <span class="badge badge-buy">Cost</span>
-        <h2>Estimated Cost Per Machine</h2>
-        <div class="model">5 machines total: 1× Lenovo + 3× Dell + 1× HP</div>
-      </div>
+  <!-- COST SUMMARY -->
+  <div class="section">
+    <div class="section-label">Total Cost</div>
+    <h2>Estimated Cost</h2>
+    <div class="tabs" id="cost-tabs">
+      <button class="tab on" onclick="showCost('eu')">EUR</button>
+      <button class="tab" onclick="showCost('in')">INR</button>
     </div>
 
-    <div class="tab-row">
-      <button class="tab-btn active" onclick="showCostTab('eu')">EUR</button>
-      <button class="tab-btn" onclick="showCostTab('in')">INR</button>
-    </div>
-
-    <!-- EU COST TAB -->
-    <div id="cost-eu" class="tab-content active">
-      <div class="comparison" style="margin:0">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th style="text-align:left">Component</th>
-              <th>Lenovo M720 (×1)</th>
-              <th>Dell 5060 (×3)</th>
-              <th>HP 295 G6 (×1)</th>
-              <th>Total (EUR)</th>
-            </tr>
-          </thead>
+    <div id="cost-eu" class="tc on">
+      <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
+        <table class="cost">
+          <thead><tr><th>Component</th><th>Cluster (3×)</th><th>HP Backup</th><th>Networking</th><th>Total</th></tr></thead>
           <tbody>
-            <tr>
-              <td class="row-label">RAM 32 GB (2×16 GB)</td>
-              <td>€155–310</td>
-              <td>€155–310 ×3</td>
-              <td>€260–370</td>
-              <td><strong>~€830–1,570</strong></td>
-            </tr>
-            <tr>
-              <td class="row-label">500 GB NVMe Boot</td>
-              <td>€65–90</td>
-              <td>€65–90 ×3</td>
-              <td>€65–90</td>
-              <td><strong>~€260–360</strong></td>
-            </tr>
-            <tr>
-              <td class="row-label">Primary Storage (Option B: SSD)</td>
-              <td>€94–110</td>
-              <td>€94–110 ×3</td>
-              <td>€94–110</td>
-              <td><strong>~€376–440</strong></td>
-            </tr>
-            <tr style="border-top:2px solid var(--green)">
-              <td class="row-label"><strong>TOTAL (Option B)</strong></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="price-total">~€1,466 – €2,370</span></td>
-            </tr>
-            <tr>
-              <td class="row-label">Primary Storage (Option A: HDD)</td>
-              <td>€150–180</td>
-              <td>€150–180 ×3</td>
-              <td>€150–180</td>
-              <td><strong>~€600–720</strong></td>
-            </tr>
-            <tr>
-              <td class="row-label"><strong>TOTAL (Option A)</strong></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="price-total">~€1,690 – €2,650</span></td>
-            </tr>
+            <tr><td class="rl">500 GB NVMe Boot</td><td>€195–270</td><td>€65–90</td><td>—</td><td class="mono"><strong>~€260–360</strong></td></tr>
+            <tr><td class="rl">Primary — SSD path</td><td>€282–330</td><td>€94–110</td><td>—</td><td class="mono"><strong>~€376–440</strong></td></tr>
+            <tr><td class="rl">Primary — HDD path</td><td>€435–495</td><td>€145–165</td><td>—</td><td class="mono"><strong>~€580–660</strong></td></tr>
+            <tr><td class="rl">HP RAM 32 GB</td><td>—</td><td>€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
+            <tr><td class="rl">Switch + LAN + Power</td><td colspan="2">—</td><td>~€53–100</td><td class="mono"><strong>~€53–100</strong></td></tr>
+            <tr class="total"><td>SSD path (all)</td><td></td><td></td><td></td><td>~€949–1,270</td></tr>
+            <tr class="total"><td>HDD path (all)</td><td></td><td></td><td></td><td>~€1,153–1,490</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- INR COST TAB -->
-    <div id="cost-in" class="tab-content">
-      <div class="comparison" style="margin:0">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th style="text-align:left">Component</th>
-              <th>Lenovo M720 (×1)</th>
-              <th>Dell 5060 (×3)</th>
-              <th>HP 295 G6 (×1)</th>
-              <th>Total (INR)</th>
-            </tr>
-          </thead>
+    <div id="cost-in" class="tc">
+      <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
+        <table class="cost">
+          <thead><tr><th>Component</th><th>Cluster (3×)</th><th>HP Backup</th><th>Networking</th><th>Total</th></tr></thead>
           <tbody>
-            <tr>
-              <td class="row-label">RAM 32 GB (2×16 GB)</td>
-              <td>₹6.5–8K</td>
-              <td>₹6.5–8K ×3</td>
-              <td>₹7–9K</td>
-              <td><strong>~₹36–46K</strong></td>
-            </tr>
-            <tr>
-              <td class="row-label">500 GB NVMe Boot</td>
-              <td>₹3–4K</td>
-              <td>₹3–4K ×3</td>
-              <td>₹3–4K</td>
-              <td><strong>~₹12–16K</strong></td>
-            </tr>
-            <tr>
-              <td class="row-label">Primary Storage (Option B: SSD)</td>
-              <td>₹2.8–3.5K</td>
-              <td>₹2.8–3.5K ×3</td>
-              <td>₹2.8–3.5K</td>
-              <td><strong>~₹14–14K</strong></td>
-            </tr>
-            <tr style="border-top:2px solid var(--green)">
-              <td class="row-label"><strong>TOTAL (Option B)</strong></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="price-total">~₹62–76K</span></td>
-            </tr>
-            <tr>
-              <td class="row-label">Primary Storage (Option A: HDD)</td>
-              <td>₹3.5–4.5K</td>
-              <td>₹3.5–4.5K ×3</td>
-              <td>₹3.5–4.5K</td>
-              <td><strong>~₹14–18K</strong></td>
-            </tr>
-            <tr>
-              <td class="row-label"><strong>TOTAL (Option A)</strong></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="price-total">~₹62–80K</span></td>
-            </tr>
+            <tr><td class="rl">500 GB NVMe Boot</td><td>₹9–12K</td><td>₹3–4K</td><td>—</td><td class="mono"><strong>~₹12–16K</strong></td></tr>
+            <tr><td class="rl">Primary — SSD path</td><td>₹8.4–10.5K</td><td>₹2.8–3.5K</td><td>—</td><td class="mono"><strong>~₹11.2–14K</strong></td></tr>
+            <tr><td class="rl">Primary — HDD path</td><td>₹10.5–13.5K</td><td>₹3.5–4.5K</td><td>—</td><td class="mono"><strong>~₹14–18K</strong></td></tr>
+            <tr><td class="rl">HP RAM 32 GB</td><td>—</td><td>₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
+            <tr><td class="rl">Switch + LAN + Power</td><td colspan="2">—</td><td>~₹2.1–3.3K</td><td class="mono"><strong>~₹2.1–3.3K</strong></td></tr>
+            <tr class="total"><td>SSD path (all)</td><td></td><td></td><td></td><td>~₹32.3–42.3K</td></tr>
+            <tr class="total"><td>HDD path (all)</td><td></td><td></td><td></td><td>~₹35.1–48.3K</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════ -->
-  <!--              PART 5: OFFICIAL SOURCES                  -->
-  <!-- ═══════════════════════════════════════════════════════ -->
+</div>
 
-  <div class="card" style="margin-top:1.5rem">
-    <div class="card-header">
-      <div>
-        <span class="badge badge-buy">Sources</span>
-        <h2>Official Specification Sources</h2>
-        <div class="model">All specs verified from manufacturer documentation — click links to verify</div>
+<!-- ═══════════════ PAGE 3: ARCHITECTURE ═══════════════ -->
+<div class="page" id="arch">
+
+  <div class="section">
+    <div class="section-label">High-Level Design</div>
+    <h2>Home Lab Architecture</h2>
+
+    <div class="note g" style="margin-bottom:1rem">
+      <strong>Goal:</strong> 3-node Proxmox HA cluster running Kubernetes (k3s) on Linux — for learning, automation, and hosting personal apps. No Windows. No AI workloads. HP excluded — reserved as backup server.
+    </div>
+
+    <!-- ARCHITECTURE DIAGRAM -->
+    <div class="arch-diag">
+      <h3>Stack Layers</h3>
+
+      <div class="layer net">
+        <div class="layer-head">Network</div>
+        <div class="layer-items">
+          <span class="layer-item bkp">TP-Link 8-Port Switch</span>
+          <span class="layer-item bkp">Cat5e LAN Cables</span>
+          <span class="layer-item bkp">Static IPs / DHCP Reserve</span>
+        </div>
+      </div>
+
+      <div class="layer phy">
+        <div class="layer-head">Physical Machines</div>
+        <div class="layer-items">
+          <span class="layer-item ctl">Lenovo M720 Tower (i7, 24 GB)</span>
+          <span class="layer-item wrk">Dell 5060 SFF ×2 (i5, 16 GB ea)</span>
+          <span class="layer-item bkp">Dell 5060 SFF #3 (spare)</span>
+        </div>
+      </div>
+
+      <div class="layer hyp">
+        <div class="layer-head">Hypervisor — Proxmox VE Cluster (HA)</div>
+        <div class="layer-items">
+          <span class="layer-item svc">Node 1: Lenovo · control plane host</span>
+          <span class="layer-item svc">Node 2: Dell #1 · worker host</span>
+          <span class="layer-item svc">Node 3: Dell #2 · worker host</span>
+        </div>
+      </div>
+
+      <div class="layer k8s">
+        <div class="layer-head">Kubernetes — k3s Cluster</div>
+        <div class="layer-items">
+          <span class="layer-item ctl">1× Control Plane (etcd + API)</span>
+          <span class="layer-item wrk">2× Worker Nodes</span>
+          <span class="layer-item svc">Longhorn (block storage)</span>
+          <span class="layer-item svc">Traefik (ingress)</span>
+        </div>
+      </div>
+
+      <div class="layer app">
+        <div class="layer-head">Applications</div>
+        <div class="layer-items">
+          <span class="layer-item svc">Jellyfin / Plex (media)</span>
+          <span class="layer-item svc">Homepage / Dashy (dashboard)</span>
+          <span class="layer-item svc">Gitea / Codeberg (code)</span>
+          <span class="layer-item svc">Coding agents</span>
+          <span class="layer-item svc">Exposed services</span>
+          <span class="layer-item bkp">Docker Compose (side)</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note p" style="margin-top:1rem">
+      <strong>Why this stack?</strong> Proxmox gives you HA virtualization + live migration. k3s is lightweight Kubernetes designed for edge/homelab (single binary, ~1 GB RAM min). Longhorn provides distributed block storage across nodes. All Linux — Ubuntu Server or Proxmox-native Debian.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Cluster Allocation</div>
+    <h2>VM Layout — What Goes Where</h2>
+
+    <div class="arch-grid">
+      <div class="arch-card">
+        <h3><span class="badge blue">Node 1</span> Lenovo M720 Tower</h3>
+        <p><strong>Role: K8s Control Plane Host</strong> — Most powerful node (i7, 24 GB RAM). Runs the k3s control plane VM + core services.</p>
+        <ul>
+          <li><span class="label">K8s Control Plane VM</span> · 4 vCPU, 8 GB RAM, 40 GB SSD</li>
+          <li><span class="label">Core Services VM</span> · 2 vCPU, 4 GB RAM (DNS, NTP, monitoring)</li>
+          <li><span class="label">Proxmox itself</span> · ~2 GB overhead</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3><span class="badge green">Node 2</span> Dell 5060 SFF #1</h3>
+        <p><strong>Role: K8s Worker Host</strong> — Runs the first k3s worker VM + media/workload services.</p>
+        <ul>
+          <li><span class="label">K8s Worker VM</span> · 4 vCPU, 8 GB RAM, 40 GB SSD</li>
+          <li><span class="label">Media VM</span> · 2 vCPU, 4 GB RAM (Jellyfin/Plex, downloaders)</li>
+          <li><span class="label">Proxmox itself</span> · ~1 GB overhead</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3><span class="badge green">Node 3</span> Dell 5060 SFF #2</h3>
+        <p><strong>Role: K8s Worker Host</strong> — Runs the second k3s worker + app/dev services.</p>
+        <ul>
+          <li><span class="label">K8s Worker VM</span> · 4 vCPU, 8 GB RAM, 40 GB SSD</li>
+          <li><span class="label">App/Dev VM</span> · 2 vCPU, 4 GB RAM (coding agents, Docker)</li>
+          <li><span class="label">Proxmox itself</span> · ~1 GB overhead</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3><span class="badge amber">Spare</span> Dell 5060 SFF #3</h3>
+        <p><strong>Role: Reserve</strong> — Not in the cluster. Can join later for HA expansion, or run standalone services (Docker, testing, extra storage).</p>
+        <ul>
+          <li><span class="label">Future:</span> Join as Proxmox Node 4 for full 4-node HA</li>
+          <li><span class="label">Or:</span> Bare-metal Linux with Docker Compose</li>
+          <li><span class="label">Or:</span> Extra storage node (if you add HDDs)</li>
+        </ul>
       </div>
     </div>
 
-    <div class="note note-green" style="margin-bottom:1rem">
-      <strong>All specifications in this document are sourced from official manufacturer documentation.</strong> Every claim is backed by linked sources below.
+    <div class="note a" style="margin-top:1rem">
+      <strong>RAM note:</strong> These machines have limited RAM. Consider upgrading to 32 GB (2×16 GB DDR4-2666) on each cluster node (~€155–310 per node) for comfortable K8s + VM operation. k3s control plane needs ~4 GB minimum; workers need ~4 GB each.
     </div>
-
-    <span class="section-title">Lenovo ThinkCentre M720 Tower (Type 10ST)</span>
-    <ul style="list-style:none;font-size:.85rem;margin-bottom:.75rem">
-      <li>🔗 <strong>PSREF (Product Specifications Reference):</strong> <a class="buy-link" href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">psref.lenovo.com — ThinkCentre M720 Tower</a></li>
-      <li>🔗 <strong>PSREF Spec PDF:</strong> <a class="buy-link" href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">ThinkCentre_M720_Tower_Spec.PDF</a></li>
-      <li>🔗 <strong>Quick Specs PDF:</strong> <a class="buy-link" href="https://psref.lenovo.com/syspool/Sys/PDF/datasheet/ThinkCentre_M720_Tower_datasheet_EN.pdf" target="_blank">ThinkCentre_M720_Tower_datasheet_EN.pdf</a></li>
-      <li style="color:var(--muted);margin-top:.25rem">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 PCIe 3.0 x4 NVMe · 1× 3.5" HDD bay + 1× 2.5" bay · 180/210/260W PSU · 1× PCIe x16 + 2× PCIe x1</li>
-    </ul>
-
-    <span class="section-title">HP ProDesk 295 G6 Microtower</span>
-    <ul style="list-style:none;font-size:.85rem;margin-bottom:.75rem">
-      <li>🔗 <strong>HP Support (Product Specs):</strong> <a class="buy-link" href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com — HP 295 G6 Microtower PC</a></li>
-      <li>🔗 <strong>HP Quick Specs PDF:</strong> <a class="buy-link" href="https://www.lap4worx.de/media/pdf/11/df/a5/HP-295-G6-Microtower-PC-Technische-Eckdaten.pdf" target="_blank">HP-295-G6-Microtower-PC-Technische-Eckdaten.pdf</a></li>
-      <li>🔗 <strong>HP Datasheet PDF:</strong> <a class="buy-link" href="https://device.report/m/f9f2f0aa35828c3828cd1e9efc81c49da1f3f5df93bc338bbf151e87ecb1523e_optim.pdf" target="_blank">HP 295 G6 Microtower PC Datasheet</a></li>
-      <li>🔗 <strong>Kingston Memory Compatibility:</strong> <a class="buy-link" href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com — HP 295 G6 Microtower</a></li>
-      <li>🔗 <strong>Seifelden Upgrade Guide:</strong> <a class="buy-link" href="https://seifelden.com/fit/hp/295-g6-microtower" target="_blank">seifelden.com — HP 295 G6 Microtower RAM &amp; SSD Upgrades</a></li>
-      <li style="color:var(--muted);margin-top:.25rem">Verified: DDR4-3200 UDIMM, 2 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" bay + 1× 2.5" bay · 1× PCIe x16 + 2× PCIe x1</li>
-    </ul>
-
-    <span class="section-title">Dell OptiPlex 5060 SFF</span>
-    <ul style="list-style:none;font-size:.85rem;margin-bottom:.75rem">
-      <li>🔗 <strong>Dell Support (Memory):</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/memory" target="_blank">dell.com — OptiPlex 5060 SFF Memory</a></li>
-      <li>🔗 <strong>Dell Support (Storage):</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage" target="_blank">dell.com — OptiPlex 5060 SFF Storage</a></li>
-      <li>🔗 <strong>Dell Support (System Specs):</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">dell.com — OptiPlex 5060 SFF System Specifications</a></li>
-      <li>🔗 <strong>Dell Spec Sheet PDF:</strong> <a class="buy-link" href="https://i.dell.com/sites/csdocuments/shared-content_data-sheets_documents/en/optiplex_5060_spec_sheet.pdf" target="_blank">optiplex_5060_spec_sheet.pdf</a></li>
-      <li style="color:var(--muted);margin-top:.25rem">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB (4×16 GB) · M.2 2280 SATA or PCIe NVMe · 1× 3.5" bay + 1× 2.5" bay · 200W internal PSU</li>
-    </ul>
   </div>
 
-  <p style="text-align:center;color:var(--muted);margin-top:1.5rem;font-size:.78rem;">
-    Prices from Dec 2026 — confirm at checkout before buying · Parts verified compatible with all three machine models
-  </p>
+  <div class="section">
+    <div class="section-label">Setup Steps</div>
+    <h2>How to Build This</h2>
 
+    <div class="steps">
+      <div class="step">
+        <div class="step-num s1">1</div>
+        <div class="step-content">
+          <h4>Install Proxmox VE on all 3 cluster nodes</h4>
+          <p>Download Proxmox VE ISO (<a href="https://www.proxmox.com/en/downloads/proxmox-virtual-environment" target="_blank">proxmox.com</a>). Boot each machine from USB. Install on the NVMe drive. Each node gets a static IP on your network. Set up the Proxmox cluster by adding nodes together from the web UI (Datacenter → Cluster → Create Cluster on first node, then Add Node on others). All 3 nodes form one HA cluster.
+          <br><br><strong>OS:</strong> Proxmox is Debian-based Linux — no Windows anywhere.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num s2">2</div>
+        <div class="step-content">
+          <h4>Configure Proxmox networking &amp; storage</h4>
+          <p>Set up a Linux bridge (<code>vmbr0</code>) for VM networking connected to your physical switch. Configure Proxmox's built-in storage (local ZFS or LVM). Connect all 3 machines via the TP-Link switch for inter-node communication. Set up Corosync (automatic during cluster creation) for cluster heartbeat.
+          <br><br><strong>Key guides:</strong> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">TechCommune k3s on Proxmox</a> · <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">PocToProd k3s guide</a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num s3">3</div>
+        <div class="step-content">
+          <h4>Deploy k3s Kubernetes cluster (1 control plane + 2 workers)</h4>
+          <p>Create 3 Ubuntu Server VMs (or use Proxmox LXC containers). Install k3s on each:
+            <br>• Control plane: <code>curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--disable=servicelb" sh -</code>
+            <br>• Workers: join with the token from the control plane
+            <br><br>k3s is lightweight Kubernetes — single binary, minimal RAM, perfect for homelab. It includes Helm, Traefik ingress, and Longhorn by default. <strong>Guide:</strong> <a href="https://computingforgeeks.com/install-kubernetes-cluster-proxmox/" target="_blank">ComputingForgeeks</a> · <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">osialek/homelab-k3s-proxmox</a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num s4">4</div>
+        <div class="step-content">
+          <h4>Deploy workloads: media, apps, coding agents</h4>
+          <p>Deploy services as Helm charts or Deployments on the k3s cluster:
+            <br>• <strong>Media:</strong> Jellyfin or Plex (Jellyfin is free/open source) + Radarr/Sonarr if needed
+            <br>• <strong>Dashboard:</strong> Homepage or Dashy for a single view of all services
+            <br>• <strong>Exposed apps:</strong> Use Traefik Ingress (included with k3s) to expose services — add a reverse proxy with Let's Encrypt for HTTPS
+            <br>• <strong>Coding agents:</strong> Run as containers or in VMs — no AI needed, just automation
+            <br>• <strong>Docker:</strong> Available inside k3s workers and as Docker Compose in separate VMs/LXCs
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num s5">5</div>
+        <div class="step-content">
+          <h4>Set up HP as backup server (separate from cluster)</h4>
+          <p>Install Ubuntu Server or Proxmox on the HP. Configure it to pull Proxmox cluster configs, VM snapshots, and Kubernetes state from the 3-node cluster. The HP is on the same network but NOT in the Proxmox cluster. <strong>See the "HP Backup" page for details.</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Recommendations</div>
+    <h2>What You Need &amp; Considerations</h2>
+
+    <div class="arch-grid">
+      <div class="arch-card">
+        <h3><span class="badge green">Must Have</span> Essential Setup</h3>
+        <ul>
+          <li><span class="label">OS:</span> Proxmox VE (Debian-based Linux) on all 3 cluster nodes</li>
+          <li><span class="label">Network:</span> TP-Link 8-port Gigabit switch + Cat5e cables</li>
+          <li><span class="label">Storage:</span> NVMe boot drives (done with upgrades)</li>
+          <li><span class="label">K8s:</span> k3s (lightweight Kubernetes)</li>
+          <li><span class="label">VM storage:</span> Longhorn (distributed block storage on k3s)</li>
+          <li><span class="label">Static IPs:</span> Reserve IPs for all cluster nodes + VMs</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3><span class="badge purple">Nice to Have</span> Enhanced Setup</h3>
+        <ul>
+          <li><span class="label">RAM upgrade:</span> 32 GB per node for comfortable VM workloads</li>
+          <li><span class="label">NAS:</span> External NAS or USB-connected drives for media storage</li>
+          <li><span class="label">UPS:</span> Uninterruptible power for graceful shutdowns</li>
+          <li><span class="label">Dynamic DNS:</span> For remote access (e.g., DuckDNS, No-IP)</li>
+          <li><span class="label">Monitoring:</span> Prometheus + Grafana on the cluster</li>
+          <li><span class="label">Cert Manager:</span> Auto-SSL certs for exposed services</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3><span class="badge amber">Consider Later</span> When You Scale</h3>
+        <ul>
+          <li><span class="label">Node 4:</span> Add Dell #3 to the Proxmox cluster for full HA</li>
+          <li><span class="label">NAS hardware:</span> Dedicated NAS for centralized storage (ZFS pool)</li>
+          <li><span class="label">Rook/Ceph:</span> Enterprise-grade distributed storage (heavy for this setup)</li>
+          <li><span class="label">ArgoCD:</span> GitOps for managing K8s deployments</li>
+          <li><span class="label">Portainer:</span> Docker UI if running Docker Compose outside K8s</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3><span class="badge blue">Key References</span> Guides &amp; Resources</h3>
+        <ul>
+          <li><span class="label">k3s on Proxmox:</span> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">TechCommune</a></li>
+          <li><span class="label">k3s bootstrap:</span> <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">PocToProd</a></li>
+          <li><span class="label">3-node k3s guide:</span> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">osialek/homelab-k3s-proxmox</a></li>
+          <li><span class="label">Docker media server:</span> <a href="https://www.simplehomelab.com/ultimate-docker-media-server/" target="_blank">SimpleHomelab</a></li>
+          <li><span class="label">Proxmox best practices:</span> <a href="https://wz-it.com/en/knowledge/kubernetes/kubernetes-on-proxmox/" target="_blank">wz-it.com</a></li>
+          <li><span class="label">k8s on Proxmox (kubeadm):</span> <a href="https://computingforgeeks.com/install-kubernetes-cluster-proxmox/" target="_blank">ComputingForgeeks</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE 4: HP BACKUP ═══════════════ -->
+<div class="page" id="hp">
+
+  <div class="section">
+    <div class="section-label">Backup Server</div>
+    <h2>HP ProDesk 295 G6 — Backup Role</h2>
+
+    <div class="note b" style="margin-bottom:1rem">
+      <strong>Role:</strong> Configuration backup server. The HP is NOT part of the Proxmox cluster. It sits on the same network, running Linux, to back up cluster configs, VM states, and Kubernetes manifests from the 3-node cluster.
+    </div>
+
+    <div class="nas-grid">
+      <div class="nas-card">
+        <h3>What It Backs Up</h3>
+        <div class="nas-sub">From the 3-node Proxmox cluster</div>
+        <ul class="nas-list">
+          <li><span>Proxmox cluster configuration (corosync, pve-cluster)</span><span class="n-price">automatic</span></li>
+          <li><span>VM/LXC config files (/etc/pve/)</span><span class="n-price">scheduled</span></li>
+          <li><span>k3s Kubernetes state (etcd snapshots)</span><span class="n-price">scheduled</span></li>
+          <li><span>Helm release configs / manifests</span><span class="n-price">scheduled</span></li>
+          <li><span>Longhorn volumes (if storage budget allows)</span><span class="n-price">optional</span></li>
+          <li><span>Docker Compose files</span><span class="n-price">scheduled</span></li>
+        </ul>
+      </div>
+      <div class="nas-card">
+        <h3>HP Setup &amp; Tools</h3>
+        <div class="nas-sub">Linux only · No Proxmox cluster membership</div>
+        <ul class="nas-list">
+          <li><span>OS: Ubuntu Server 24.04 LTS</span><span class="n-price">free</span></li>
+          <li><span>Proxmox Backup Server client (pbs-client)</span><span class="n-price">free</span></li>
+          <li><span>Restic or BorgBackup for file backups</span><span class="n-price">free</span></li>
+          <li><span>kubectl for K8s config exports</span><span class="n-price">free</span></li>
+          <li><span>Cron jobs for scheduled backups</span><span class="n-price">free</span></li>
+          <li><span>Offsite: rclone to cloud (optional)</span><span class="n-price">free</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note g" style="margin-top:1rem">
+      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200) + 500 GB NVMe boot + primary storage (SSD or HDD). See the Shop page for pricing. ~€419–625 total.
+    </div>
+
+    <div class="note a">
+      <strong>HP was considered for:</strong> NAS server with TrueNAS (RAIDZ1), or full cluster member. Both rejected — RAM is DDR4-3200 (incompatible with cluster), and you want it dedicated for backup. NAS hardware will be added later as separate device.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE 5: SOURCES ═══════════════ -->
+<div class="page" id="sources">
+
+  <div class="section">
+    <div class="section-label">Verification</div>
+    <h2>Official Specification Sources</h2>
+
+    <div class="note g" style="margin-bottom:1rem">
+      <strong>All specifications sourced from official manufacturer documentation.</strong>
+    </div>
+
+    <div class="sources">
+      <div class="src-block">
+        <h3>Lenovo ThinkCentre M720 Tower (Type 10ST)</h3>
+        <ul>
+          <li>🔗 <strong>PSREF:</strong> <a href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">psref.lenovo.com</a></li>
+          <li>🔗 <strong>Spec PDF:</strong> <a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">ThinkCentre_M720_Tower_Spec.PDF</a></li>
+          <li class="v">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" + 1× 2.5" bay</li>
+        </ul>
+      </div>
+      <div class="src-block">
+        <h3>HP ProDesk 295 G6 Microtower</h3>
+        <ul>
+          <li>🔗 <strong>HP Support:</strong> <a href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com</a></li>
+          <li>🔗 <strong>Kingston Compatibility:</strong> <a href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com</a></li>
+          <li class="v">Verified: DDR4-3200 UDIMM, 2 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" + 1× 2.5" bay</li>
+        </ul>
+      </div>
+      <div class="src-block">
+        <h3>Dell OptiPlex 5060 SFF</h3>
+        <ul>
+          <li>🔗 <strong>Memory:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/memory" target="_blank">dell.com — Memory</a></li>
+          <li>🔗 <strong>Storage:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage" target="_blank">dell.com — Storage</a></li>
+          <li>🔗 <strong>System Specs:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">dell.com — System Specs</a></li>
+          <li class="v">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 SATA/NVMe · 1× 3.5" + 1× 2.5" bay · 200W PSU</li>
+        </ul>
+      </div>
+      <div class="src-block">
+        <h3>Homelab Architecture References</h3>
+        <ul>
+          <li>🔗 <strong>k3s on Proxmox:</strong> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">techcommune.org</a></li>
+          <li>🔗 <strong>k3s Bootstrap Guide:</strong> <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">poctoprod.org</a></li>
+          <li>🔗 <strong>Homelab k3s Proxmox (GitHub):</strong> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">github.com/osialek/homelab-k3s-proxmox</a></li>
+          <li>🔗 <strong>Proxmox + K8s Architecture:</strong> <a href="https://wz-it.com/en/knowledge/kubernetes/kubernetes-on-proxmox/" target="_blank">wz-it.com</a></li>
+          <li>🔗 <strong>Proxmox Considerations:</strong> <a href="https://onedr0p.github.io/home-ops/archive/proxmox-considerations.html" target="_blank">onedr0p.github.io</a></li>
+          <li>🔗 <strong>Docker Media Server Guide:</strong> <a href="https://www.simplehomelab.com/ultimate-docker-media-server/" target="_blank">simplehomelab.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<div class="footer">
+  Prices from Dec 2026 — confirm at checkout before buying · All 5 machines verified compatible<br>
+  Specs sourced from official Lenovo PSREF, HP Support, Dell Support documentation
 </div>
 
 <script>
-  function showTab(id) {
-    document.querySelectorAll('.tab-content').forEach(el => {
-      if (el.id && el.id.startsWith('tab-')) el.classList.remove('active');
-    });
-    document.querySelectorAll('.card .tab-btn').forEach(btn => {
-      if (btn.parentElement.querySelector('#tab-eu') || btn.parentElement.querySelector('#tab-in')) {
-        btn.classList.remove('active');
-      }
-    });
-    document.getElementById('tab-' + id).classList.add('active');
-    event.target.classList.add('active');
-  }
-  function showCostTab(id) {
-    document.querySelectorAll('.card .tab-content').forEach(el => {
-      if (el.id && el.id.startsWith('cost-')) el.classList.remove('active');
-    });
-    const costSection = document.getElementById('cost-' + id)?.closest('.card');
-    if (costSection) {
-      costSection.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    }
-    document.getElementById('cost-' + id).classList.add('active');
-    event.target.classList.add('active');
-  }
+function showPage(id, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.top .nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('on');
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  return false;
+}
+function showShop(id){
+  document.querySelectorAll('#shop-eu,#shop-in').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('#shop-tabs .tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('shop-'+id).classList.add('on');
+  event.target.classList.add('on');
+}
+function showCost(id){
+  document.querySelectorAll('#cost-eu,#cost-in').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('#cost-tabs .tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('cost-'+id).classList.add('on');
+  event.target.classList.add('on');
+}
 </script>
-
 </body>
 </html>

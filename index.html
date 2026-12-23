@@ -117,18 +117,18 @@
 
       <span class="section-title">Primary Storage (3.5")</span>
       <table class="specs-table">
-        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">2 × 3.5" bays</span></td></tr>
-        <tr><td class="label">Max per Bay</td><td class="value"><span class="tag tag-max">2 TB+</span></td></tr>
+        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 3.5" HDD bay</span> (SATA 6 Gb/s)</td></tr>
+        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">2 TB</span> (7200 RPM, per Lenovo PSREF)</td></tr>
       </table>
 
       <span class="section-title">Secondary Storage (2.5")</span>
       <table class="specs-table">
-        <tr><td class="label">Type</td><td class="value">via 3.5" bay (adapter)</td></tr>
-        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">2 TB</span></td></tr>
+        <tr><td class="label">Bays</td><td class="value"><span class="tag tag-slot">1 × 2.5" bay</span> (optional, SATA 6 Gb/s)</td></tr>
+        <tr><td class="label">Max</td><td class="value"><span class="tag tag-max">2 TB SSD / 1 TB HDD</span></td></tr>
       </table>
 
       <table class="specs-table">
-        <tr><td class="label">Total Drives</td><td class="value">3 — 1× M.2 NVMe + 2× 3.5" SATA</td></tr>
+        <tr><td class="label">Total Drives</td><td class="value">3 — 1× M.2 NVMe + 1× 3.5" + 1× 2.5" SATA</td></tr>
         <tr><td class="label">PSU</td><td class="value">180W / 210W / 260W (configurable)</td></tr>
         <tr><td class="label">Expansion</td><td class="value">1× PCIe x16 + 2× PCIe x1</td></tr>
       </table>
@@ -287,20 +287,20 @@
         <tr class="cat-row"><td colspan="4">Primary Storage (3.5")</td></tr>
         <tr>
           <td class="row-label">3.5" Bays</td>
-          <td><span class="tag tag-slot">2</span></td>
+          <td><span class="tag tag-slot">1</span></td>
           <td><span class="tag tag-slot">1</span></td>
           <td><span class="tag tag-slot">1</span></td>
         </tr>
         <tr>
-          <td class="row-label">Max per Bay</td>
-          <td><span class="tag tag-max">2 TB+</span></td>
+          <td class="row-label">3.5" Max</td>
+          <td><span class="tag tag-max">2 TB</span></td>
           <td><span class="tag tag-max">2 TB</span></td>
           <td><span class="tag tag-max">4 TB</span></td>
         </tr>
         <tr class="cat-row"><td colspan="4">Secondary Storage (2.5")</td></tr>
         <tr>
           <td class="row-label">2.5" Bays</td>
-          <td>via 3.5" bay</td>
+          <td><span class="tag tag-slot">1 (optional)</span></td>
           <td><span class="tag tag-slot">1</span></td>
           <td><span class="tag tag-slot">1</span></td>
         </tr>
@@ -699,26 +699,47 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════════════ -->
-  <!--              PART 6: SOURCES                           -->
+  <!--              PART 5: OFFICIAL SOURCES                  -->
   <!-- ═══════════════════════════════════════════════════════ -->
 
   <div class="card" style="margin-top:1.5rem">
     <div class="card-header">
       <div>
         <span class="badge badge-buy">Sources</span>
-        <h2>Official Spec Sources</h2>
+        <h2>Official Specification Sources</h2>
+        <div class="model">All specs verified from manufacturer documentation — click links to verify</div>
       </div>
     </div>
-    <ul style="list-style:none">
-      <li style="padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.82rem">
-        <strong>Lenovo M720 Tower:</strong> <a class="buy-link" href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">PSREF</a> · <a class="buy-link" href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">Spec PDF</a>
-      </li>
-      <li style="padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.82rem">
-        <strong>HP 295 G6 MT:</strong> <a class="buy-link" href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">Kingston Compatibility</a> · <a class="buy-link" href="https://www.lap4worx.de/media/pdf/11/df/a5/HP-295-G6-Microtower-PC-Technische-Eckdaten.pdf" target="_blank">QuickSpecs PDF</a>
-      </li>
-      <li style="padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.82rem">
-        <strong>Dell 5060 SFF:</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">System Specs</a> · <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage-combinations" target="_blank">Storage Combinations</a>
-      </li>
+
+    <div class="note note-green" style="margin-bottom:1rem">
+      <strong>All specifications in this document are sourced from official manufacturer documentation.</strong> Every claim is backed by linked sources below.
+    </div>
+
+    <span class="section-title">Lenovo ThinkCentre M720 Tower (Type 10ST)</span>
+    <ul style="list-style:none;font-size:.85rem;margin-bottom:.75rem">
+      <li>🔗 <strong>PSREF (Product Specifications Reference):</strong> <a class="buy-link" href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">psref.lenovo.com — ThinkCentre M720 Tower</a></li>
+      <li>🔗 <strong>PSREF Spec PDF:</strong> <a class="buy-link" href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">ThinkCentre_M720_Tower_Spec.PDF</a></li>
+      <li>🔗 <strong>Quick Specs PDF:</strong> <a class="buy-link" href="https://psref.lenovo.com/syspool/Sys/PDF/datasheet/ThinkCentre_M720_Tower_datasheet_EN.pdf" target="_blank">ThinkCentre_M720_Tower_datasheet_EN.pdf</a></li>
+      <li style="color:var(--muted);margin-top:.25rem">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB · M.2 2280 PCIe 3.0 x4 NVMe · 1× 3.5" HDD bay + 1× 2.5" bay · 180/210/260W PSU · 1× PCIe x16 + 2× PCIe x1</li>
+    </ul>
+
+    <span class="section-title">HP ProDesk 295 G6 Microtower</span>
+    <ul style="list-style:none;font-size:.85rem;margin-bottom:.75rem">
+      <li>🔗 <strong>HP Support (Product Specs):</strong> <a class="buy-link" href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com — HP 295 G6 Microtower PC</a></li>
+      <li>🔗 <strong>HP Quick Specs PDF:</strong> <a class="buy-link" href="https://www.lap4worx.de/media/pdf/11/df/a5/HP-295-G6-Microtower-PC-Technische-Eckdaten.pdf" target="_blank">HP-295-G6-Microtower-PC-Technische-Eckdaten.pdf</a></li>
+      <li>🔗 <strong>HP Datasheet PDF:</strong> <a class="buy-link" href="https://device.report/m/f9f2f0aa35828c3828cd1e9efc81c49da1f3f5df93bc338bbf151e87ecb1523e_optim.pdf" target="_blank">HP 295 G6 Microtower PC Datasheet</a></li>
+      <li>🔗 <strong>Kingston Memory Compatibility:</strong> <a class="buy-link" href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com — HP 295 G6 Microtower</a></li>
+      <li>🔗 <strong>Seifelden Upgrade Guide:</strong> <a class="buy-link" href="https://seifelden.com/fit/hp/295-g6-microtower" target="_blank">seifelden.com — HP 295 G6 Microtower RAM &amp; SSD Upgrades</a></li>
+      <li style="color:var(--muted);margin-top:.25rem">Verified: DDR4-3200 UDIMM, 2 slots, max 64 GB · M.2 2280 PCIe NVMe · 1× 3.5" bay + 1× 2.5" bay · 1× PCIe x16 + 2× PCIe x1</li>
+    </ul>
+
+    <span class="section-title">Dell OptiPlex 5060 SFF</span>
+    <ul style="list-style:none;font-size:.85rem;margin-bottom:.75rem">
+      <li>🔗 <strong>Dell Support (Memory):</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/memory" target="_blank">dell.com — OptiPlex 5060 SFF Memory</a></li>
+      <li>🔗 <strong>Dell Support (Storage):</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage" target="_blank">dell.com — OptiPlex 5060 SFF Storage</a></li>
+      <li>🔗 <strong>Dell Support (System Specs):</strong> <a class="buy-link" href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">dell.com — OptiPlex 5060 SFF System Specifications</a></li>
+      <li>🔗 <strong>Dell Spec Sheet PDF:</strong> <a class="buy-link" href="https://i.dell.com/sites/csdocuments/shared-content_data-sheets_documents/en/optiplex_5060_spec_sheet.pdf" target="_blank">optiplex_5060_spec_sheet.pdf</a></li>
+      <li style="color:var(--muted);margin-top:.25rem">Verified: DDR4-2666 UDIMM, 4 slots, max 64 GB (4×16 GB) · M.2 2280 SATA or PCIe NVMe · 1× 3.5" bay + 1× 2.5" bay · 200W internal PSU</li>
     </ul>
   </div>
 

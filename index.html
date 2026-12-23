@@ -30,7 +30,6 @@ mono{font-family:'JetBrains Mono',monospace}
 
 /* SECTION HEADERS */
 .section{margin-bottom:3rem}
-.section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.5rem}
 .section h2{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:1.25rem}
 .section h3{font-size:16px;font-weight:700;margin-bottom:.75rem;margin-top:1.25rem}
 .section h4{font-size:13px;font-weight:600;margin-bottom:.5rem;margin-top:1rem}
@@ -205,7 +204,6 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="page on" id="specs">
 
   <div class="section">
-    <div class="section-label">Fleet Overview</div>
     <h2>3 Models · 5 Machines · 3 in Cluster</h2>
     <div class="note g" style="margin-bottom:1rem">
       <strong>Home Lab cluster:</strong> 1× Lenovo M720 Tower + 2× Dell 5060 SFF run Proxmox VE + Kubernetes (3-node HA). The 3rd Dell sits outside the cluster for now. HP ProDesk 295 G6 is excluded from the cluster — reserved as backup server.
@@ -285,7 +283,6 @@ mono{font-family:'JetBrains Mono',monospace}
 
   <!-- COMPARISON TABLE -->
   <div class="section">
-    <div class="section-label">Specifications</div>
     <h2>Side-by-Side Comparison</h2>
     <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
       <table class="comp">
@@ -317,7 +314,6 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="page" id="shop">
 
   <div class="section">
-    <div class="section-label">Parts &amp; Prices</div>
     <h2>Shopping List</h2>
 
     <div class="note b" style="margin-bottom:1rem">
@@ -349,7 +345,7 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Primary Storage — 2.5" SATA SSD or 3.5" SATA HDD (SATA 3, 6Gb/s) — 3 cluster machines</span><span class="part-price">SSD: ~€94–110 / HDD: ~€145–165 ea</span></div>
+          <div class="part-head"><span class="part-name">Primary Storage — 2.5" SATA SSD or 3.5" SATA HDD (SATA 3, 6Gb/s) — 3 cluster nodes</span><span class="part-price">SSD: ~€94–110 / HDD: ~€145–165 ea</span></div>
           <div class="part-dets">
             <strong style="color:var(--text)">SATA 3 (6Gb/s)</strong> — all machines use SATA 3. Standard 2.5" (7mm SSD / 9.5mm HDD) or 3.5" form factor fits all bays directly. Sector format: 512e on both drives listed below — fine for Proxmox/Linux.<br><br>
             <strong style="color:var(--text)">Option 1 — 2.5" SATA SSD (faster, 7mm thickness):</strong><br>
@@ -412,7 +408,7 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Primary Storage — 2.5" SATA SSD or 3.5" SATA HDD (SATA 3, 6Gb/s) — 3 cluster machines</span><span class="part-price">SSD: ~₹2.8–3.5K / HDD: ~₹3.5–4.5K ea</span></div>
+          <div class="part-head"><span class="part-name">Primary Storage — 2.5" SATA SSD or 3.5" SATA HDD (SATA 3, 6Gb/s) — 3 cluster nodes</span><span class="part-price">SSD: ~₹2.8–3.5K / HDD: ~₹3.5–4.5K ea</span></div>
           <div class="part-dets">
             <strong style="color:var(--text)">Option 1 — 2.5" SATA SSD (7mm):</strong> Kingston A400 480 GB (SA400S37/480G) · <strong>~₹8.4–10.5K</strong> (3×)<br>
             <strong style="color:var(--text)">Spec to search:</strong> "2.5" SATA SSD" or "3.5" SATA HDD" — any brand. Both SATA 3, both 512e standard.<br>
@@ -438,7 +434,6 @@ mono{font-family:'JetBrains Mono',monospace}
 
   <!-- COST SUMMARY -->
   <div class="section">
-    <div class="section-label">Total Cost</div>
     <h2>Estimated Cost</h2>
     <div class="tabs" id="cost-tabs">
       <button class="tab on" onclick="showCost('eu')">EUR</button>
@@ -453,7 +448,7 @@ mono{font-family:'JetBrains Mono',monospace}
             <tr><td class="rl">Boot NVMe (M.2 2280) — 5 machines</td><td>€195–270</td><td>€65–90</td><td>—</td><td class="mono"><strong>~€325–450</strong></td></tr>
             <tr><td class="rl">Primary — 2.5" SSD path (SATA 3)</td><td>€282–330</td><td>€94–110</td><td>—</td><td class="mono"><strong>~€376–440</strong></td></tr>
             <tr><td class="rl">Primary — 3.5" HDD path (SATA 3)</td><td>€435–495</td><td>€145–165</td><td>—</td><td class="mono"><strong>~€580–660</strong></td></tr>
-            <tr><td class="rl">HP RAM 32 GB (2×16 GB UDIMM)</td><td>—</td><td>€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
+            <tr><td class="rl">HP RAM 32 GB (2×16 GB DDR4-3200 UDIMM)</td><td>—</td><td>€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power</td><td colspan="2">—</td><td>~€53–100</td><td class="mono"><strong>~€53–100</strong></td></tr>
             <tr class="total"><td>SSD path (all 5 machines)</td><td></td><td></td><td></td><td>~€1,014–1,360</td></tr>
             <tr class="total"><td>HDD path (all 5 machines)</td><td></td><td></td><td></td><td>~€1,218–1,580</td></tr>
@@ -470,7 +465,7 @@ mono{font-family:'JetBrains Mono',monospace}
             <tr><td class="rl">Boot NVMe (M.2 2280) — 5 machines</td><td>₹9–12K</td><td>₹3–4K</td><td>—</td><td class="mono"><strong>~₹15–20K</strong></td></tr>
             <tr><td class="rl">Primary — 2.5" SSD path (SATA 3)</td><td>₹8.4–10.5K</td><td>₹2.8–3.5K</td><td>—</td><td class="mono"><strong>~₹11.2–14K</strong></td></tr>
             <tr><td class="rl">Primary — 3.5" HDD path (SATA 3)</td><td>₹10.5–13.5K</td><td>₹3.5–4.5K</td><td>—</td><td class="mono"><strong>~₹14–18K</strong></td></tr>
-            <tr><td class="rl">HP RAM 32 GB (2×16 GB UDIMM)</td><td>—</td><td>₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
+            <tr><td class="rl">HP RAM 32 GB (2×16 GB DDR4-3200 UDIMM)</td><td>—</td><td>₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power</td><td colspan="2">—</td><td>~₹2.1–3.3K</td><td class="mono"><strong>~₹2.1–3.3K</strong></td></tr>
             <tr class="total"><td>SSD path (all 5 machines)</td><td></td><td></td><td></td><td>~₹35.3–46.3K</td></tr>
             <tr class="total"><td>HDD path (all 5 machines)</td><td></td><td></td><td></td><td>~₹38.1–52.3K</td></tr>
@@ -486,7 +481,6 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="page" id="arch">
 
   <div class="section">
-    <div class="section-label">High-Level Design</div>
     <h2>Home Lab Architecture</h2>
 
     <div class="note g" style="margin-bottom:1rem">
@@ -554,7 +548,6 @@ mono{font-family:'JetBrains Mono',monospace}
   </div>
 
   <div class="section">
-    <div class="section-label">Cluster Allocation</div>
     <h2>VM Layout — What Goes Where</h2>
 
     <div class="arch-grid">
@@ -602,7 +595,6 @@ mono{font-family:'JetBrains Mono',monospace}
   </div>
 
   <div class="section">
-    <div class="section-label">Setup Steps</div>
     <h2>How to Build This</h2>
 
     <div class="steps">
@@ -655,7 +647,6 @@ mono{font-family:'JetBrains Mono',monospace}
   </div>
 
   <div class="section">
-    <div class="section-label">Recommendations</div>
     <h2>What You Need &amp; Considerations</h2>
 
     <div class="arch-grid">
@@ -711,7 +702,6 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="page" id="hp">
 
   <div class="section">
-    <div class="section-label">Backup Server</div>
     <h2>HP ProDesk 295 G6 — Backup Role</h2>
 
     <div class="note b" style="margin-bottom:1rem">
@@ -761,7 +751,6 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="page" id="sources">
 
   <div class="section">
-    <div class="section-label">Verification</div>
     <h2>Official Specification Sources</h2>
 
     <div class="note g" style="margin-bottom:1rem">
@@ -772,39 +761,39 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="src-block">
         <h3>Lenovo ThinkCentre M720 Tower (Type 10ST)</h3>
         <ul>
-          <li>🔗 <strong>PSREF:</strong> <a href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">psref.lenovo.com</a></li>
-          <li>🔗 <strong>Spec PDF:</strong> <a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">ThinkCentre_M720_Tower_Spec.PDF</a></li>
-          <li class="v">Verified: DDR4-2666 UDIMM (288-pin), 4 slots, max 64 GB · M.2 2280 PCIe NVMe (M.2 2280, PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" bay · <strong>SATA 3 (6Gb/s)</strong></li>
+          <li><strong>PSREF:</strong> <a href="https://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M720_Tower?tab=spec" target="_blank">psref.lenovo.com</a></li>
+          <li><strong>Spec PDF:</strong> <a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M720_Tower/ThinkCentre_M720_Tower_Spec.PDF" target="_blank">ThinkCentre_M720_Tower_Spec.PDF</a></li>
+          <li class="v">Verified: DDR4-2666 UDIMM (288-pin), 4 slots, max 64 GB · M.2 2280 NVMe (PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" bay · <strong>SATA 3 (6Gb/s)</strong></li>
         </ul>
       </div>
       <div class="src-block">
         <h3>HP ProDesk 295 G6 Microtower</h3>
         <ul>
-          <li>🔗 <strong>HP Support:</strong> <a href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com</a></li>
-          <li>🔗 <strong>QuickSpecs PDF:</strong> <a href="https://gzhls.at/blob/ldb/4/d/4/f/fa8651af8eff95817879c59d2d0a86521b42.pdf" target="_blank">HP 295 G6 MT datasheet</a></li>
-          <li>🔗 <strong>Kingston Compatibility:</strong> <a href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com</a></li>
-          <li class="v">Verified: DDR4-3200 UDIMM (288-pin), 2 slots, max 64 GB · M.2 2280 PCIe NVMe (M.2 2280, PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" (shared caddy) bay · <strong>SATA 3</strong> (QuickSpecs: "SATA3 - 3.5" or 2.5" HDDs")</li>
+          <li><strong>HP Support:</strong> <a href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com</a></li>
+          <li><strong>QuickSpecs PDF:</strong> <a href="https://gzhls.at/blob/ldb/4/d/4/f/fa8651af8eff95817879c59d2d0a86521b42.pdf" target="_blank">HP 295 G6 MT datasheet</a></li>
+          <li><strong>Kingston Compatibility:</strong> <a href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com</a></li>
+          <li class="v">Verified: DDR4-3200 UDIMM (288-pin), 2 slots, max 64 GB · M.2 2280 NVMe (PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" (shared caddy) bay · <strong>SATA 3</strong> (QuickSpecs: "SATA3 - 3.5" or 2.5" HDDs")</li>
         </ul>
       </div>
       <div class="src-block">
         <h3>Dell OptiPlex 5060 SFF</h3>
         <ul>
-          <li>🔗 <strong>Memory:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/memory" target="_blank">dell.com — Memory</a></li>
-          <li>🔗 <strong>Storage:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage" target="_blank">dell.com — Storage</a></li>
-          <li>🔗 <strong>System Specs:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">dell.com — System Specs</a></li>
-          <li>🔗 <strong>Spec Sheet PDF:</strong> <a href="https://downloads.dell.com/topicspdf/optiplex-5060-desktop_Specifications2_en-us.pdf" target="_blank">Dell specifications PDF</a></li>
-          <li class="v">Verified: DDR4-2666 UDIMM (288-pin), 4 slots, max 64 GB · M.2 2280 SATA/NVMe (M.2 2280, PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" bay · <strong>SATA 3 (6Gb/s)</strong> (manual: "2 x SATA Gen 3 for 2.5-inch or 3.5-inch HDD/SSD") · 200W PSU</li>
+          <li><strong>Memory:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/memory" target="_blank">dell.com — Memory</a></li>
+          <li><strong>Storage:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/storage" target="_blank">dell.com — Storage</a></li>
+          <li><strong>System Specs:</strong> <a href="https://www.dell.com/support/manuals/en-us/optiplex-5060-sff/optiplex_5060_sff_setup_and_specs/system-specifications" target="_blank">dell.com — System Specs</a></li>
+          <li><strong>Spec Sheet PDF:</strong> <a href="https://downloads.dell.com/topicspdf/optiplex-5060-desktop_Specifications2_en-us.pdf" target="_blank">Dell specifications PDF</a></li>
+          <li class="v">Verified: DDR4-2666 UDIMM (288-pin), 4 slots, max 64 GB · M.2 2280 SATA/NVMe (PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" bay · <strong>SATA 3 (6Gb/s)</strong> (manual: "2 x SATA Gen 3 for 2.5-inch or 3.5-inch HDD/SSD") · 200W PSU</li>
         </ul>
       </div>
       <div class="src-block">
         <h3>Homelab Architecture References</h3>
         <ul>
-          <li>🔗 <strong>k3s on Proxmox:</strong> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">techcommune.org</a></li>
-          <li>🔗 <strong>k3s Bootstrap Guide:</strong> <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">poctoprod.org</a></li>
-          <li>🔗 <strong>Homelab k3s Proxmox (GitHub):</strong> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">github.com/osialek/homelab-k3s-proxmox</a></li>
-          <li>🔗 <strong>Proxmox + K8s Architecture:</strong> <a href="https://wz-it.com/en/knowledge/kubernetes/kubernetes-on-proxmox/" target="_blank">wz-it.com</a></li>
-          <li>🔗 <strong>Proxmox Considerations:</strong> <a href="https://onedr0p.github.io/home-ops/archive/proxmox-considerations.html" target="_blank">onedr0p.github.io</a></li>
-          <li>🔗 <strong>Docker Media Server Guide:</strong> <a href="https://www.simplehomelab.com/ultimate-docker-media-server/" target="_blank">simplehomelab.com</a></li>
+          <li><strong>k3s on Proxmox:</strong> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">techcommune.org</a></li>
+          <li><strong>k3s Bootstrap Guide:</strong> <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">poctoprod.org</a></li>
+          <li><strong>Homelab k3s Proxmox (GitHub):</strong> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">github.com/osialek/homelab-k3s-proxmox</a></li>
+          <li><strong>Proxmox + K8s Architecture:</strong> <a href="https://wz-it.com/en/knowledge/kubernetes/kubernetes-on-proxmox/" target="_blank">wz-it.com</a></li>
+          <li><strong>Proxmox Considerations:</strong> <a href="https://onedr0p.github.io/home-ops/archive/proxmox-considerations.html" target="_blank">onedr0p.github.io</a></li>
+          <li><strong>Docker Media Server Guide:</strong> <a href="https://www.simplehomelab.com/ultimate-docker-media-server/" target="_blank">simplehomelab.com</a></li>
         </ul>
       </div>
     </div>

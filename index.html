@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home Lab — Specs, Upgrades &amp; Architecture</title>
+<title>Home Lab — Fleet Specs, Shop &amp; Architecture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -193,7 +193,7 @@ mono{font-family:'JetBrains Mono',monospace}
     <a href="#" class="active" onclick="showPage('specs',this)">Specs</a>
     <a href="#" onclick="showPage('shop',this)">Shop</a>
     <a href="#" onclick="showPage('arch',this)">Architecture</a>
-    <a href="#" onclick="showPage('hp',this)">HP Backup</a>
+    <a href="#" onclick="showPage('hp',this)">HP NAS</a>
     <a href="#" onclick="showPage('sources',this)">Sources</a>
   </div>
 </div>
@@ -204,9 +204,9 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="page on" id="specs">
 
   <div class="section">
-    <h2>3 Models · 5 Machines · 3 in Cluster</h2>
+    <h2>3 Models · 5 Machines · 4 Roles</h2>
     <div class="note g" style="margin-bottom:1rem">
-      <strong>Home Lab cluster:</strong> 1× Lenovo M720 Tower + 2× Dell 5060 SFF run Proxmox VE + Kubernetes (3-node HA). The 3rd Dell sits outside the cluster for now. HP ProDesk 295 G6 is excluded from the cluster — reserved as backup server.
+      <strong>Talos K8s cluster (HA):</strong> 1× Lenovo M720 Tower + 2× Dell 5060 SFF — all nodes run control plane + worker (fully redundant). <strong>3rd Dell:</strong> Proxmox backup server + staging K8s. <strong>HP:</strong> NAS with 2× 3.5" HDDs.
     </div>
 
     <div class="machines">
@@ -229,12 +229,12 @@ mono{font-family:'JetBrains Mono',monospace}
           <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 2280 NVMe (M.2 2280, PCIe 3.0 x4)</span></div>
           <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 3.5" desktop HDD</span></div>
           <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 2.5" SATA SSD/HDD</span></div>
-          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">K8s control plane</span></div>
+          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">Talos K8s · control + worker</span></div>
         </div>
       </div>
 
-      <!-- HP 295 G6 MT — EXCLUDED -->
-      <div class="mc hp hp-excl">
+      <!-- HP 295 G6 MT — NAS -->
+      <div class="mc hp">
         <div class="mc-head">
           <span class="mc-brand">HP</span>
           <div>
@@ -249,14 +249,13 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
         <div class="specs">
           <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 2280 NVMe (M.2 2280, PCIe 3.0 x4)</span></div>
-          <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 3.5" desktop HDD</span></div>
-          <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 2.5" SATA SSD/HDD (w/ caddy)</span></div>
-          <div class="sr"><span class="sr-k">Note</span><span class="sr-v warn">2nd bay: 3.5" or 2.5" (shared w/ caddy)</span></div>
-          <div class="sr"><span class="sr-k">Role</span><span class="sr-v warn">Backup server only</span></div>
+          <div class="sr"><span class="sr-k">3.5" #1</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 3.5" desktop HDD</span></div>
+          <div class="sr"><span class="sr-k">3.5" #2</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 3.5" desktop HDD (shared w/ caddy)</span></div>
+          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">NAS · 2× 3.5" HDD</span></div>
         </div>
       </div>
 
-      <!-- DELL 5060 SFF — IN CLUSTER ×3 -->
+      <!-- DELL 5060 SFF ×3 -->
       <div class="mc dell">
         <div class="mc-head">
           <span class="mc-brand">Dell ×3</span>
@@ -274,7 +273,7 @@ mono{font-family:'JetBrains Mono',monospace}
           <div class="sr"><span class="sr-k">Boot</span><span class="sr-v">M.2 2280 NVMe (M.2 2280, PCIe 3.0 x4)</span></div>
           <div class="sr"><span class="sr-k">3.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 3.5" desktop HDD</span></div>
           <div class="sr"><span class="sr-k">2.5"</span><span class="sr-v">1 bay · SATA 3 (6Gb/s) · 2.5" SATA SSD/HDD</span></div>
-          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">K8s workers + 1 spare</span></div>
+          <div class="sr"><span class="sr-k">Role</span><span class="sr-v ok">2× K8s · 1× Proxmox backup</span></div>
         </div>
       </div>
 
@@ -317,12 +316,13 @@ mono{font-family:'JetBrains Mono',monospace}
     <h2>Shopping List</h2>
 
     <div class="note b" style="margin-bottom:1rem">
-      <strong>Quick summary — what to buy for all 5 machines:</strong><br>
-      <strong>Boot (×5):</strong> M.2 2280 NVMe (PCIe 3.0 x4) — any brand, 500GB–1TB. No sector format concern.<br>
-      <strong>Primary (×4):</strong> 2.5" SATA SSD (7mm, SATA 3, 512e) <em>or</em> 3.5" SATA HDD (desktop, SATA 3, 512e) — for 3 cluster nodes + HP.<br>
+      <strong>Quick summary — what to buy:</strong><br>
+      <strong>Talos K8s cluster (3 nodes):</strong> Samsung PM893 480GB SATA SSD boot (×3) + PM893 960GB SATA SSD data (×3) · Dell needs F3TJ0 dual caddy (×2) · Lenovo needs 2.5"→3.5" bracket + SATA cable<br>
+      <strong>3rd Dell (Proxmox + staging):</strong> M.2 2280 NVMe boot for Proxmox + VMs · may also need F3TJ0 caddy if using SATA<br>
+      <strong>HP NAS:</strong> 2× 3.5" HDD (WD Red Plus / Seagate IronWolf) · 2 bays confirmed (one direct, one shared w/ caddy)<br>
       <strong>HP RAM:</strong> 32 GB DDR4-3200 UDIMM (2×16 GB, 288-pin). Not swappable with cluster RAM.<br>
       <strong>Cluster RAM (optional):</strong> 32 GB DDR4-2666 UDIMM (2×16 GB, 288-pin) per node. Lenovo & Dell RAM is interchangeable.<br>
-      <strong>Networking:</strong> 8-port Gigabit switch + Cat5e LAN cables + IEC C13 power cables (×4).
+      <strong>Networking:</strong> 8-port Gigabit switch + Cat5e LAN cables + IEC C13 power cables (×5).
     </div>
 
     <div class="tabs" id="shop-tabs">
@@ -335,63 +335,103 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="parts">
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Boot Drive — M.2 2280 NVMe (M.2 2280, PCIe 3.0 x4) — All 5 machines</span><span class="part-price">~€65–90 ea</span></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Samsung PM893 480GB 2.5" SATA SSD (Enterprise, 7mm) — 3 nodes</span><span class="part-price">~€35–45 ea</span></div>
           <div class="part-dets">
-            <strong>Crucial P3 500 GB</strong> (CT500P3SSD8) · M.2 2280 (22mm × 80mm) · PCIe 3.0 x4 NVMe · 3,500 MB/s read · 5 units<br>
-            <strong>Spec to search:</strong> "M.2 2280 NVMe" — any brand, any capacity 500GB–1TB. Sector format is 4K native on all NVMe — no 512e concern.<br>
-            Amazon.ie: <a href="https://www.amazon.ie/dp/B0B25LQQPC" target="_blank">check price</a> · Amazon.de: <a href="https://www.amazon.de/dp/B0B25LQQPC" target="_blank">check price</a><br>
-            Total: <strong>5 × ~€65–90 = ~€325–450</strong>
+            Samsung PM893 (MZ-7LB480) · 2.5" SATA 3 SSD · 480GB · 7mm · 560/510 MB/s R/W · PLP · TLER · read-intensive (1 DWPD) · Talos boot partition — separate from data drive<br>
+            Used from: auction-it.com · serverdeals.at · eBay.de · eBay.ie<br>
+            <strong>Spec to search:</strong> "Samsung PM893 480GB" · must verify 7mm thickness (not 15mm)<br>
+            Total: <strong>3 × ~€35–45 = ~€105–135</strong>
           </div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Primary Storage — 2.5" SATA SSD or 3.5" SATA HDD (SATA 3, 6Gb/s) — 3 cluster nodes</span><span class="part-price">SSD: ~€94–110 / HDD: ~€145–165 ea</span></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Data: Samsung PM893 960GB 2.5" SATA SSD (Enterprise, 7mm) — 3 nodes</span><span class="part-price">~€40–55 ea</span></div>
           <div class="part-dets">
-            <strong style="color:var(--text)">SATA 3 (6Gb/s)</strong> — all machines use SATA 3. Standard 2.5" (7mm SSD / 9.5mm HDD) or 3.5" form factor fits all bays directly. Sector format: 512e on both drives listed below — fine for Proxmox/Linux.<br><br>
-            <strong style="color:var(--text)">Option 1 — 2.5" SATA SSD (faster, 7mm thickness):</strong><br>
-            <strong>Kingston A400 480 GB</strong> (SA400S37/480G) · 2.5" SATA 3 · 7mm · 512e · 500 MB/s · 3 units<br>
-            Amazon.ie: <a href="https://www.amazon.ie/dp/B01N0TQPQB" target="_blank">€93.57</a> · Alternate.de: <a href="https://www.alternate.de/Kingston/A400-480-GB-SSD/html/product/1351900" target="_blank">€93.90</a><br>
-            Total: <strong>3 × ~€94–110 = ~€282–330</strong><br><br>
-            <strong style="color:var(--text)">Option 2 — 3.5" SATA HDD (more space):</strong><br>
-            <strong>WD Blue 2 TB</strong> (WD20EZBX) · 3.5" SATA 3 · 512e · 256 MB cache · 3 units<br>
-            Amazon.de: <a href="https://www.amazon.de/dp/B08VH8R94B" target="_blank">~€165</a> · Amazon.it: <a href="https://www.amazon.it/dp/B08VH8R94B" target="_blank">~€144</a><br>
-            Total: <strong>3 × ~€145–165 = ~€435–495</strong>
+            Samsung PM893 (MZ-7LB960) · 2.5" SATA 3 SSD · 960GB · 7mm · 560/510 MB/s R/W · PLP · TLER · Longhorn distributed storage on K8s<br>
+            Used from: auction-it.com · serverdeals.at · eBay.de · eBay.ie<br>
+            <strong>Spec to search:</strong> "Samsung PM893 960GB" · 1.92TB available if more space needed (~€70–90)<br>
+            Total: <strong>3 × ~€40–55 = ~€120–165</strong>
           </div>
         </div>
 
-        <div class="note b" style="margin-top:1rem">
-          <strong>Shopping specs summary — what to search for:</strong><br>
-          <strong>M.2 2280 NVMe (boot):</strong> Size = 22mm × 80mm. Interface = PCIe 3.0 x4 NVMe. Any brand (Samsung 970/980, WD Blue SN580, Kingston NV2, Crucial P3). Sector = 4K native — don't worry about 512e vs 512n.<br>
-          <strong>2.5" SATA SSD (primary):</strong> Form factor = 2.5" × 7mm thick. Interface = SATA 3 (6Gb/s). Sector = 512e (standard). Any brand (Kingston A400, Crucial BX500, WD Blue SA500, Samsung 870 EVO).<br>
-          <strong>3.5" SATA HDD (primary):</strong> Form factor = 3.5" desktop. Interface = SATA 3 (6Gb/s). Sector = 512e (standard). Any brand (WD Blue, Seagate Barracuda, Toshiba Deskstar).<br>
-          <strong>For ZFS/NAS later:</strong> 3.5" NAS HDD (WD Red Plus, Seagate IronWolf) — 512e is fine for ZFS on homelab scale.
+        <div class="part">
+          <div class="part-head"><span class="part-name">3rd Dell — Boot: Kingston NV2 500GB M.2 2280 NVMe (PCIe 3.0 x4) — Proxmox + staging</span><span class="part-price">~€50–65</span></div>
+          <div class="part-dets">
+            Kingston NV2 500 GB (SNVS30001/500G) · M.2 2280 (22mm × 80mm) · PCIe 3.0 x4 NVMe · 3,500 MB/s read · Proxmox host OS + VM disk storage<br>
+            <strong>Spec to search:</strong> "M.2 2280 NVMe" — any brand, 500GB–1TB. Sector = 4K native.<br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=Kingston+NV2+500GB+NVMe" target="_blank">search</a>
+          </div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">HP Backup Server — RAM (2× 16 GB UDIMM) + Primary Storage</span><span class="part-price">~€419–625</span></div>
+          <div class="part-head"><span class="part-name">HP NAS — 3.5" Desktop HDD (SATA 3, 6Gb/s) — 2 bays available, no caddy needed</span><span class="part-price">~€60–140 ea</span></div>
           <div class="part-dets">
-            <strong>Crucial 32 GB (2×16 GB) DDR4-3200 CL22</strong> (CT2K16G4DFRA32A) · 288-pin UDIMM · Amazon.ie: <a href="https://www.amazon.ie/dp/B08C4LXXCJ" target="_blank">€291.69</a><br>
-            Boot NVMe already counted above. Primary storage:<br>
-            • 2.5" SATA SSD (needs caddy for HP bay) · ~€94–110<br>
-            • 3.5" SATA HDD (fits HP bay directly) · ~€145–165<br>
-            <strong style="color:var(--text)">HP as NAS (future):</strong> 2× 4 TB NAS HDD (SATA 3, 3.5") for RAIDZ1 — WD Red Plus (WD40EFPX) ~€210–223 ea. Requires separate NAS hardware — HP bay is insufficient for 2× 3.5" drives.
+            HP 295 G6 MT has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared w/ caddy) — both accept 3.5" drives directly. HP has SATA power splitter built in.<br><br>
+            <strong style="color:var(--text)">Option 1 — NAS drives (24/7, CMR, RV sensors):</strong><br>
+            <strong>Seagate IronWolf 2 TB</strong> (ST2000VN004) · 3.5" SATA 3 · 5900 RPM · CMR · ~€60–70<br>
+            <strong>WD Red Plus 2 TB</strong> (WD20EFPZ) · 3.5" SATA 3 · 5400 RPM · CMR · ~€70–80<br>
+            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · ~€120–140<br><br>
+            <strong style="color:var(--text)">Option 2 — Consumer (cheaper):</strong><br>
+            <strong>WD Blue 2 TB</strong> (WD20EZBX) · 3.5" SATA 3 · 7200 RPM · ~€40–50<br><br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=Seagate+IronWolf+HDD" target="_blank">IronWolf</a> · <a href="https://www.amazon.ie/s?k=WD+Red+Plus+HDD" target="_blank">WD Red</a><br>
+            Total (2× IronWolf 2TB): <strong>~€120–140</strong>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP — RAM 32 GB DDR4-3200 UDIMM (2×16 GB, 288-pin)</span><span class="part-price">~€260–370</span></div>
+          <div class="part-dets">
+            Crucial 32 GB (2×16 GB) DDR4-3200 CL22 (CT2K16G4DFRA32A) · 288-pin UDIMM<br>
+            Amazon.ie: <a href="https://www.amazon.ie/dp/B08C4LXXCJ" target="_blank">check price</a>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">Dell 5060 SFF — Dual 2.5" SSD Caddy (F3TJ0 / 9M3YR)</span><span class="part-price">~€10–13 ea</span></div>
+          <div class="part-dets">
+            Dell part F3TJ0 / 9M3YR · Holds <strong>two 2.5" SSDs stacked</strong> in the 3.5" bay. Includes SATA power Y-splitter.<br>
+            eBay.ie: <a href="https://www.ebay.ie/sch/i.html?_nkw=F3TJ0+dual+2.5+caddy+5060" target="_blank">search</a><br>
+            Need: 2 for Talos Dells + 1 for 3rd Dell (if SATA) = 3 total = <strong>~€30–39</strong>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">2.5"→3.5" Bracket + SATA Cable — Lenovo only</span><span class="part-price">~€8–15</span></div>
+          <div class="part-dets">
+            Lenovo M720 Tower: 2.5"→3.5" adapter bracket + SATA data cable for 2nd PM893 drive in the 3.5" bay.<br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=2.5+inch+to+3.5+inch+hard+drive+mounting+bracket" target="_blank">bracket</a> · <a href="https://www.amazon.ie/s?k=sata+cable+internal+30cm" target="_blank">SATA cable</a>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">SATA Power Y-Splitter Cable — Lenovo only</span><span class="part-price">~€3–6</span></div>
+          <div class="part-dets">
+            Lenovo M720 Tower needs one splitter for dual SATA drives. Dell SFF caddy (F3TJ0) includes splitter. HP has built-in splitter.<br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=sata+power+y+splitter+cable" target="_blank">search</a>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">M.2 NVMe Standoff Nut + Screw (if using M.2 on 3rd Dell)</span><span class="part-price">~€2–5 ea</span></div>
+          <div class="part-dets">
+            3rd Dell's M.2 slot requires M2 threaded standoff nut (M2L3) + M2×3.5 screw — commonly missing. Talos cluster Dells using SATA only — no M.2 needed.<br>
+            Need: 1 for 3rd Dell (~€2–5) if using NVMe boot.
           </div>
         </div>
 
         <div class="part">
           <div class="part-head"><span class="part-name">Networking — Switch + LAN cables</span><span class="part-price">~€22–40 + ~€7–10</span></div>
           <div class="part-dets">
-            <strong style="color:var(--text)">8-Port Gigabit Switch:</strong> TP-Link TL-SG108 · Unmanaged<br>
+            <strong style="color:var(--text)">8-Port Gigabit Switch:</strong> TP-Link TL-SG108<br>
             Amazon.ie: <a href="https://www.amazon.ie/dp/B0F8V7DXG8" target="_blank">~€40</a> · expert.ie: <a href="https://item.ie/p/tp-link-8-port-desktop-gigabit-switch-38152" target="_blank">~€22</a><br><br>
-            <strong style="color:var(--text)">LAN Cables (Cat5e 2m, 5-pack):</strong> Amazon.ie: <a href="https://www.amazon.ie/dp/B078VXCMGT" target="_blank">~€9.63</a> · Crothers.ie: <a href="https://crothers.ie/product/haydon-marketing-rj45-cat5e-patch-lead-5-pack-2m-red/" target="_blank">~€6.44</a>
+            <strong style="color:var(--text)">LAN Cables (Cat5e 2m, 5-pack):</strong> Amazon.ie: <a href="https://www.amazon.ie/dp/B078VXCMGT" target="_blank">~€9.63</a>
           </div>
         </div>
 
         <div class="part">
           <div class="part-head"><span class="part-name">Power Cables — IEC C13 (Type F Schuko)</span><span class="part-price">~€6–9 ea</span></div>
           <div class="part-dets">
-            IEC C13 power cables · 1.5–2m · LINDY 2m: <a href="https://www.amazon.ie/s?k=lindy+c13+power+cable" target="_blank">~€6.22</a> · C2G 2m: <a href="https://www.amazon.ie/s?k=c2g+c13+power+cable" target="_blank">~€5.97</a><br>
-            Need: 3 for cluster PCs + 1 for switch = 4 total (~€24–36) · HP gets its own if needed
+            Need: 5 machines + 1 switch = 6 total (~€36–54)
           </div>
         </div>
 
@@ -403,29 +443,48 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="parts">
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Boot Drive — M.2 2280 NVMe (M.2 2280, PCIe 3.0 x4) — All 5 machines</span><span class="part-price">~₹3,000–4,000 ea</span></div>
-          <div class="part-dets">NVMe 500 GB (M.2 2280, 22mm × 80mm) · 5 units · Amazon.in: search "M.2 2280 NVMe" — any brand, any capacity 500GB–1TB. Sector = 4K native (don't worry about 512e).<br>Total: <strong>~₹15–20K</strong></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Samsung PM893 480GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹1.5–2K ea</span></div>
+          <div class="part-dets">Samsung PM893 480GB · 7mm · Used enterprise from eBay.in or local market. Must verify 7mm thickness. Total: <strong>~₹4.5–6K</strong></div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Primary Storage — 2.5" SATA SSD or 3.5" SATA HDD (SATA 3, 6Gb/s) — 3 cluster nodes</span><span class="part-price">SSD: ~₹2.8–3.5K / HDD: ~₹3.5–4.5K ea</span></div>
-          <div class="part-dets">
-            <strong style="color:var(--text)">Option 1 — 2.5" SATA SSD (7mm):</strong> Kingston A400 480 GB (SA400S37/480G) · <strong>~₹8.4–10.5K</strong> (3×)<br>
-            <strong style="color:var(--text)">Spec to search:</strong> "2.5" SATA SSD" or "3.5" SATA HDD" — any brand. Both SATA 3, both 512e standard.<br>
-            <strong style="color:var(--text)">Option 2 — 3.5" SATA HDD:</strong> WD Blue 2 TB (WD20EZBX) · <strong>~₹10.5–13.5K</strong> (3×)
-          </div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Data: Samsung PM893 960GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹2–3K ea</span></div>
+          <div class="part-dets">Samsung PM893 960GB · 7mm · Used enterprise. Total: <strong>~₹6–9K</strong></div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">HP Backup — RAM (2× 16 GB UDIMM) + Primary Storage</span><span class="part-price">~₹13–18K</span></div>
-          <div class="part-dets">RAM 32 GB DDR4-3200 CL22 (288-pin UDIMM): ~₹7–9K · Primary: 2.5" SSD (needs caddy) or 3.5" HDD (direct fit) ~₹2.8–4.5K
-          </div>
+          <div class="part-head"><span class="part-name">3rd Dell — Boot: M.2 2280 NVMe 500GB (PCIe 3.0 x4) — Proxmox</span><span class="part-price">~₹3–4K</span></div>
+          <div class="part-dets">Kingston NV2 or Crucial P3 500GB. Amazon.in: <a href="https://www.amazon.in/s?k=M.2+2280+NVMe+500GB" target="_blank">search</a></div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Networking + Power Cables</span><span class="part-price">~₹3–4.8K</span></div>
-          <div class="part-dets">Switch TP-Link TL-SG108: ~₹1,200–1,800 · LAN cables 5-pack: ~₹300–500 · Power cables (×4): ~₹600–1,000
-          </div>
+          <div class="part-head"><span class="part-name">HP NAS — 3.5" Desktop HDD (×2) — 2 bays, no caddy needed</span><span class="part-price">~₹3–7K ea</span></div>
+          <div class="part-dets">Seagate IronWolf 2TB (~₹4–5K) or WD Red Plus 2TB (~₹5–6K) or WD Blue 2TB (~₹3–4K). Both 3.5" bays accept drives directly. Total (2×): <strong>~₹6–14K</strong></div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP — RAM 32 GB DDR4-3200 UDIMM (2×16 GB)</span><span class="part-price">~₹7–9K</span></div>
+          <div class="part-dets">Crucial 32GB DDR4-3200 CL22 (CT2K16G4DFRA32A) · 288-pin UDIMM</div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">Dell 5060 SFF — Dual 2.5" SSD Caddy (F3TJ0 / 9M3YR)</span><span class="part-price">~₹400–700 ea</span></div>
+          <div class="part-dets">Holds two 2.5" SSDs stacked. Need: 3 (one per Dell) = <strong>~₹1200–2100</strong></div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">2.5"→3.5" Bracket + SATA Cable — Lenovo only</span><span class="part-price">~₹200–500</span></div>
+          <div class="part-dets">Lenovo M720 Tower: adapter bracket + SATA data cable for 2nd PM893 in the 3.5" bay.</div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">SATA Power Y-Splitter Cable — Lenovo only</span><span class="part-price">~₹100–300</span></div>
+          <div class="part-dets">Lenovo needs one. Dell caddy includes splitter. HP has built-in.</div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">Networking + Power Cables</span><span class="part-price">~₹4–6K</span></div>
+          <div class="part-dets">Switch TP-Link TL-SG108: ~₹1,200–1,800 · LAN cables 5-pack: ~₹300–500 · Power cables (×6): ~₹900–1,500</div>
         </div>
 
       </div>
@@ -443,15 +502,16 @@ mono{font-family:'JetBrains Mono',monospace}
     <div id="cost-eu" class="tc on">
       <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
         <table class="cost">
-          <thead><tr><th>Component</th><th>Cluster (3×)</th><th>HP Backup</th><th>Networking</th><th>Total</th></tr></thead>
+          <thead><tr><th>Component</th><th>Talos Cluster (3×)</th><th>3rd Dell</th><th>HP NAS</th><th>Network</th><th>Total</th></tr></thead>
           <tbody>
-            <tr><td class="rl">Boot NVMe (M.2 2280) — 5 machines</td><td>€195–270</td><td>€65–90</td><td>—</td><td class="mono"><strong>~€325–450</strong></td></tr>
-            <tr><td class="rl">Primary — 2.5" SSD path (SATA 3)</td><td>€282–330</td><td>€94–110</td><td>—</td><td class="mono"><strong>~€376–440</strong></td></tr>
-            <tr><td class="rl">Primary — 3.5" HDD path (SATA 3)</td><td>€435–495</td><td>€145–165</td><td>—</td><td class="mono"><strong>~€580–660</strong></td></tr>
-            <tr><td class="rl">HP RAM 32 GB (2×16 GB DDR4-3200 UDIMM)</td><td>—</td><td>€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
-            <tr><td class="rl">Switch + LAN + Power</td><td colspan="2">—</td><td>~€53–100</td><td class="mono"><strong>~€53–100</strong></td></tr>
-            <tr class="total"><td>SSD path (all 5 machines)</td><td></td><td></td><td></td><td>~€1,014–1,360</td></tr>
-            <tr class="total"><td>HDD path (all 5 machines)</td><td></td><td></td><td></td><td>~€1,218–1,580</td></tr>
+            <tr><td class="rl">Boot: PM893 480GB SATA SSD</td><td>€105–135</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€105–135</strong></td></tr>
+            <tr><td class="rl">Data: PM893 960GB SATA SSD</td><td>€120–165</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€120–165</strong></td></tr>
+            <tr><td class="rl">Boot: NVMe 500GB (M.2 2280)</td><td>—</td><td>~€50–65</td><td>—</td><td>—</td><td class="mono"><strong>~€50–65</strong></td></tr>
+            <tr><td class="rl">NAS: 3.5" HDD (×2)</td><td>—</td><td>—</td><td>~€120–140</td><td>—</td><td class="mono"><strong>~€120–140</strong></td></tr>
+            <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
+            <tr><td class="rl">Caddies + brackets + splitter</td><td>~€33–42</td><td>~€2–5</td><td>—</td><td>—</td><td class="mono"><strong>~€35–47</strong></td></tr>
+            <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~€58–104</td><td class="mono"><strong>~€58–104</strong></td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€748–1,026</td></tr>
           </tbody>
         </table>
       </div>
@@ -460,15 +520,16 @@ mono{font-family:'JetBrains Mono',monospace}
     <div id="cost-in" class="tc">
       <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
         <table class="cost">
-          <thead><tr><th>Component</th><th>Cluster (3×)</th><th>HP Backup</th><th>Networking</th><th>Total</th></tr></thead>
+          <thead><tr><th>Component</th><th>Talos Cluster (3×)</th><th>3rd Dell</th><th>HP NAS</th><th>Network</th><th>Total</th></tr></thead>
           <tbody>
-            <tr><td class="rl">Boot NVMe (M.2 2280) — 5 machines</td><td>₹9–12K</td><td>₹3–4K</td><td>—</td><td class="mono"><strong>~₹15–20K</strong></td></tr>
-            <tr><td class="rl">Primary — 2.5" SSD path (SATA 3)</td><td>₹8.4–10.5K</td><td>₹2.8–3.5K</td><td>—</td><td class="mono"><strong>~₹11.2–14K</strong></td></tr>
-            <tr><td class="rl">Primary — 3.5" HDD path (SATA 3)</td><td>₹10.5–13.5K</td><td>₹3.5–4.5K</td><td>—</td><td class="mono"><strong>~₹14–18K</strong></td></tr>
-            <tr><td class="rl">HP RAM 32 GB (2×16 GB DDR4-3200 UDIMM)</td><td>—</td><td>₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
-            <tr><td class="rl">Switch + LAN + Power</td><td colspan="2">—</td><td>~₹2.1–3.3K</td><td class="mono"><strong>~₹2.1–3.3K</strong></td></tr>
-            <tr class="total"><td>SSD path (all 5 machines)</td><td></td><td></td><td></td><td>~₹35.3–46.3K</td></tr>
-            <tr class="total"><td>HDD path (all 5 machines)</td><td></td><td></td><td></td><td>~₹38.1–52.3K</td></tr>
+            <tr><td class="rl">Boot: PM893 480GB SATA SSD</td><td>~₹4.5–6K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹4.5–6K</strong></td></tr>
+            <tr><td class="rl">Data: PM893 960GB SATA SSD</td><td>~₹6–9K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–9K</strong></td></tr>
+            <tr><td class="rl">Boot: NVMe 500GB (M.2 2280)</td><td>—</td><td>~₹3–4K</td><td>—</td><td>—</td><td class="mono"><strong>~₹3–4K</strong></td></tr>
+            <tr><td class="rl">NAS: 3.5" HDD (×2)</td><td>—</td><td>—</td><td>~₹6–14K</td><td>—</td><td class="mono"><strong>~₹6–14K</strong></td></tr>
+            <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
+            <tr><td class="rl">Caddies + brackets + splitter</td><td>~₹1.4–2.4K</td><td>~₹50–150</td><td>—</td><td>—</td><td class="mono"><strong>~₹1.5–2.5K</strong></td></tr>
+            <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~₹2.4–3.8K</td><td class="mono"><strong>~₹2.4–3.8K</strong></td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹30.4–48.3K</td></tr>
           </tbody>
         </table>
       </div>
@@ -484,7 +545,7 @@ mono{font-family:'JetBrains Mono',monospace}
     <h2>Home Lab Architecture</h2>
 
     <div class="note g" style="margin-bottom:1rem">
-      <strong>Goal:</strong> 3-node Proxmox HA cluster running Kubernetes (k3s) on Linux — for learning, automation, and hosting personal apps. No Windows. No AI workloads. HP excluded — reserved as backup server.
+      <strong>Goal:</strong> Talos Linux on bare metal running Kubernetes (3-node HA) for production workloads, plus a staging/backup node on Proxmox. All Linux. No Windows. No AI workloads.
     </div>
 
     <!-- ARCHITECTURE DIAGRAM -->
@@ -504,93 +565,112 @@ mono{font-family:'JetBrains Mono',monospace}
         <div class="layer-head">Physical Machines</div>
         <div class="layer-items">
           <span class="layer-item ctl">Lenovo M720 Tower (i7, 24 GB)</span>
-          <span class="layer-item wrk">Dell 5060 SFF ×2 (i5, 16 GB ea)</span>
-          <span class="layer-item bkp">Dell 5060 SFF #3 (spare)</span>
-        </div>
-      </div>
-
-      <div class="layer hyp">
-        <div class="layer-head">Hypervisor — Proxmox VE Cluster (HA)</div>
-        <div class="layer-items">
-          <span class="layer-item svc">Node 1: Lenovo · control plane host</span>
-          <span class="layer-item svc">Node 2: Dell #1 · worker host</span>
-          <span class="layer-item svc">Node 3: Dell #2 · worker host</span>
+          <span class="layer-item wrk">Dell 5060 SFF ×2 (i5, 16 GB ea) — Talos cluster</span>
+          <span class="layer-item svc">Dell 5060 SFF #3 — Proxmox + staging</span>
+          <span class="layer-item bkp">HP 295 G6 MT — NAS</span>
         </div>
       </div>
 
       <div class="layer k8s">
-        <div class="layer-head">Kubernetes — k3s Cluster</div>
+        <div class="layer-head">Talos Linux — K8s Cluster (all nodes: control + worker)</div>
         <div class="layer-items">
-          <span class="layer-item ctl">1× Control Plane (etcd + API)</span>
-          <span class="layer-item wrk">2× Worker Nodes</span>
-          <span class="layer-item svc">Longhorn (block storage)</span>
-          <span class="layer-item svc">Traefik (ingress)</span>
+          <span class="layer-item ctl">Node 1: Lenovo · control + worker</span>
+          <span class="layer-item wrk">Node 2: Dell #1 · control + worker</span>
+          <span class="layer-item wrk">Node 3: Dell #2 · control + worker</span>
         </div>
       </div>
 
       <div class="layer app">
-        <div class="layer-head">Applications</div>
+        <div class="layer-head">Storage — Longhorn (distributed block storage)</div>
+        <div class="layer-items">
+          <span class="layer-item svc">Samsung PM893 960GB SATA SSD per node</span>
+          <span class="layer-item svc">Replicated across 3 nodes (PLP + TLER)</span>
+        </div>
+      </div>
+
+      <div class="layer app">
+        <div class="layer-head">Applications (K8s workloads)</div>
         <div class="layer-items">
           <span class="layer-item svc">Jellyfin / Plex (media)</span>
           <span class="layer-item svc">Homepage / Dashy (dashboard)</span>
           <span class="layer-item svc">Gitea / Codeberg (code)</span>
           <span class="layer-item svc">Coding agents</span>
-          <span class="layer-item svc">Exposed services</span>
-          <span class="layer-item bkp">Docker Compose (side)</span>
+          <span class="layer-item svc">Traefik (ingress)</span>
+        </div>
+      </div>
+
+      <div class="layer hyp">
+        <div class="layer-head">3rd Dell — Proxmox + Staging K8s</div>
+        <div class="layer-items">
+          <span class="layer-item svc">Proxmox VE (backup server)</span>
+          <span class="layer-item svc">Staging K8s cluster (test deployments)</span>
+        </div>
+      </div>
+
+      <div class="layer phy">
+        <div class="layer-head">HP — NAS (2× 3.5" HDD)</div>
+        <div class="layer-items">
+          <span class="layer-item bkp">IronWolf / WD Red Plus 2-4TB ×2</span>
+          <span class="layer-item bkp">Cluster configs backup</span>
+          <span class="layer-item bkp">VM states + Longhorn snapshots</span>
         </div>
       </div>
 
     </div>
 
     <div class="note p" style="margin-top:1rem">
-      <strong>Why this stack?</strong> Proxmox gives you HA virtualization + live migration. k3s is lightweight Kubernetes designed for edge/homelab (single binary, ~1 GB RAM min). Longhorn provides distributed block storage across nodes. All Linux — Ubuntu Server or Proxmox-native Debian.
+      <strong>Why this stack?</strong> Talos is immutable, API-only Linux designed exclusively for Kubernetes — no SSH, no shell, everything declarative. Running all 3 nodes as control+worker gives full HA: any single node failure is tolerated. Longhorn provides replicated block storage using the PM893 enterprise SSDs (power loss protection). The 3rd Dell runs Proxmox for staging/testing and backup — separate from production.
     </div>
   </div>
 
   <div class="section">
-    <h2>VM Layout — What Goes Where</h2>
+    <h2>Node Layout — What Goes Where</h2>
 
     <div class="arch-grid">
       <div class="arch-card">
         <h3><span class="badge blue">Node 1</span> Lenovo M720 Tower</h3>
-        <p><strong>Role: K8s Control Plane Host</strong> — Most powerful node (i7, 24 GB RAM). Runs the k3s control plane VM + core services.</p>
+        <p><strong>Role: Talos K8s — control + worker</strong> — Most powerful node (i7, 24 GB RAM). Runs control plane + workloads like all other nodes.</p>
         <ul>
-          <li><span class="label">K8s Control Plane VM</span> · 4 vCPU, 8 GB RAM, 40 GB SSD</li>
-          <li><span class="label">Core Services VM</span> · 2 vCPU, 4 GB RAM (DNS, NTP, monitoring)</li>
-          <li><span class="label">Proxmox itself</span> · ~2 GB overhead</li>
+          <li><span class="label">OS:</span> Talos Linux (immutable, API-only)</li>
+          <li><span class="label">Boot:</span> Samsung PM893 480GB SATA SSD</li>
+          <li><span class="label">Data:</span> Samsung PM893 960GB SATA SSD (Longhorn)</li>
+          <li><span class="label">RAM:</span> 24 GB (2×8 + 1×8 DDR4-2666 UDIMM)</li>
         </ul>
       </div>
       <div class="arch-card">
         <h3><span class="badge green">Node 2</span> Dell 5060 SFF #1</h3>
-        <p><strong>Role: K8s Worker Host</strong> — Runs the first k3s worker VM + media/workload services.</p>
+        <p><strong>Role: Talos K8s — control + worker</strong> — Runs control plane + workloads identically to other nodes.</p>
         <ul>
-          <li><span class="label">K8s Worker VM</span> · 4 vCPU, 8 GB RAM, 40 GB SSD</li>
-          <li><span class="label">Media VM</span> · 2 vCPU, 4 GB RAM (Jellyfin/Plex, downloaders)</li>
-          <li><span class="label">Proxmox itself</span> · ~1 GB overhead</li>
+          <li><span class="label">OS:</span> Talos Linux</li>
+          <li><span class="label">Boot:</span> Samsung PM893 480GB SATA SSD</li>
+          <li><span class="label">Data:</span> Samsung PM893 960GB SATA SSD (Longhorn)</li>
+          <li><span class="label">RAM:</span> 16 GB (2×8 DDR4-2666 UDIMM)</li>
         </ul>
       </div>
       <div class="arch-card">
         <h3><span class="badge green">Node 3</span> Dell 5060 SFF #2</h3>
-        <p><strong>Role: K8s Worker Host</strong> — Runs the second k3s worker + app/dev services.</p>
+        <p><strong>Role: Talos K8s — control + worker</strong> — Identical to other cluster nodes for full HA.</p>
         <ul>
-          <li><span class="label">K8s Worker VM</span> · 4 vCPU, 8 GB RAM, 40 GB SSD</li>
-          <li><span class="label">App/Dev VM</span> · 2 vCPU, 4 GB RAM (coding agents, Docker)</li>
-          <li><span class="label">Proxmox itself</span> · ~1 GB overhead</li>
+          <li><span class="label">OS:</span> Talos Linux</li>
+          <li><span class="label">Boot:</span> Samsung PM893 480GB SATA SSD</li>
+          <li><span class="label">Data:</span> Samsung PM893 960GB SATA SSD (Longhorn)</li>
+          <li><span class="label">RAM:</span> 16 GB (2×8 DDR4-2666 UDIMM)</li>
         </ul>
       </div>
       <div class="arch-card">
-        <h3><span class="badge amber">Spare</span> Dell 5060 SFF #3</h3>
-        <p><strong>Role: Reserve</strong> — Not in the cluster. Can join later for HA expansion, or run standalone services (Docker, testing, extra storage).</p>
+        <h3><span class="badge amber">Staging</span> Dell 5060 SFF #3</h3>
+        <p><strong>Role: Proxmox backup + staging K8s</strong> — Separate from production. Test deployments before promoting to production cluster.</p>
         <ul>
-          <li><span class="label">Future:</span> Join as Proxmox Node 4 for full 4-node HA</li>
-          <li><span class="label">Or:</span> Bare-metal Linux with Docker Compose</li>
-          <li><span class="label">Or:</span> Extra storage node (if you add HDDs)</li>
+          <li><span class="label">OS:</span> Proxmox VE</li>
+          <li><span class="label">Boot:</span> Kingston NV2 500GB M.2 2280 NVMe</li>
+          <li><span class="label">Workloads:</span> Staging K8s + VMs for testing</li>
+          <li><span class="label">Backup:</span> Restic/Borg for production cluster configs</li>
         </ul>
       </div>
     </div>
 
     <div class="note a" style="margin-top:1rem">
-      <strong>RAM note:</strong> Consider upgrading to 32 GB (2×16 GB DDR4-2666 UDIMM 288-pin) per cluster node (~€155–310 per node). HP needs DDR4-3200 UDIMM (288-pin) — not swappable with cluster RAM. k3s control plane needs ~4 GB minimum; workers need ~4 GB each.
+      <strong>RAM note:</strong> Consider upgrading to 32 GB (2×16 GB DDR4-2666 UDIMM 288-pin) per Talos cluster node (~€155–310 per node). HP needs DDR4-3200 UDIMM (288-pin) — not swappable with cluster RAM.
     </div>
   </div>
 
@@ -601,46 +681,43 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="step">
         <div class="step-num s1">1</div>
         <div class="step-content">
-          <h4>Install Proxmox VE on all 3 cluster nodes</h4>
-          <p>Download Proxmox VE ISO (<a href="https://www.proxmox.com/en/downloads/proxmox-virtual-environment" target="_blank">proxmox.com</a>). Boot each machine from USB. Install on the NVMe drive. Each node gets a static IP on your network. Set up the Proxmox cluster by adding nodes together from the web UI (Datacenter → Cluster → Create Cluster on first node, then Add Node on others). All 3 nodes form one HA cluster.
-          <br><br><strong>OS:</strong> Proxmox is Debian-based Linux — no Windows anywhere.
+          <h4>Install Talos Linux on 3 cluster nodes</h4>
+          <p>Generate cluster configuration with <code>talosctl cluster generate</code>. Flash Talos to the Samsung PM893 480GB boot drives (separate from data drives). Each node gets a static IP. Talos is fully immutable and API-driven — no SSH, no shell access. All configuration via the API or <code>talosctl</code> CLI.
+          <br><br><strong>Docs:</strong> <a href="https://www.talos.dev/latest/talos-guides/install/server-amd64/" target="_blank">talos.dev — Install on bare metal</a>
         </div>
       </div>
       <div class="step">
         <div class="step-num s2">2</div>
         <div class="step-content">
-          <h4>Configure Proxmox networking &amp; storage</h4>
-          <p>Set up a Linux bridge (<code>vmbr0</code>) for VM networking connected to your physical switch. Configure Proxmox's built-in storage (local ZFS or LVM). Connect all 3 machines via the TP-Link switch for inter-node communication. Set up Corosync (automatic during cluster creation) for cluster heartbeat.
-          <br><br><strong>Key guides:</strong> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">TechCommune k3s on Proxmox</a> · <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">PocToProd k3s guide</a>
+          <h4>Configure Longhorn distributed storage</h4>
+          <p>Deploy Longhorn to the cluster — it will use the Samsung PM893 960GB data drives on each node for replicated block storage. With 3 nodes and 3 replicas, you get full redundancy (any single node failure is tolerated). Enterprise SSDs with PLP ensure data integrity during power loss.
+          <br><br><strong>Docs:</strong> <a href="https://longhorn.io/docs/" target="_blank">longhorn.io</a>
         </div>
       </div>
       <div class="step">
         <div class="step-num s3">3</div>
         <div class="step-content">
-          <h4>Deploy k3s Kubernetes cluster (1 control plane + 2 workers)</h4>
-          <p>Create 3 Ubuntu Server VMs (or use Proxmox LXC containers). Install k3s on each:
-            <br>• Control plane: <code>curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--disable=servicelb" sh -</code>
-            <br>• Workers: join with the token from the control plane
-            <br><br>k3s is lightweight Kubernetes — single binary, minimal RAM, perfect for homelab. It includes Helm, Traefik ingress, and Longhorn by default. <strong>Guide:</strong> <a href="https://computingforgeeks.com/install-kubernetes-cluster-proxmox/" target="_blank">ComputingForgeeks</a> · <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">osialek/homelab-k3s-proxmox</a>
+          <h4>Deploy workloads: media, apps, coding agents</h4>
+          <p>Deploy services as Helm charts or Deployments on the Talos cluster:
+            <br>• <strong>Media:</strong> Jellyfin or Plex (Jellyfin is free/open source)
+            <br>• <strong>Dashboard:</strong> Homepage or Dashy for a single view of all services
+            <br>• <strong>Ingress:</strong> Traefik for exposing services with Let's Encrypt HTTPS
+            <br>• <strong>Coding agents:</strong> Run as containers on the cluster
+            <br>• <strong>Code:</strong> Gitea or Codeberg for self-hosted repos
         </div>
       </div>
       <div class="step">
         <div class="step-num s4">4</div>
         <div class="step-content">
-          <h4>Deploy workloads: media, apps, coding agents</h4>
-          <p>Deploy services as Helm charts or Deployments on the k3s cluster:
-            <br>• <strong>Media:</strong> Jellyfin or Plex (Jellyfin is free/open source) + Radarr/Sonarr if needed
-            <br>• <strong>Dashboard:</strong> Homepage or Dashy for a single view of all services
-            <br>• <strong>Exposed apps:</strong> Use Traefik Ingress (included with k3s) to expose services — add a reverse proxy with Let's Encrypt for HTTPS
-            <br>• <strong>Coding agents:</strong> Run as containers or in VMs — no AI needed, just automation
-            <br>• <strong>Docker:</strong> Available inside k3s workers and as Docker Compose in separate VMs/LXCs
+          <h4>Set up 3rd Dell with Proxmox</h4>
+          <p>Install Proxmox VE on the 3rd Dell (NVMe boot). Use it for staging K8s deployments before promoting to production. Configure it as backup destination for the Talos cluster (configs, manifests, state). <strong>Docs:</strong> <a href="https://www.proxmox.com/en/downloads/proxmox-virtual-environment" target="_blank">proxmox.com</a>
         </div>
       </div>
       <div class="step">
         <div class="step-num s5">5</div>
         <div class="step-content">
-          <h4>Set up HP as backup server (separate from cluster)</h4>
-          <p>Install Ubuntu Server or Proxmox on the HP. Configure it to pull Proxmox cluster configs, VM snapshots, and Kubernetes state from the 3-node cluster. The HP is on the same network but NOT in the Proxmox cluster. <strong>See the "HP Backup" page for details.</strong>
+          <h4>Configure HP as NAS</h4>
+          <p>Install TrueNAS Scale or OpenMediaVault on the HP. Mount the 2× 3.5" HDDs. Use it to store backups of Talos cluster configs, Longhorn snapshots, VM states, and any media files. <strong>See the "HP NAS" page for details.</strong>
         </div>
       </div>
     </div>
@@ -653,44 +730,43 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="arch-card">
         <h3><span class="badge green">Must Have</span> Essential Setup</h3>
         <ul>
-          <li><span class="label">OS:</span> Proxmox VE (Debian-based Linux) on all 3 cluster nodes</li>
+          <li><span class="label">OS:</span> Talos Linux (bare metal, 3 nodes)</li>
           <li><span class="label">Network:</span> TP-Link 8-port Gigabit switch + Cat5e cables</li>
-          <li><span class="label">Storage:</span> M.2 2280 NVMe boot drives (PCIe 3.0 x4) + SATA 3 primary storage (2.5" SSD or 3.5" HDD)</li>
-          <li><span class="label">K8s:</span> k3s (lightweight Kubernetes)</li>
-          <li><span class="label">VM storage:</span> Longhorn (distributed block storage on k3s)</li>
-          <li><span class="label">Static IPs:</span> Reserve IPs for all cluster nodes + VMs</li>
+          <li><span class="label">Storage:</span> Samsung PM893 SATA SSDs (boot 480GB + data 960GB per node)</li>
+          <li><span class="label">K8s:</span> Kubernetes (managed by Talos)</li>
+          <li><span class="label">Block storage:</span> Longhorn (replicated, 3 replicas)</li>
+          <li><span class="label">Static IPs:</span> Reserve IPs for all nodes</li>
         </ul>
       </div>
       <div class="arch-card">
         <h3><span class="badge purple">Nice to Have</span> Enhanced Setup</h3>
         <ul>
-          <li><span class="label">RAM upgrade:</span> 32 GB per node (2×16 GB DDR4-2666 UDIMM 288-pin) for comfortable VM workloads</li>
-          <li><span class="label">NAS:</span> External NAS or USB-connected drives for media storage</li>
+          <li><span class="label">RAM upgrade:</span> 32 GB per Talos node (2×16 GB DDR4-2666 UDIMM 288-pin)</li>
           <li><span class="label">UPS:</span> Uninterruptible power for graceful shutdowns</li>
           <li><span class="label">Dynamic DNS:</span> For remote access (e.g., DuckDNS, No-IP)</li>
           <li><span class="label">Monitoring:</span> Prometheus + Grafana on the cluster</li>
           <li><span class="label">Cert Manager:</span> Auto-SSL certs for exposed services</li>
+          <li><span class="label">ArgoCD:</span> GitOps for managing K8s deployments</li>
         </ul>
       </div>
       <div class="arch-card">
         <h3><span class="badge amber">Consider Later</span> When You Scale</h3>
         <ul>
-          <li><span class="label">Node 4:</span> Add Dell #3 to the Proxmox cluster for full HA</li>
-          <li><span class="label">NAS hardware:</span> Dedicated NAS for centralized storage (ZFS pool)</li>
-          <li><span class="label">Rook/Ceph:</span> Enterprise-grade distributed storage (heavy for this setup)</li>
-          <li><span class="label">ArgoCD:</span> GitOps for managing K8s deployments</li>
-          <li><span class="label">Portainer:</span> Docker UI if running Docker Compose outside K8s</li>
+          <li><span class="label">Node 4:</span> Add more hardware to the Talos cluster</li>
+          <li><span class="label">Rook/Ceph:</span> Enterprise-grade distributed storage (if Longhorn isn't enough)</li>
+          <li><span class="label">External storage:</span> Larger NAS for media/archive</li>
+          <li><span class="label">MetalLB:</span> Load balancer for bare-metal K8s</li>
+          <li><span class="label">Velero:</span> K8s backup to HP NAS</li>
         </ul>
       </div>
       <div class="arch-card">
         <h3><span class="badge blue">Key References</span> Guides &amp; Resources</h3>
         <ul>
-          <li><span class="label">k3s on Proxmox:</span> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">TechCommune</a></li>
-          <li><span class="label">k3s bootstrap:</span> <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">PocToProd</a></li>
-          <li><span class="label">3-node k3s guide:</span> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">osialek/homelab-k3s-proxmox</a></li>
+          <li><span class="label">Talos docs:</span> <a href="https://www.talos.dev/latest/talos-guides/" target="_blank">talos.dev</a></li>
+          <li><span class="label">Talos bare metal:</span> <a href="https://www.talos.dev/latest/talos-guides/install/server-amd64/" target="_blank">talos.dev — Install guide</a></li>
+          <li><span class="label">Longhorn:</span> <a href="https://longhorn.io/docs/" target="_blank">longhorn.io</a></li>
+          <li><span class="label">Homelab K8s (GitHub):</span> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">osialek/homelab-k3s-proxmox</a></li>
           <li><span class="label">Docker media server:</span> <a href="https://www.simplehomelab.com/ultimate-docker-media-server/" target="_blank">SimpleHomelab</a></li>
-          <li><span class="label">Proxmox best practices:</span> <a href="https://wz-it.com/en/knowledge/kubernetes/kubernetes-on-proxmox/" target="_blank">wz-it.com</a></li>
-          <li><span class="label">k8s on Proxmox (kubeadm):</span> <a href="https://computingforgeeks.com/install-kubernetes-cluster-proxmox/" target="_blank">ComputingForgeeks</a></li>
         </ul>
       </div>
     </div>
@@ -698,51 +774,48 @@ mono{font-family:'JetBrains Mono',monospace}
 
 </div>
 
-<!-- ═══════════════ PAGE 4: HP BACKUP ═══════════════ -->
+<!-- ═══════════════ PAGE 4: HP NAS ═══════════════ -->
 <div class="page" id="hp">
 
   <div class="section">
-    <h2>HP ProDesk 295 G6 — Backup Role</h2>
+    <h2>HP ProDesk 295 G6 — NAS Role</h2>
 
     <div class="note b" style="margin-bottom:1rem">
-      <strong>Role:</strong> Configuration backup server. The HP is NOT part of the Proxmox cluster. It sits on the same network, running Linux, to back up cluster configs, VM states, and Kubernetes manifests from the 3-node cluster.
+      <strong>Role:</strong> Network-attached storage. The HP has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared with caddy — both accept 3.5" drives directly). It stores backups for the Talos cluster and any media files. Not part of the K8s cluster.
     </div>
 
     <div class="nas-grid">
       <div class="nas-card">
-        <h3>What It Backs Up</h3>
-        <div class="nas-sub">From the 3-node Proxmox cluster</div>
+        <h3>What It Stores</h3>
+        <div class="nas-sub">From the Talos K8s cluster + 3rd Dell</div>
         <ul class="nas-list">
-          <li><span>Proxmox cluster configuration (corosync, pve-cluster)</span><span class="n-price">automatic</span></li>
-          <li><span>VM/LXC config files (/etc/pve/)</span><span class="n-price">scheduled</span></li>
-          <li><span>k3s Kubernetes state (etcd snapshots)</span><span class="n-price">scheduled</span></li>
-          <li><span>Helm release configs / manifests</span><span class="n-price">scheduled</span></li>
-          <li><span>Longhorn volumes (if storage budget allows)</span><span class="n-price">optional</span></li>
-          <li><span>Docker Compose files</span><span class="n-price">scheduled</span></li>
+          <li><span>Talos cluster configs (talosctl YAML)</span><span class="n-price">scheduled</span></li>
+          <li><span>Kubernetes manifests + Helm releases</span><span class="n-price">scheduled</span></li>
+          <li><span>Longhorn volume snapshots</span><span class="n-price">scheduled</span></li>
+          <li><span>Proxmox VM states (from 3rd Dell)</span><span class="n-price">scheduled</span></li>
+          <li><span>Personal files / media archive</span><span class="n-price">manual</span></li>
+          <li><span>Certificates + secrets backup</span><span class="n-price">automatic</span></li>
         </ul>
       </div>
       <div class="nas-card">
         <h3>HP Setup &amp; Tools</h3>
-        <div class="nas-sub">Linux only · No Proxmox cluster membership</div>
+        <div class="nas-sub">Linux only · Not in K8s cluster</div>
         <ul class="nas-list">
-          <li><span>OS: Ubuntu Server 24.04 LTS</span><span class="n-price">free</span></li>
-          <li><span>Proxmox Backup Server client (pbs-client)</span><span class="n-price">free</span></li>
-          <li><span>Restic or BorgBackup for file backups</span><span class="n-price">free</span></li>
-          <li><span>kubectl for K8s config exports</span><span class="n-price">free</span></li>
-          <li><span>Cron jobs for scheduled backups</span><span class="n-price">free</span></li>
-          <li><span>SATA 3 (6Gb/s) drive — 3.5" fits directly, 2.5" needs caddy</span><span class="n-price">note</span></li>
+          <li><span>OS: TrueNAS Scale or OpenMediaVault</span><span class="n-price">free</span></li>
+          <li><span>2× 3.5" HDD (IronWolf / WD Red Plus)</span><span class="n-price">~€120–140</span></li>
+          <li><span>RAID 1 (mirroring) or ZFS mirror</span><span class="n-price">built-in</span></li>
+          <li><span>Restic / BorgBackup for cluster data</span><span class="n-price">free</span></li>
+          <li><span>SMB/NFS shares for network access</span><span class="n-price">free</span></li>
+          <li><span>HP already has SATA power splitter</span><span class="n-price">no extras</span></li>
         </ul>
       </div>
     </div>
 
     <div class="note g" style="margin-top:1rem">
-      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200 UDIMM 288-pin) + 500 GB NVMe boot (M.2 2280, PCIe 3.0 x4) + primary storage.<br>
-      SATA 3 (6Gb/s) — same interface as all other machines. Standard 3.5" HDD (desktop) fits directly in the HP bay; 2.5" SSD/HDD (7mm/9.5mm) requires the included caddy adapter. ~€419–625 total.
+      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200 UDIMM 288-pin) + M.2 2280 NVMe boot + 2× 3.5" HDD.<br>
+      Both 3.5" bays accept HDDs directly — no caddy needed. ~€450–570 total (RAM + boot + 2× HDD).
     </div>
 
-    <div class="note a">
-      <strong>HP was considered for:</strong> NAS server with TrueNAS (RAIDZ1, 3.5" HDDs), or full cluster member. Both rejected — RAM is DDR4-3200 UDIMM (incompatible with cluster's DDR4-2666), and you want it dedicated for backup. NAS hardware will be added later as separate device.
-    </div>
   </div>
 
 </div>
@@ -788,11 +861,10 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="src-block">
         <h3>Homelab Architecture References</h3>
         <ul>
-          <li><strong>k3s on Proxmox:</strong> <a href="https://techcommune.org/docs/devops/kubernetes-on-proxmox.html" target="_blank">techcommune.org</a></li>
-          <li><strong>k3s Bootstrap Guide:</strong> <a href="https://www.poctoprod.org/pages/proxmox/workloads/kubernetes/vm-build-and-k3s-bootstrap" target="_blank">poctoprod.org</a></li>
-          <li><strong>Homelab k3s Proxmox (GitHub):</strong> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">github.com/osialek/homelab-k3s-proxmox</a></li>
-          <li><strong>Proxmox + K8s Architecture:</strong> <a href="https://wz-it.com/en/knowledge/kubernetes/kubernetes-on-proxmox/" target="_blank">wz-it.com</a></li>
-          <li><strong>Proxmox Considerations:</strong> <a href="https://onedr0p.github.io/home-ops/archive/proxmox-considerations.html" target="_blank">onedr0p.github.io</a></li>
+          <li><strong>Talos Linux docs:</strong> <a href="https://www.talos.dev/latest/talos-guides/" target="_blank">talos.dev</a></li>
+          <li><strong>Talos bare metal install:</strong> <a href="https://www.talos.dev/latest/talos-guides/install/server-amd64/" target="_blank">talos.dev — Install guide</a></li>
+          <li><strong>Longhorn storage:</strong> <a href="https://longhorn.io/docs/" target="_blank">longhorn.io</a></li>
+          <li><strong>Homelab K8s (GitHub):</strong> <a href="https://github.com/osialek/homelab-k3s-proxmox" target="_blank">github.com/osialek/homelab-k3s-proxmox</a></li>
           <li><strong>Docker Media Server Guide:</strong> <a href="https://www.simplehomelab.com/ultimate-docker-media-server/" target="_blank">simplehomelab.com</a></li>
         </ul>
       </div>
@@ -805,7 +877,7 @@ mono{font-family:'JetBrains Mono',monospace}
 
 <div class="footer">
   Prices from Dec 2026 — confirm at checkout before buying · All 5 machines verified compatible<br>
-  Specs sourced from official Lenovo PSREF, HP Support, Dell Support documentation
+  Talos K8s cluster: 1× Lenovo + 2× Dell · 3rd Dell: Proxmox backup · HP: NAS (2× 3.5" HDD)
 </div>
 
 <script>

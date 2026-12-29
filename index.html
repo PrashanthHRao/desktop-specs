@@ -318,8 +318,8 @@ mono{font-family:'JetBrains Mono',monospace}
     <div class="note b" style="margin-bottom:1rem">
       <strong>Quick summary — what to buy:</strong><br>
       <strong>Talos K8s cluster (3 nodes):</strong> Samsung PM893 480GB SATA SSD boot (×3) + PM893 960GB SATA SSD data (×3) · Dell needs F3TJ0 dual caddy (×2) · Lenovo needs 2.5"→3.5" bracket + SATA cable<br>
-      <strong>3rd Dell (Proxmox + staging):</strong> M.2 2280 NVMe boot for Proxmox + VMs · may also need F3TJ0 caddy if using SATA<br>
-      <strong>HP NAS:</strong> 2× 3.5" HDD (WD Red Plus / Seagate IronWolf) · 2 bays confirmed (one direct, one shared w/ caddy)<br>
+      <strong>3rd Dell (Proxmox + staging):</strong> M.2 2280 NVMe boot + 4TB 3.5" HDD for backup storage (photos, K8s configs/snapshots) · needs F3TJ0 caddy<br>
+      <strong>HP NAS:</strong> 2× 4TB 3.5" HDD RAID 1 (mirrored ~4TB usable) · 2 bays confirmed (one direct, one shared w/ caddy)<br>
       <strong>HP RAM:</strong> 32 GB DDR4-3200 UDIMM (2×16 GB, 288-pin). Not swappable with cluster RAM.<br>
       <strong>Cluster RAM (optional):</strong> 32 GB DDR4-2666 UDIMM (2×16 GB, 288-pin) per node. Lenovo & Dell RAM is interchangeable.<br>
       <strong>Networking:</strong> 8-port Gigabit switch + Cat5e LAN cables + IEC C13 power cables (×5).
@@ -357,24 +357,35 @@ mono{font-family:'JetBrains Mono',monospace}
         <div class="part">
           <div class="part-head"><span class="part-name">3rd Dell — Boot: Kingston NV2 500GB M.2 2280 NVMe (PCIe 3.0 x4) — Proxmox + staging</span><span class="part-price">~€50–65</span></div>
           <div class="part-dets">
-            Kingston NV2 500 GB (SNVS30001/500G) · M.2 2280 (22mm × 80mm) · PCIe 3.0 x4 NVMe · 3,500 MB/s read · Proxmox host OS + VM disk storage<br>
+            Kingston NV2 500 GB (SNVS30001/500G) · M.2 2280 (22mm × 80mm) · PCIe 3.0 x4 NVMe · 3,500 MB/s read · Proxmox host OS + staging VM disk storage<br>
             <strong>Spec to search:</strong> "M.2 2280 NVMe" — any brand, 500GB–1TB. Sector = 4K native.<br>
             Amazon.ie: <a href="https://www.amazon.ie/s?k=Kingston+NV2+500GB+NVMe" target="_blank">search</a>
           </div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">HP NAS — 3.5" Desktop HDD (SATA 3, 6Gb/s) — 2 bays available, no caddy needed</span><span class="part-price">~€60–140 ea</span></div>
+          <div class="part-head"><span class="part-name">3rd Dell — Backup: 4TB 3.5" Desktop HDD (SATA 3, 6Gb/s) — photos + K8s configs/snapshots</span><span class="part-price">~€70–130</span></div>
           <div class="part-dets">
-            HP 295 G6 MT has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared w/ caddy) — both accept 3.5" drives directly. HP has SATA power splitter built in.<br><br>
-            <strong style="color:var(--text)">Option 1 — NAS drives (24/7, CMR, RV sensors):</strong><br>
-            <strong>Seagate IronWolf 2 TB</strong> (ST2000VN004) · 3.5" SATA 3 · 5900 RPM · CMR · ~€60–70<br>
-            <strong>WD Red Plus 2 TB</strong> (WD20EFPZ) · 3.5" SATA 3 · 5400 RPM · CMR · ~€70–80<br>
-            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · ~€120–140<br><br>
-            <strong style="color:var(--text)">Option 2 — Consumer (cheaper):</strong><br>
-            <strong>WD Blue 2 TB</strong> (WD20EZBX) · 3.5" SATA 3 · 7200 RPM · ~€40–50<br><br>
-            Amazon.ie: <a href="https://www.amazon.ie/s?k=Seagate+IronWolf+HDD" target="_blank">IronWolf</a> · <a href="https://www.amazon.ie/s?k=WD+Red+Plus+HDD" target="_blank">WD Red</a><br>
-            Total (2× IronWolf 2TB): <strong>~€120–140</strong>
+            4TB 3.5" SATA HDD for backup storage: important photos, Talos cluster configs, VM snapshots. Needs F3TJ0 caddy (already buying for cluster Dells).<br><br>
+            <strong style="color:var(--text)">Option 1 — Desktop (cheaper):</strong><br>
+            <strong>WD Blue 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 7200 RPM · ~€70–85<br>
+            <strong>Seagate Barracuda 4 TB</strong> (ST4000DM004) · 3.5" SATA 3 · 7200 RPM · ~€65–80<br><br>
+            <strong style="color:var(--text)">Option 2 — NAS-grade (24/7):</strong><br>
+            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · ~€120–140<br>
+            <strong>WD Red Plus 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 5400 RPM · CMR · ~€130–150<br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=4TB+3.5+inch+hard+drive" target="_blank">search</a>
+          </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP NAS — 4TB 3.5" Desktop HDD ×2 (RAID 1 mirror, ~4TB usable)</span><span class="part-price">~€60–140 ea</span></div>
+          <div class="part-dets">
+            HP 295 G6 MT has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared w/ caddy) — both accept 3.5" drives directly. HP has SATA power splitter built in. RAID 1 = mirrored, one drive can fail with no data loss.<br><br>
+            <strong style="color:var(--text)">NAS-grade (24/7, CMR, RV sensors):</strong><br>
+            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · ~€120–140 ea<br>
+            <strong>WD Red Plus 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 5400 RPM · CMR · ~€130–150 ea<br><br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=Seagate+IronWolf+4TB+HDD" target="_blank">IronWolf</a> · <a href="https://www.amazon.ie/s?k=WD+Red+Plus+4TB+HDD" target="_blank">WD Red</a><br>
+            Total (2× IronWolf 4TB): <strong>~€240–280</strong>
           </div>
         </div>
 
@@ -458,8 +469,13 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">HP NAS — 3.5" Desktop HDD (×2) — 2 bays, no caddy needed</span><span class="part-price">~₹3–7K ea</span></div>
-          <div class="part-dets">Seagate IronWolf 2TB (~₹4–5K) or WD Red Plus 2TB (~₹5–6K) or WD Blue 2TB (~₹3–4K). Both 3.5" bays accept drives directly. Total (2×): <strong>~₹6–14K</strong></div>
+          <div class="part-head"><span class="part-name">3rd Dell — Backup: 4TB 3.5" HDD — photos + K8s configs/snapshots</span><span class="part-price">~₹5–7K</span></div>
+          <div class="part-dets">WD Blue 4TB (~₹5–6K) or IronWolf 4TB (~₹7–9K). Needs F3TJ0 caddy (already buying).</div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP NAS — 4TB 3.5" HDD ×2 (RAID 1 mirror, ~4TB usable)</span><span class="part-price">~₹5–9K ea</span></div>
+          <div class="part-dets">Seagate IronWolf 4TB (~₹7–9K) or WD Red Plus 4TB (~₹8–10K). Both 3.5" bays accept drives directly. Total (2×): <strong>~₹14–18K</strong></div>
         </div>
 
         <div class="part">
@@ -507,11 +523,12 @@ mono{font-family:'JetBrains Mono',monospace}
             <tr><td class="rl">Boot: PM893 480GB SATA SSD</td><td>€105–135</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€105–135</strong></td></tr>
             <tr><td class="rl">Data: PM893 960GB SATA SSD</td><td>€120–165</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€120–165</strong></td></tr>
             <tr><td class="rl">Boot: NVMe 500GB (M.2 2280)</td><td>—</td><td>~€50–65</td><td>—</td><td>—</td><td class="mono"><strong>~€50–65</strong></td></tr>
-            <tr><td class="rl">NAS: 3.5" HDD (×2)</td><td>—</td><td>—</td><td>~€120–140</td><td>—</td><td class="mono"><strong>~€120–140</strong></td></tr>
+            <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~€70–140</td><td>—</td><td>—</td><td class="mono"><strong>~€70–140</strong></td></tr>
+            <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~€240–280</td><td>—</td><td class="mono"><strong>~€240–280</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~€33–42</td><td>~€2–5</td><td>—</td><td>—</td><td class="mono"><strong>~€35–47</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~€58–104</td><td class="mono"><strong>~€58–104</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€748–1,026</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€890–1,210</td></tr>
           </tbody>
         </table>
       </div>
@@ -525,11 +542,12 @@ mono{font-family:'JetBrains Mono',monospace}
             <tr><td class="rl">Boot: PM893 480GB SATA SSD</td><td>~₹4.5–6K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹4.5–6K</strong></td></tr>
             <tr><td class="rl">Data: PM893 960GB SATA SSD</td><td>~₹6–9K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–9K</strong></td></tr>
             <tr><td class="rl">Boot: NVMe 500GB (M.2 2280)</td><td>—</td><td>~₹3–4K</td><td>—</td><td>—</td><td class="mono"><strong>~₹3–4K</strong></td></tr>
-            <tr><td class="rl">NAS: 3.5" HDD (×2)</td><td>—</td><td>—</td><td>~₹6–14K</td><td>—</td><td class="mono"><strong>~₹6–14K</strong></td></tr>
+            <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~₹5–7K</td><td>—</td><td>—</td><td class="mono"><strong>~₹5–7K</strong></td></tr>
+            <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~₹14–18K</td><td>—</td><td class="mono"><strong>~₹14–18K</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~₹1.4–2.4K</td><td>~₹50–150</td><td>—</td><td>—</td><td class="mono"><strong>~₹1.5–2.5K</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~₹2.4–3.8K</td><td class="mono"><strong>~₹2.4–3.8K</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹30.4–48.3K</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹38–57K</td></tr>
           </tbody>
         </table>
       </div>
@@ -608,11 +626,11 @@ mono{font-family:'JetBrains Mono',monospace}
       </div>
 
       <div class="layer phy">
-        <div class="layer-head">HP — NAS (2× 3.5" HDD)</div>
+        <div class="layer-head">HP — NAS (2× 4TB 3.5" HDD, RAID 1)</div>
         <div class="layer-items">
-          <span class="layer-item bkp">IronWolf / WD Red Plus 2-4TB ×2</span>
+          <span class="layer-item bkp">IronWolf / WD Red Plus 4TB ×2</span>
           <span class="layer-item bkp">Cluster configs backup</span>
-          <span class="layer-item bkp">VM states + Longhorn snapshots</span>
+          <span class="layer-item bkp">Longhorn snapshots + photos</span>
         </div>
       </div>
 
@@ -659,10 +677,11 @@ mono{font-family:'JetBrains Mono',monospace}
       </div>
       <div class="arch-card">
         <h3><span class="badge amber">Staging</span> Dell 5060 SFF #3</h3>
-        <p><strong>Role: Proxmox backup + staging K8s</strong> — Separate from production. Test deployments before promoting to production cluster.</p>
+        <p><strong>Role: Proxmox backup + staging K8s</strong> — Separate from production. Test deployments before promoting to production cluster. NVMe for boot + staging VMs, 4TB HDD for photo storage + cluster backups.</p>
         <ul>
           <li><span class="label">OS:</span> Proxmox VE</li>
           <li><span class="label">Boot:</span> Kingston NV2 500GB M.2 2280 NVMe</li>
+          <li><span class="label">Backup:</span> 4TB 3.5" HDD (photos, K8s configs/snapshots)</li>
           <li><span class="label">Workloads:</span> Staging K8s + VMs for testing</li>
           <li><span class="label">Backup:</span> Restic/Borg for production cluster configs</li>
         </ul>
@@ -781,7 +800,7 @@ mono{font-family:'JetBrains Mono',monospace}
     <h2>HP ProDesk 295 G6 — NAS Role</h2>
 
     <div class="note b" style="margin-bottom:1rem">
-      <strong>Role:</strong> Network-attached storage. The HP has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared with caddy — both accept 3.5" drives directly). It stores backups for the Talos cluster and any media files. Not part of the K8s cluster.
+      <strong>Role:</strong> Network-attached storage. The HP has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared with caddy — both accept 3.5" drives directly). Configured with <strong>4TB × 2 in RAID 1</strong> (mirrored, ~4TB usable — one drive can fail). Stores backups for the Talos cluster, photos, and any media files. Not part of the K8s cluster.
     </div>
 
     <div class="nas-grid">
@@ -793,6 +812,7 @@ mono{font-family:'JetBrains Mono',monospace}
           <li><span>Kubernetes manifests + Helm releases</span><span class="n-price">scheduled</span></li>
           <li><span>Longhorn volume snapshots</span><span class="n-price">scheduled</span></li>
           <li><span>Proxmox VM states (from 3rd Dell)</span><span class="n-price">scheduled</span></li>
+          <li><span>Important photos (from 3rd Dell backup)</span><span class="n-price">scheduled</span></li>
           <li><span>Personal files / media archive</span><span class="n-price">manual</span></li>
           <li><span>Certificates + secrets backup</span><span class="n-price">automatic</span></li>
         </ul>
@@ -802,7 +822,7 @@ mono{font-family:'JetBrains Mono',monospace}
         <div class="nas-sub">Linux only · Not in K8s cluster</div>
         <ul class="nas-list">
           <li><span>OS: TrueNAS Scale or OpenMediaVault</span><span class="n-price">free</span></li>
-          <li><span>2× 3.5" HDD (IronWolf / WD Red Plus)</span><span class="n-price">~€120–140</span></li>
+          <li><span>2× 4TB 3.5" HDD (IronWolf / WD Red Plus, RAID 1)</span><span class="n-price">~€120–140</span></li>
           <li><span>RAID 1 (mirroring) or ZFS mirror</span><span class="n-price">built-in</span></li>
           <li><span>Restic / BorgBackup for cluster data</span><span class="n-price">free</span></li>
           <li><span>SMB/NFS shares for network access</span><span class="n-price">free</span></li>
@@ -812,8 +832,8 @@ mono{font-family:'JetBrains Mono',monospace}
     </div>
 
     <div class="note g" style="margin-top:1rem">
-      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200 UDIMM 288-pin) + M.2 2280 NVMe boot + 2× 3.5" HDD.<br>
-      Both 3.5" bays accept HDDs directly — no caddy needed. ~€450–570 total (RAM + boot + 2× HDD).
+      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200 UDIMM 288-pin) + M.2 2280 NVMe boot + 2× 4TB 3.5" HDD (RAID 1).<br>
+      Both 3.5" bays accept HDDs directly — no caddy needed. ~€620–860 total (RAM + boot + 2× 4TB HDD).
     </div>
 
   </div>

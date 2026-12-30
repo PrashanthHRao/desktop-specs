@@ -320,7 +320,7 @@ mono{font-family:'JetBrains Mono',monospace}
       <strong>Quick summary — what to buy:</strong><br>
       <strong>Talos K8s cluster (3 nodes):</strong> Intel D3-S4510 240GB SATA SSD boot (×3) + D3-S4510 960GB SATA SSD data (×3) · Dell needs F3TJ0 dual caddy (×3) · Lenovo needs 2.5"→3.5" bracket + SATA splitter<br>
       <strong>3rd Dell (Proxmox + staging):</strong> Crucial P3 500GB M.2 2280 NVMe boot + WD Blue 4TB 3.5" HDD for backup storage (photos, K8s configs/snapshots) · needs F3TJ0 caddy<br>
-      <strong>HP NAS:</strong> 2× 4TB 3.5" HDD RAID 1 (mirrored ~4TB usable) · 2 bays confirmed (one direct, one shared w/ caddy)<br>
+      <strong>HP NAS:</strong> 2× 4TB 3.5" HDD RAID 1 (mirrored ~4TB usable) · M.2 2280 NVMe boot (Kingston NV2 500GB) · 2 bays confirmed (one direct, one shared w/ caddy)<br>
       <strong>HP RAM:</strong> 32 GB DDR4-3200 UDIMM (2×16 GB, 288-pin). Not swappable with cluster RAM.<br>
       <strong>Cluster RAM (optional):</strong> 32 GB DDR4-2666 UDIMM (2×16 GB, 288-pin) per node. Lenovo & Dell RAM is interchangeable.<br>
       <strong>Networking:</strong> 8-port Gigabit switch + Cat5e LAN cables + IEC C13 power cables (×5).
@@ -388,6 +388,11 @@ mono{font-family:'JetBrains Mono',monospace}
             eBay.de: <a href="https://www.ebay.de/sch/i.html?_nkw=Seagate+IronWolf+4TB+new&LH_BIN=1&_sop=15" target="_blank">IronWolf</a> · <a href="https://www.ebay.de/sch/i.html?_nkw=WD+Red+Plus+4TB+HDD+new+WD40+EFPX&LH_BIN=1&_sop=15" target="_blank">WD Red</a><br>
             Total (2× IronWolf 4TB): <strong>~€354–466</strong>
           </div>
+        </div>
+
+        <div class="part">
+          <div class="part-head"><span class="part-name">HP NAS — Boot: Kingston NV2 500GB M.2 2280 NVMe (PCIe 3.0 x4)</span><span class="part-price">~€45–55</span></div>
+          <div class="part-dets">NAS OS (TrueNAS Scale / OpenMediaVault) boot drive. Both 3.5" bays are data drives, so boot must come from M.2. Amazon.ie: <a href="https://www.amazon.ie/s?k=Kingston+NV2+500GB+NVMe" target="_blank">check price</a></div>
         </div>
 
         <div class="part">
@@ -489,6 +494,11 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
 
         <div class="part">
+          <div class="part-head"><span class="part-name">HP NAS — Boot: Kingston NV2 500GB M.2 2280 NVMe (PCIe 3.0 x4)</span><span class="part-price">~₹2.5–4K</span></div>
+          <div class="part-dets">NAS OS boot drive. Both 3.5" bays are data drives. Kingston NV2 500GB: ~₹2,499–4,009 (Flipkart). Amazon.in: <a href="https://www.amazon.in/s?k=Kingston+NV2+500GB+NVMe" target="_blank">search</a></div>
+        </div>
+
+        <div class="part">
           <div class="part-head"><span class="part-name">HP — RAM 32 GB DDR4-3200 UDIMM (2×16 GB)</span><span class="part-price">~₹33–43K</span></div>
           <div class="part-dets"><strong>Crucial Pro 32GB DDR4-3200</strong> (CP2K16G4DFRA32A): <strong>~₹32,619</strong> (Amazon.in, currently OOS). <strong>Crucial 32GB DDR4-3200</strong> (CT32G4DFD832A): <strong>~₹43,042</strong>. <strong>Crucial 32GB DDR4-2666</strong> (CT2K16G4DFRA266): <strong>~₹34,919</strong>. 288-pin UDIMM. Amazon.in: <a href="https://www.amazon.in/s?k=Crucial+32GB+DDR4+3200+UDIMM" target="_blank">search</a></div>
         </div>
@@ -536,9 +546,10 @@ mono{font-family:'JetBrains Mono',monospace}
             <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~€159–200</td><td>—</td><td>—</td><td class="mono"><strong>~€159–200</strong></td></tr>
             <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~€354–466</td><td>—</td><td class="mono"><strong>~€354–466</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
+            <tr><td class="rl">HP NAS boot: NV2 500GB NVMe</td><td>—</td><td>—</td><td>~€45–55</td><td>—</td><td class="mono"><strong>~€45–55</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~€33–42</td><td>~€2–5</td><td>—</td><td>—</td><td class="mono"><strong>~€35–47</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~€58–104</td><td class="mono"><strong>~€58–104</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€1,480–1,840</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€1,525–1,895</td></tr>
           </tbody>
         </table>
       </div>
@@ -555,9 +566,10 @@ mono{font-family:'JetBrains Mono',monospace}
             <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~₹22–32K</td><td>—</td><td>—</td><td class="mono"><strong>~₹22–32K</strong></td></tr>
             <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~₹44–51K</td><td>—</td><td class="mono"><strong>~₹44–51K</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~₹33–43K</td><td>—</td><td class="mono"><strong>~₹33–43K</strong></td></tr>
+            <tr><td class="rl">HP NAS boot: NV2 500GB NVMe</td><td>—</td><td>—</td><td>~₹2.5–4K</td><td>—</td><td class="mono"><strong>~₹2.5–4K</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~₹2.6–4.3K</td><td>~₹50–150</td><td>—</td><td>—</td><td class="mono"><strong>~₹2.7–4.5K</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~₹4–5K</td><td class="mono"><strong>~₹4–5K</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹170–230K</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹172–234K</td></tr>
           </tbody>
         </table>
       </div>
@@ -589,6 +601,7 @@ mono{font-family:'JetBrains Mono',monospace}
           <tr><td>3</td><td>3rd Dell boot</td><td>Crucial P3</td><td>Kingston NV2</td><td>WD Blue SN580</td><td>500GB</td><td>1</td><td>€78–93</td></tr>
           <tr><td>4</td><td>3rd Dell backup</td><td>WD Blue 4TB</td><td>Seagate Barracuda</td><td>IronWolf 4TB</td><td>4TB</td><td>1</td><td>€159–200</td></tr>
           <tr><td>5</td><td>HP NAS (×2)</td><td>IronWolf 4TB</td><td>WD Blue 4TB</td><td>WD Red Plus 4TB</td><td>4TB</td><td>2</td><td>€177–233</td></tr>
+          <tr><td>6</td><td>HP NAS boot</td><td>Kingston NV2</td><td>—</td><td>Crucial P3</td><td>500GB</td><td>1</td><td>€45–93</td></tr>
         </tbody>
       </table>
     </div>

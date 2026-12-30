@@ -626,11 +626,11 @@ mono{font-family:'JetBrains Mono',monospace}
       </div>
 
       <div class="layer phy">
-        <div class="layer-head">HP — NAS (2× 4TB 3.5" HDD, RAID 1)</div>
+        <div class="layer-head">HP — NAS (2× 4TB internal, PCIe expansion ready)</div>
         <div class="layer-items">
-          <span class="layer-item bkp">IronWolf / WD Red Plus 4TB ×2</span>
-          <span class="layer-item bkp">Cluster configs backup</span>
-          <span class="layer-item bkp">Longhorn snapshots + photos</span>
+          <span class="layer-item bkp">IronWolf / WD Red Plus 4TB ×2 (RAID 1)</span>
+          <span class="layer-item bkp">Cluster configs + Longhorn snapshots + photos</span>
+          <span class="layer-item bkp">PCIe x16 + x1 slots — HBA card + external JBOD for 4–8 more drives</span>
         </div>
       </div>
 
@@ -773,7 +773,7 @@ mono{font-family:'JetBrains Mono',monospace}
         <ul>
           <li><span class="label">Node 4:</span> Add more hardware to the Talos cluster</li>
           <li><span class="label">Rook/Ceph:</span> Enterprise-grade distributed storage (if Longhorn isn't enough)</li>
-          <li><span class="label">External storage:</span> Larger NAS for media/archive</li>
+          <li><span class="label">External storage:</span> HP NAS expansion via PCIe SATA HBA + external JBOD enclosure (4–8 more 3.5" drives, scalable RAID)</li>
           <li><span class="label">MetalLB:</span> Load balancer for bare-metal K8s</li>
           <li><span class="label">Velero:</span> K8s backup to HP NAS</li>
         </ul>
@@ -800,7 +800,8 @@ mono{font-family:'JetBrains Mono',monospace}
     <h2>HP ProDesk 295 G6 — NAS Role</h2>
 
     <div class="note b" style="margin-bottom:1rem">
-      <strong>Role:</strong> Network-attached storage. The HP has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared with caddy — both accept 3.5" drives directly). Configured with <strong>4TB × 2 in RAID 1</strong> (mirrored, ~4TB usable — one drive can fail). Stores backups for the Talos cluster, photos, and any media files. Not part of the K8s cluster.
+      <strong>Role:</strong> Network-attached storage. The HP has <strong>2× 3.5" HDD bays internally</strong> (bay 1 direct, bay 2 shared with caddy — both accept 3.5" drives directly), starting with <strong>4TB × 2 in RAID 1</strong> (mirrored, ~4TB usable — one drive can fail).<br><br>
+      <strong style="color:var(--text)">Expansion path:</strong> The HP 295 G6 MT has <strong>2× PCIe slots</strong> (1× PCIe 4.0 x16 + 1× x1) — install a SATA HBA card (e.g., LSI 9207-8i, 8-port) and connect an external JBOD enclosure (4-bay or 8-bay with its own PSU). This lets you add 4–8 more 3.5" HDDs for larger ZFS pools, SnapRAID arrays, or additional RAID groups. The Ryzen 12 threads handle ZFS scrubbing and monitoring comfortably.
     </div>
 
     <div class="nas-grid">
@@ -822,18 +823,30 @@ mono{font-family:'JetBrains Mono',monospace}
         <div class="nas-sub">Linux only · Not in K8s cluster</div>
         <ul class="nas-list">
           <li><span>OS: TrueNAS Scale or OpenMediaVault</span><span class="n-price">free</span></li>
-          <li><span>2× 4TB 3.5" HDD (IronWolf / WD Red Plus, RAID 1)</span><span class="n-price">~€120–140</span></li>
+          <li><span>2× 4TB 3.5" HDD internal (IronWolf / WD Red Plus, RAID 1)</span><span class="n-price">~€240–280</span></li>
           <li><span>RAID 1 (mirroring) or ZFS mirror</span><span class="n-price">built-in</span></li>
           <li><span>Restic / BorgBackup for cluster data</span><span class="n-price">free</span></li>
           <li><span>SMB/NFS shares for network access</span><span class="n-price">free</span></li>
           <li><span>HP already has SATA power splitter</span><span class="n-price">no extras</span></li>
         </ul>
       </div>
+      <div class="nas-card">
+        <h3>Future Expansion</h3>
+        <div class="nas-sub">PCIe HBA + external JBOD — add 4–8 more drives</div>
+        <ul class="nas-list">
+          <li><span>PCIe SATA HBA card (LSI 9207-8i, 8× SATA)</span><span class="n-price">~€15–25 (used)</span></li>
+          <li><span>4-bay 3.5" JBOD enclosure (w/ 12V PSU)</span><span class="n-price">~€80–120</span></li>
+          <li><span>8-bay 3.5" JBOD enclosure (w/ 12V PSU)</span><span class="n-price">~€150–200</span></li>
+          <li><span>Additional 3.5" HDDs (IronWolf / WD Red)</span><span class="n-price">~€70–140 ea</span></li>
+          <li><span>Use cases: larger ZFS pools, SnapRAID, media library</span><span class="n-price">flexible</span></li>
+        </ul>
+      </div>
     </div>
 
     <div class="note g" style="margin-top:1rem">
-      <strong>Upgrade needed:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200 UDIMM 288-pin) + M.2 2280 NVMe boot + 2× 4TB 3.5" HDD (RAID 1).<br>
-      Both 3.5" bays accept HDDs directly — no caddy needed. ~€620–860 total (RAM + boot + 2× 4TB HDD).
+      <strong>Today:</strong> HP needs 32 GB RAM (2×16 GB DDR4-3200 UDIMM 288-pin) + M.2 2280 NVMe boot + 2× 4TB 3.5" HDD (RAID 1).<br>
+      <strong>Later:</strong> PCIe SATA HBA card + external JBOD enclosure + more HDDs for expanded RAID or ZFS. HP's 2× PCIe slots (x16 + x1) and PCIe 4.0 make it the ideal expansion platform.<br>
+      ~€620–860 for today's setup. Expansion adds ~€300–600+ depending on drive count.
     </div>
 
   </div>
@@ -865,7 +878,7 @@ mono{font-family:'JetBrains Mono',monospace}
           <li><strong>HP Support:</strong> <a href="https://support.hp.com/us-en/product/product-specs/hp-295-g6-microtower-pc/2100051506" target="_blank">support.hp.com</a></li>
           <li><strong>QuickSpecs PDF:</strong> <a href="https://gzhls.at/blob/ldb/4/d/4/f/fa8651af8eff95817879c59d2d0a86521b42.pdf" target="_blank">HP 295 G6 MT datasheet</a></li>
           <li><strong>Kingston Compatibility:</strong> <a href="https://www.kingston.com/en/memory/search/model/102711/hp-hpe-295-g6-microtower" target="_blank">kingston.com</a></li>
-          <li class="v">Verified: DDR4-3200 UDIMM (288-pin), 2 slots, max 64 GB · M.2 2280 NVMe (PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" (shared caddy) bay · <strong>SATA 3</strong> (QuickSpecs: "SATA3 - 3.5" or 2.5" HDDs")</li>
+          <li class="v">Verified: DDR4-3200 UDIMM (288-pin), 2 slots, max 64 GB · M.2 2280 NVMe (PCIe 3.0 x4) · 1× 3.5" + 1× 2.5" (shared caddy) bay · <strong>SATA 3</strong> (QuickSpecs: "SATA3 - 3.5" or 2.5" HDDs") · <strong>2× PCIe slots</strong> (1× PCIe 4.0 x16, 1× x1) for HBA expansion</li>
         </ul>
       </div>
       <div class="src-block">

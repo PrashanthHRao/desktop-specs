@@ -192,6 +192,7 @@ mono{font-family:'JetBrains Mono',monospace}
   <div class="nav">
     <a href="#" class="active" onclick="showPage('specs',this)">Specs</a>
     <a href="#" onclick="showPage('shop',this)">Shop</a>
+    <a href="#" onclick="showPage('drives',this)">Drive Guide</a>
     <a href="#" onclick="showPage('arch',this)">Architecture</a>
     <a href="#" onclick="showPage('hp',this)">HP NAS</a>
     <a href="#" onclick="showPage('sources',this)">Sources</a>
@@ -556,7 +557,90 @@ mono{font-family:'JetBrains Mono',monospace}
 
 </div>
 
-<!-- ═══════════════ PAGE 3: ARCHITECTURE ═══════════════ -->
+<!-- ═══════════════ PAGE 3: DRIVE GUIDE ═══════════════ -->
+<div class="page" id="drives">
+
+  <div class="section">
+    <h2>Drive Selection Guide</h2>
+    <div class="note b" style="margin-bottom:1rem">
+      All SATA SSDs must be <strong>7mm thick</strong> (not 15mm) to fit desktop bays. Buy used enterprise from auction-it.com, serverdeals.at, eBay.de, or eBay.ie.
+    </div>
+
+    <h3 style="margin-bottom:.5rem">Role Selection</h3>
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
+      <table class="cost">
+        <thead><tr><th>#</th><th>Role</th><th>Recommended</th><th>Cheaper</th><th>Better</th><th>Size</th><th>Qty</th><th>€/ea</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Talos boot</td><td>Intel D3-S4510</td><td>Intel DC S3610</td><td>Samsung PM893</td><td>480GB</td><td>3</td><td>€30–45</td></tr>
+          <tr><td>2</td><td>Talos data</td><td>Intel D3-S4510</td><td>Intel DC S3610</td><td>Samsung PM893</td><td>960GB</td><td>3</td><td>€35–55</td></tr>
+          <tr><td>3</td><td>3rd Dell boot</td><td>Kingston NV2</td><td>Crucial P3</td><td>WD Blue SN580</td><td>500GB</td><td>1</td><td>€45–65</td></tr>
+          <tr><td>4</td><td>3rd Dell backup</td><td>WD Blue 4TB</td><td>Seagate Barracuda</td><td>IronWolf 4TB</td><td>4TB</td><td>1</td><td>€65–140</td></tr>
+          <tr><td>5</td><td>HP NAS (×2)</td><td>IronWolf 4TB</td><td>WD Blue 4TB</td><td>IronWolf Pro 4TB</td><td>4TB</td><td>2</td><td>€70–170</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:.5rem">SATA SSD — Talos Boot &amp; Data (2.5" 7mm)</h3>
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
+      <table class="cost">
+        <thead><tr><th>Model</th><th>Type</th><th>Sizes</th><th>Price (480GB)</th><th>Price (960GB)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Intel D3-S4510</strong></td><td>Mixed-use (3 DWPD)</td><td>120–1.92TB</td><td>€30–40</td><td>€35–50</td><td>PLP + TLER, best all-rounder</td></tr>
+          <tr><td><strong>Samsung PM893</strong></td><td>Mixed-use (3 DWPD)</td><td>120–1.92TB</td><td>€35–45</td><td>€40–55</td><td>PLP + TLER, same class as Intel</td></tr>
+          <tr><td><strong>Intel DC S3610</strong></td><td>Read-intensive (1 DWPD)</td><td>120–1.2TB</td><td>€20–30</td><td>€25–35</td><td>Older (2012), proven, read-only OK for boot</td></tr>
+          <tr><td><strong>Samsung SM863</strong></td><td>Mixed-use (3 DWPD)</td><td>120–1.92TB</td><td>€25–35</td><td>€30–45</td><td>Older gen, still reliable</td></tr>
+          <tr><td><strong>Intel S4510</strong></td><td>Read-intensive (1 DWPD)</td><td>80–480GB</td><td>€20–30</td><td>—</td><td>Consumer rebrand of D3, lower endurance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:.5rem">NVMe — 3rd Dell Boot (M.2 2280)</h3>
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
+      <table class="cost">
+        <thead><tr><th>Model</th><th>NAND</th><th>Size Range</th><th>Price (500GB)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kingston NV2</strong></td><td>QLC</td><td>250GB–2TB</td><td>€45–55</td><td>Budget, PCIe 3.0, enough for boot</td></tr>
+          <tr><td><strong>Crucial P3</strong></td><td>QLC</td><td>500GB–2TB</td><td>€50–60</td><td>Decent endurance, PCIe 3.0</td></tr>
+          <tr><td><strong>WD Blue SN580</strong></td><td>TLC</td><td>250GB–2TB</td><td>€55–65</td><td>Faster, TLC = better endurance</td></tr>
+          <tr><td><strong>Samsung 980</strong></td><td>TLC</td><td>250GB–2TB</td><td>€60–70</td><td>Best consumer PCIe 3.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:.5rem">3.5" HDD — 3rd Dell Backup (single drive)</h3>
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
+      <table class="cost">
+        <thead><tr><th>Model</th><th>Type</th><th>Size Range</th><th>Price (4TB)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>WD Blue 4TB</strong></td><td>Desktop</td><td>1–6TB</td><td>€70–85</td><td>Cheap, 7200 RPM, fine for occasional backup</td></tr>
+          <tr><td><strong>Seagate Barracuda 4TB</strong></td><td>Desktop</td><td>1–8TB</td><td>€65–80</td><td>Cheapest option, 7200 RPM</td></tr>
+          <tr><td><strong>Seagate IronWolf 4TB</strong></td><td>NAS (CMR)</td><td>1–14TB</td><td>€120–140</td><td>24/7, RV sensor, 3-year warranty</td></tr>
+          <tr><td><strong>WD Red Plus 4TB</strong></td><td>NAS (CMR)</td><td>1–8TB</td><td>€130–150</td><td>24/7, RV sensor, 3-year warranty</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:.5rem">3.5" HDD — HP NAS (×2 RAID 1)</h3>
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
+      <table class="cost">
+        <thead><tr><th>Model</th><th>Type</th><th>Size Range</th><th>Price (4TB)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Seagate IronWolf 4TB</strong></td><td>NAS (CMR)</td><td>1–14TB</td><td>€120–140</td><td>Recommended — 24/7, RV sensor, RAID-optimized</td></tr>
+          <tr><td><strong>WD Red Plus 4TB</strong></td><td>NAS (CMR)</td><td>1–8TB</td><td>€130–150</td><td>Same class as IronWolf</td></tr>
+          <tr><td><strong>IronWolf Pro 4TB</strong></td><td>NAS (CMR)</td><td>2–12TB</td><td>€150–170</td><td>Enterprise NAS, 5-year warranty</td></tr>
+          <tr><td><strong>WD Blue 4TB</strong></td><td>Desktop</td><td>1–6TB</td><td>€70–85</td><td>Cheaper, no RV sensor, shorter warranty</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note g" style="margin-top:1rem">
+      <strong>Where to buy:</strong> Used enterprise SSDs (Intel/Samsung) from auction-it.com, serverdeals.at, eBay.de, eBay.ie. New NVMe + HDDs from Amazon.ie or expert.ie.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE 4: ARCHITECTURE ═══════════════ -->
 <div class="page" id="arch">
 
   <div class="section">
@@ -793,7 +877,7 @@ mono{font-family:'JetBrains Mono',monospace}
 
 </div>
 
-<!-- ═══════════════ PAGE 4: HP NAS ═══════════════ -->
+<!-- ═══════════════ PAGE 5: HP NAS ═══════════════ -->
 <div class="page" id="hp">
 
   <div class="section">
@@ -853,7 +937,7 @@ mono{font-family:'JetBrains Mono',monospace}
 
 </div>
 
-<!-- ═══════════════ PAGE 5: SOURCES ═══════════════ -->
+<!-- ═══════════════ PAGE 6: SOURCES ═══════════════ -->
 <div class="page" id="sources">
 
   <div class="section">
@@ -910,7 +994,7 @@ mono{font-family:'JetBrains Mono',monospace}
 
 <div class="footer">
   Prices from Dec 2026 — confirm at checkout before buying · All 5 machines verified compatible<br>
-  Talos K8s cluster: 1× Lenovo + 2× Dell · 3rd Dell: Proxmox backup · HP: NAS (2× 3.5" HDD)
+  Talos K8s cluster: 1× Lenovo + 2× Dell · 3rd Dell: Proxmox backup · HP: NAS (2× 4TB RAID 1) · <a href="#" onclick="showPage('drives',this)">Drive Guide</a>
 </div>
 
 <script>

@@ -318,8 +318,8 @@ mono{font-family:'JetBrains Mono',monospace}
 
     <div class="note b" style="margin-bottom:1rem">
       <strong>Quick summary — what to buy:</strong><br>
-      <strong>Talos K8s cluster (3 nodes):</strong> Samsung PM893 480GB SATA SSD boot (×3) + PM893 960GB SATA SSD data (×3) · Dell needs F3TJ0 dual caddy (×2) · Lenovo needs 2.5"→3.5" bracket + SATA cable<br>
-      <strong>3rd Dell (Proxmox + staging):</strong> M.2 2280 NVMe boot + 4TB 3.5" HDD for backup storage (photos, K8s configs/snapshots) · needs F3TJ0 caddy<br>
+      <strong>Talos K8s cluster (3 nodes):</strong> Intel D3-S4510 240GB SATA SSD boot (×3) + D3-S4510 960GB SATA SSD data (×3) · Dell needs F3TJ0 dual caddy (×3) · Lenovo needs 2.5"→3.5" bracket + SATA splitter<br>
+      <strong>3rd Dell (Proxmox + staging):</strong> Crucial P3 500GB M.2 2280 NVMe boot + WD Blue 4TB 3.5" HDD for backup storage (photos, K8s configs/snapshots) · needs F3TJ0 caddy<br>
       <strong>HP NAS:</strong> 2× 4TB 3.5" HDD RAID 1 (mirrored ~4TB usable) · 2 bays confirmed (one direct, one shared w/ caddy)<br>
       <strong>HP RAM:</strong> 32 GB DDR4-3200 UDIMM (2×16 GB, 288-pin). Not swappable with cluster RAM.<br>
       <strong>Cluster RAM (optional):</strong> 32 GB DDR4-2666 UDIMM (2×16 GB, 288-pin) per node. Lenovo & Dell RAM is interchangeable.<br>
@@ -336,12 +336,12 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="parts">
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Samsung PM893 480GB 2.5" SATA SSD (Enterprise, 7mm) — 3 nodes</span><span class="part-price">~€35–45 ea</span></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Intel D3-S4510 240GB 2.5" SATA SSD (Enterprise, 7mm) — 3 nodes</span><span class="part-price">~€74–85 ea</span></div>
           <div class="part-dets">
-            Samsung PM893 (MZ-7LB480) · 2.5" SATA 3 SSD · 480GB · 7mm · 560/510 MB/s R/W · PLP · TLER · read-intensive (1 DWPD) · Talos boot partition — separate from data drive<br>
-            Used from: auction-it.com · serverdeals.at · eBay.de · eBay.ie<br>
-            <strong>Spec to search:</strong> "Samsung PM893 480GB" · must verify 7mm thickness (not 15mm)<br>
-            Total: <strong>3 × ~€35–45 = ~€105–135</strong>
+            Intel D3-S4510 (SSDSC2KB240G8) · 2.5" SATA 3 SSD · 240GB · 7mm · 550/460 MB/s R/W · PLP · TLER · mixed-use (3 DWPD) · Talos boot partition — separate from data drive<br>
+            Used from: eBay.de · eBay.ie<br>
+            <strong>Spec to search:</strong> "Intel D3-S4510 240GB" · verify 7mm thickness (not 15mm)<br>
+            Total: <strong>3 × ~€74–85 = ~€222–255</strong>
           </div>
         </div>
 
@@ -356,37 +356,37 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">3rd Dell — Boot: Kingston NV2 500GB M.2 2280 NVMe (PCIe 3.0 x4) — Proxmox + staging</span><span class="part-price">~€50–65</span></div>
+          <div class="part-head"><span class="part-name">3rd Dell — Boot: Crucial P3 500GB M.2 2280 NVMe (PCIe 3.0 x4) — Proxmox + staging</span><span class="part-price">€93</span></div>
           <div class="part-dets">
-            Kingston NV2 500 GB (SNVS30001/500G) · M.2 2280 (22mm × 80mm) · PCIe 3.0 x4 NVMe · 3,500 MB/s read · Proxmox host OS + staging VM disk storage<br>
-            <strong>Spec to search:</strong> "M.2 2280 NVMe" — any brand, 500GB–1TB. Sector = 4K native.<br>
-            Amazon.ie: <a href="https://www.amazon.ie/s?k=Kingston+NV2+500GB+NVMe" target="_blank">search</a>
+            Crucial P3 500 GB · M.2 2280 (22mm × 80mm) · PCIe 3.0 x4 NVMe · 5,000 MB/s read · Proxmox host OS + staging VM disk storage<br>
+            Also: Kingston NV2 500GB €78–109 (QLC, budget)<br>
+            Amazon.ie: <a href="https://www.amazon.ie/s?k=Crucial+P3+500GB+NVMe" target="_blank">Crucial P3</a> · <a href="https://www.amazon.ie/s?k=Kingston+NV2+500GB+NVMe" target="_blank">NV2</a>
           </div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">3rd Dell — Backup: 4TB 3.5" Desktop HDD (SATA 3, 6Gb/s) — photos + K8s configs/snapshots</span><span class="part-price">~€70–130</span></div>
+          <div class="part-head"><span class="part-name">3rd Dell — Backup: 4TB 3.5" Desktop HDD (SATA 3, 6Gb/s) — photos + K8s configs/snapshots</span><span class="part-price">€159–200</span></div>
           <div class="part-dets">
             4TB 3.5" SATA HDD for backup storage: important photos, Talos cluster configs, VM snapshots. Needs F3TJ0 caddy (already buying for cluster Dells).<br><br>
-            <strong style="color:var(--text)">Option 1 — Desktop (cheaper):</strong><br>
-            <strong>WD Blue 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 7200 RPM · ~€70–85<br>
-            <strong>Seagate Barracuda 4 TB</strong> (ST4000DM004) · 3.5" SATA 3 · 7200 RPM · ~€65–80<br><br>
-            <strong style="color:var(--text)">Option 2 — NAS-grade (24/7):</strong><br>
-            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · ~€120–140<br>
-            <strong>WD Red Plus 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 5400 RPM · CMR · ~€130–150<br>
-            Amazon.ie: <a href="https://www.amazon.ie/s?k=4TB+3.5+inch+hard+drive" target="_blank">search</a>
+            <strong style="color:var(--text)">Recommended — Desktop:</strong><br>
+            <strong>WD Blue 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 7200 RPM · <strong>€159–200</strong> (eBay.de)<br>
+            <strong>Seagate Barracuda 4 TB</strong> (ST4000DM004) · 3.5" SATA 3 · 7200 RPM · <strong>€140–180</strong><br><br>
+            <strong style="color:var(--text)">Or NAS-grade (24/7):</strong><br>
+            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · <strong>€177–233</strong><br>
+            <strong>WD Red Plus 4 TB</strong> (WD40EFPX) · 3.5" SATA 3 · 5640 RPM · CMR · <strong>€180–213</strong><br>
+            eBay.de: <a href="https://www.ebay.de/sch/i.html?_nkw=WD+Blue+4TB+HDD+new+WAL540&LH_BIN=1&_sop=15" target="_blank">WD Blue</a>
           </div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">HP NAS — 4TB 3.5" Desktop HDD ×2 (RAID 1 mirror, ~4TB usable)</span><span class="part-price">~€60–140 ea</span></div>
+          <div class="part-head"><span class="part-name">HP NAS — 4TB 3.5" HDD ×2 (RAID 1 mirror, ~4TB usable)</span><span class="part-price">€177–233 ea</span></div>
           <div class="part-dets">
             HP 295 G6 MT has <strong>2× 3.5" HDD bays</strong> (bay 1 direct, bay 2 shared w/ caddy) — both accept 3.5" drives directly. HP has SATA power splitter built in. RAID 1 = mirrored, one drive can fail with no data loss.<br><br>
             <strong style="color:var(--text)">NAS-grade (24/7, CMR, RV sensors):</strong><br>
-            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · ~€120–140 ea<br>
-            <strong>WD Red Plus 4 TB</strong> (WD40EFPZ) · 3.5" SATA 3 · 5400 RPM · CMR · ~€130–150 ea<br><br>
-            Amazon.ie: <a href="https://www.amazon.ie/s?k=Seagate+IronWolf+4TB+HDD" target="_blank">IronWolf</a> · <a href="https://www.amazon.ie/s?k=WD+Red+Plus+4TB+HDD" target="_blank">WD Red</a><br>
-            Total (2× IronWolf 4TB): <strong>~€240–280</strong>
+            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · 3.5" SATA 3 · 5900 RPM · CMR · <strong>€177–233 ea</strong><br>
+            <strong>WD Red Plus 4 TB</strong> (WD40EFPX) · 3.5" SATA 3 · 5640 RPM · CMR · <strong>€180–213 ea</strong><br><br>
+            eBay.de: <a href="https://www.ebay.de/sch/i.html?_nkw=Seagate+IronWolf+4TB+new&LH_BIN=1&_sop=15" target="_blank">IronWolf</a> · <a href="https://www.ebay.de/sch/i.html?_nkw=WD+Red+Plus+4TB+HDD+new+WD40+EFPX&LH_BIN=1&_sop=15" target="_blank">WD Red</a><br>
+            Total (2× IronWolf 4TB): <strong>~€354–466</strong>
           </div>
         </div>
 
@@ -455,8 +455,8 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="parts">
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Samsung PM893 480GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹1.5–2K ea</span></div>
-          <div class="part-dets">Samsung PM893 480GB · 7mm · Used enterprise from eBay.in or local market. Must verify 7mm thickness. Total: <strong>~₹4.5–6K</strong></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Intel D3-S4510 240GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹2–3K ea</span></div>
+          <div class="part-dets">Intel D3-S4510 (SSDSC2KB240G8) · 240GB · 7mm · Used enterprise from eBay.in or local market. Must verify 7mm thickness. Total: <strong>~₹6–8K</strong></div>
         </div>
 
         <div class="part">
@@ -470,13 +470,22 @@ mono{font-family:'JetBrains Mono',monospace}
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">3rd Dell — Backup: 4TB 3.5" HDD — photos + K8s configs/snapshots</span><span class="part-price">~₹5–7K</span></div>
-          <div class="part-dets">WD Blue 4TB (~₹5–6K) or IronWolf 4TB (~₹7–9K). Needs F3TJ0 caddy (already buying).</div>
+          <div class="part-head"><span class="part-name">3rd Dell — Backup: 4TB 3.5" HDD — photos + K8s configs/snapshots</span><span class="part-price">~₹6–9K</span></div>
+          <div class="part-dets">
+            <strong>WD Blue 4 TB</strong> (WD40EFPZ) · Desktop · <strong>~₹5–7K</strong><br>
+            <strong>Seagate IronWolf 4 TB</strong> · NAS-grade · <strong>~₹7–9K</strong><br>
+            Needs F3TJ0 caddy (already buying for cluster Dells).
+          </div>
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">HP NAS — 4TB 3.5" HDD ×2 (RAID 1 mirror, ~4TB usable)</span><span class="part-price">~₹5–9K ea</span></div>
-          <div class="part-dets">Seagate IronWolf 4TB (~₹7–9K) or WD Red Plus 4TB (~₹8–10K). Both 3.5" bays accept drives directly. Total (2×): <strong>~₹14–18K</strong></div>
+          <div class="part-head"><span class="part-name">HP NAS — 4TB 3.5" HDD ×2 (RAID 1 mirror, ~4TB usable)</span><span class="part-price">~₹7–12K ea</span></div>
+          <div class="part-dets">
+            <strong>Seagate IronWolf 4 TB</strong> (ST4000VN006) · NAS-grade · CMR · <strong>~₹7–9K ea</strong><br>
+            <strong>WD Red Plus 4 TB</strong> (WD40EFPX) · NAS-grade · CMR · <strong>~₹8–10K ea</strong><br>
+            <strong>WD Blue 4 TB</strong> (WD40EFPZ) · Desktop-grade · <strong>~₹5–7K ea</strong><br>
+            Total (2× IronWolf): <strong>~₹14–18K</strong> · Total (2× WD Blue): <strong>~₹10–14K</strong>
+          </div>
         </div>
 
         <div class="part">
@@ -521,15 +530,15 @@ mono{font-family:'JetBrains Mono',monospace}
         <table class="cost">
           <thead><tr><th>Component</th><th>Talos Cluster (3×)</th><th>3rd Dell</th><th>HP NAS</th><th>Network</th><th>Total</th></tr></thead>
           <tbody>
-            <tr><td class="rl">Boot: PM893 480GB SATA SSD</td><td>€105–135</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€105–135</strong></td></tr>
-            <tr><td class="rl">Data: PM893 960GB SATA SSD</td><td>€120–165</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€120–165</strong></td></tr>
-            <tr><td class="rl">Boot: NVMe 500GB (M.2 2280)</td><td>—</td><td>~€50–65</td><td>—</td><td>—</td><td class="mono"><strong>~€50–65</strong></td></tr>
-            <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~€70–140</td><td>—</td><td>—</td><td class="mono"><strong>~€70–140</strong></td></tr>
-            <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~€240–280</td><td>—</td><td class="mono"><strong>~€240–280</strong></td></tr>
+            <tr><td class="rl">Boot: D3-S4510 240GB SATA SSD</td><td>€222–255</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€222–255</strong></td></tr>
+            <tr><td class="rl">Data: D3-S4510 960GB SATA SSD</td><td>€105–165</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~€105–165</strong></td></tr>
+            <tr><td class="rl">Boot: Crucial P3 500GB NVMe</td><td>—</td><td>€93</td><td>—</td><td>—</td><td class="mono"><strong>€93</strong></td></tr>
+            <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~€159–200</td><td>—</td><td>—</td><td class="mono"><strong>~€159–200</strong></td></tr>
+            <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~€354–466</td><td>—</td><td class="mono"><strong>~€354–466</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~€260–370</td><td>—</td><td class="mono"><strong>~€260–370</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~€33–42</td><td>~€2–5</td><td>—</td><td>—</td><td class="mono"><strong>~€35–47</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~€58–104</td><td class="mono"><strong>~€58–104</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€890–1,210</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~€1,190–1,550</td></tr>
           </tbody>
         </table>
       </div>
@@ -540,15 +549,15 @@ mono{font-family:'JetBrains Mono',monospace}
         <table class="cost">
           <thead><tr><th>Component</th><th>Talos Cluster (3×)</th><th>3rd Dell</th><th>HP NAS</th><th>Network</th><th>Total</th></tr></thead>
           <tbody>
-            <tr><td class="rl">Boot: PM893 480GB SATA SSD</td><td>~₹4.5–6K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹4.5–6K</strong></td></tr>
-            <tr><td class="rl">Data: PM893 960GB SATA SSD</td><td>~₹6–9K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–9K</strong></td></tr>
-            <tr><td class="rl">Boot: NVMe 500GB (M.2 2280)</td><td>—</td><td>~₹3–4K</td><td>—</td><td>—</td><td class="mono"><strong>~₹3–4K</strong></td></tr>
-            <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~₹5–7K</td><td>—</td><td>—</td><td class="mono"><strong>~₹5–7K</strong></td></tr>
-            <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~₹14–18K</td><td>—</td><td class="mono"><strong>~₹14–18K</strong></td></tr>
+            <tr><td class="rl">Boot: D3-S4510 240GB SATA SSD</td><td>~₹6–8K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–8K</strong></td></tr>
+            <tr><td class="rl">Data: D3-S4510 960GB SATA SSD</td><td>~₹6–9K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–9K</strong></td></tr>
+            <tr><td class="rl">Boot: Crucial P3 500GB NVMe</td><td>—</td><td>~₹4–5K</td><td>—</td><td>—</td><td class="mono"><strong>~₹4–5K</strong></td></tr>
+            <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~₹6–8K</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–8K</strong></td></tr>
+            <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~₹15–25K</td><td>—</td><td class="mono"><strong>~₹15–25K</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~₹1.4–2.4K</td><td>~₹50–150</td><td>—</td><td>—</td><td class="mono"><strong>~₹1.5–2.5K</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~₹2.4–3.8K</td><td class="mono"><strong>~₹2.4–3.8K</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹38–57K</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹48–72K</td></tr>
           </tbody>
         </table>
       </div>
@@ -563,33 +572,34 @@ mono{font-family:'JetBrains Mono',monospace}
   <div class="section">
     <h2>Drive Selection Guide</h2>
     <div class="note b" style="margin-bottom:1rem">
-      All SATA SSDs must be <strong>7mm thick</strong> (not 15mm) to fit desktop bays. Buy used enterprise from auction-it.com, serverdeals.at, eBay.de, or eBay.ie.
-    </div>
+      All SATA SSDs must be <strong>7mm thick</strong> (not 15mm) to fit desktop bays. Verified prices from eBay.de (Dec 2026).
 
     <h3 style="margin-bottom:.5rem">Role Selection</h3>
+    <div class="note b" style="margin-bottom:1rem">
+      <strong>240GB vs 480GB boot:</strong> price delta is negligible (€5–30). 240GB is enough for boot — use this to save. 480GB only if you want headroom.
+    </div>
     <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
       <table class="cost">
-        <thead><tr><th>#</th><th>Role</th><th>Recommended</th><th>Cheaper</th><th>Better</th><th>Size</th><th>Qty</th><th>€/ea</th></tr></thead>
+        <thead><tr><th>#</th><th>Role</th><th>Recommended</th><th>Cheaper</th><th>Better</th><th>Size</th><th>Qty</th><th>€/ea (real)</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Talos boot</td><td>Intel D3-S4510</td><td>Intel DC S3610</td><td>Samsung PM893</td><td>480GB</td><td>3</td><td>€30–45</td></tr>
+          <tr><td>1</td><td>Talos boot</td><td>Intel D3-S4510</td><td>Intel DC S3610</td><td>—</td><td>240GB</td><td>3</td><td>€74–85</td></tr>
           <tr><td>2</td><td>Talos data</td><td>Intel D3-S4510</td><td>Intel DC S3610</td><td>Samsung PM893</td><td>960GB</td><td>3</td><td>€35–55</td></tr>
-          <tr><td>3</td><td>3rd Dell boot</td><td>Kingston NV2</td><td>Crucial P3</td><td>WD Blue SN580</td><td>500GB</td><td>1</td><td>€45–65</td></tr>
-          <tr><td>4</td><td>3rd Dell backup</td><td>WD Blue 4TB</td><td>Seagate Barracuda</td><td>IronWolf 4TB</td><td>4TB</td><td>1</td><td>€65–140</td></tr>
-          <tr><td>5</td><td>HP NAS (×2)</td><td>IronWolf 4TB</td><td>WD Blue 4TB</td><td>IronWolf Pro 4TB</td><td>4TB</td><td>2</td><td>€70–170</td></tr>
+          <tr><td>3</td><td>3rd Dell boot</td><td>Crucial P3</td><td>Kingston NV2</td><td>WD Blue SN580</td><td>500GB</td><td>1</td><td>€78–93</td></tr>
+          <tr><td>4</td><td>3rd Dell backup</td><td>WD Blue 4TB</td><td>Seagate Barracuda</td><td>IronWolf 4TB</td><td>4TB</td><td>1</td><td>€159–200</td></tr>
+          <tr><td>5</td><td>HP NAS (×2)</td><td>IronWolf 4TB</td><td>WD Blue 4TB</td><td>WD Red Plus 4TB</td><td>4TB</td><td>2</td><td>€177–233</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin-bottom:.5rem">SATA SSD — Talos Boot &amp; Data (2.5" 7mm)</h3>
+    <h3 style="margin-bottom:.5rem">NVMe — 3rd Dell Boot (M.2 2280)</h3>
     <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
       <table class="cost">
-        <thead><tr><th>Model</th><th>Type</th><th>Sizes</th><th>Price (480GB)</th><th>Price (960GB)</th><th>Notes</th></tr></thead>
+        <thead><tr><th>Model</th><th>NAND</th><th>Size Range</th><th>Price (500GB)</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>Intel D3-S4510</strong></td><td>Mixed-use (3 DWPD)</td><td>120–1.92TB</td><td>€30–40</td><td>€35–50</td><td>PLP + TLER, best all-rounder</td></tr>
-          <tr><td><strong>Samsung PM893</strong></td><td>Mixed-use (3 DWPD)</td><td>120–1.92TB</td><td>€35–45</td><td>€40–55</td><td>PLP + TLER, same class as Intel</td></tr>
-          <tr><td><strong>Intel DC S3610</strong></td><td>Read-intensive (1 DWPD)</td><td>120–1.2TB</td><td>€20–30</td><td>€25–35</td><td>Older (2012), proven, read-only OK for boot</td></tr>
-          <tr><td><strong>Samsung SM863</strong></td><td>Mixed-use (3 DWPD)</td><td>120–1.92TB</td><td>€25–35</td><td>€30–45</td><td>Older gen, still reliable</td></tr>
-          <tr><td><strong>Intel S4510</strong></td><td>Read-intensive (1 DWPD)</td><td>80–480GB</td><td>€20–30</td><td>—</td><td>Consumer rebrand of D3, lower endurance</td></tr>
+          <tr><td><strong>Kingston NV2</strong></td><td>QLC</td><td>250GB–2TB</td><td>€78–109</td><td>Budget, PCIe 3.0. Median ~€109</td></tr>
+          <tr><td><strong>Crucial P3</strong></td><td>QLC</td><td>500GB–2TB</td><td>€93</td><td>Decent endurance, PCIe 3.0. <strong>Recommended.</strong></td></tr>
+          <tr><td><strong>WD Blue SN580</strong></td><td>TLC</td><td>250GB–2TB</td><td>€55–65</td><td>Faster, TLC = better endurance</td></tr>
+          <tr><td><strong>Samsung 980</strong></td><td>TLC</td><td>250GB–2TB</td><td>€60–70</td><td>Best consumer PCIe 3.0</td></tr>
         </tbody>
       </table>
     </div>
@@ -610,12 +620,12 @@ mono{font-family:'JetBrains Mono',monospace}
     <h3 style="margin-bottom:.5rem">3.5" HDD — 3rd Dell Backup (single drive)</h3>
     <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
       <table class="cost">
-        <thead><tr><th>Model</th><th>Type</th><th>Size Range</th><th>Price (4TB)</th><th>Notes</th></tr></thead>
+        <thead><tr><th>Model</th><th>Type</th><th>Size Range</th><th>Price (4TB) new</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>WD Blue 4TB</strong></td><td>Desktop</td><td>1–6TB</td><td>€70–85</td><td>Cheap, 7200 RPM, fine for occasional backup</td></tr>
-          <tr><td><strong>Seagate Barracuda 4TB</strong></td><td>Desktop</td><td>1–8TB</td><td>€65–80</td><td>Cheapest option, 7200 RPM</td></tr>
-          <tr><td><strong>Seagate IronWolf 4TB</strong></td><td>NAS (CMR)</td><td>1–14TB</td><td>€120–140</td><td>24/7, RV sensor, 3-year warranty</td></tr>
-          <tr><td><strong>WD Red Plus 4TB</strong></td><td>NAS (CMR)</td><td>1–8TB</td><td>€130–150</td><td>24/7, RV sensor, 3-year warranty</td></tr>
+          <tr><td><strong>WD Blue 4TB</strong></td><td>Desktop</td><td>1–6TB</td><td>€159–200</td><td>7200 RPM, fine for occasional backup. <strong>Recommended.</strong></td></tr>
+          <tr><td><strong>Seagate Barracuda 4TB</strong></td><td>Desktop</td><td>1–8TB</td><td>€140–180</td><td>Cheapest option, 7200 RPM</td></tr>
+          <tr><td><strong>Seagate IronWolf 4TB</strong></td><td>NAS (CMR)</td><td>1–14TB</td><td>€177–233</td><td>24/7, RV sensor, 3-year warranty</td></tr>
+          <tr><td><strong>WD Red Plus 4TB</strong></td><td>NAS (CMR)</td><td>1–8TB</td><td>€180–213</td><td>24/7, RV sensor, 3-year warranty</td></tr>
         </tbody>
       </table>
     </div>
@@ -623,18 +633,18 @@ mono{font-family:'JetBrains Mono',monospace}
     <h3 style="margin-bottom:.5rem">3.5" HDD — HP NAS (×2 RAID 1)</h3>
     <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:2rem">
       <table class="cost">
-        <thead><tr><th>Model</th><th>Type</th><th>Size Range</th><th>Price (4TB)</th><th>Notes</th></tr></thead>
+        <thead><tr><th>Model</th><th>Type</th><th>Size Range</th><th>Price (4TB) new</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>Seagate IronWolf 4TB</strong></td><td>NAS (CMR)</td><td>1–14TB</td><td>€120–140</td><td>Recommended — 24/7, RV sensor, RAID-optimized</td></tr>
-          <tr><td><strong>WD Red Plus 4TB</strong></td><td>NAS (CMR)</td><td>1–8TB</td><td>€130–150</td><td>Same class as IronWolf</td></tr>
-          <tr><td><strong>IronWolf Pro 4TB</strong></td><td>NAS (CMR)</td><td>2–12TB</td><td>€150–170</td><td>Enterprise NAS, 5-year warranty</td></tr>
-          <tr><td><strong>WD Blue 4TB</strong></td><td>Desktop</td><td>1–6TB</td><td>€70–85</td><td>Cheaper, no RV sensor, shorter warranty</td></tr>
+          <tr><td><strong>Seagate IronWolf 4TB</strong></td><td>NAS (CMR)</td><td>1–14TB</td><td>€177–233</td><td>24/7, RV sensor, RAID-optimized. <strong>Recommended.</strong></td></tr>
+          <tr><td><strong>WD Red Plus 4TB</strong></td><td>NAS (CMR)</td><td>1–8TB</td><td>€180–213</td><td>Same class as IronWolf</td></tr>
+          <tr><td><strong>IronWolf Pro 4TB</strong></td><td>NAS (CMR)</td><td>2–12TB</td><td>€220–295</td><td>Enterprise NAS, 5-year warranty</td></tr>
+          <tr><td><strong>WD Blue 4TB</strong></td><td>Desktop</td><td>1–6TB</td><td>€159–200</td><td>Cheaper, no RV sensor, shorter warranty</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="note g" style="margin-top:1rem">
-      <strong>Where to buy:</strong> Used enterprise SSDs (Intel/Samsung) from auction-it.com, serverdeals.at, eBay.de, eBay.ie. New NVMe + HDDs from Amazon.ie or expert.ie.
+      <strong>Where to buy:</strong> Used enterprise SSDs (Intel/Samsung) from eBay.de, eBay.ie. New NVMe from Amazon.ie (€78–109). New HDDs from eBay.de or Amazon.ie.
     </div>
   </div>
 

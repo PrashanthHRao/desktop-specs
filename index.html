@@ -91,7 +91,7 @@ mono{font-family:'JetBrains Mono',monospace}
 .note{padding:.75rem 1rem;border-radius:var(--radius);font-size:12px;margin:.75rem 0;line-height:1.6}
 .note.g{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
 .note.a{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
-.note.b{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.note.b{background:#f8fafc;border:1px solid #e2e8f0;color:#334155}
 .note.p{background:#f5f3ff;border:1px solid #ddd6fe;color:#5b21b6}
 
 /* TABS */
@@ -190,12 +190,12 @@ mono{font-family:'JetBrains Mono',monospace}
 <div class="top">
   <h1>HOMELAB</h1>
   <div class="nav">
-    <a href="#" class="active" onclick="showPage('specs',this)">Specs</a>
-    <a href="#" onclick="showPage('shop',this)">Shop</a>
-    <a href="#" onclick="showPage('drives',this)">Drive Guide</a>
-    <a href="#" onclick="showPage('arch',this)">Architecture</a>
-    <a href="#" onclick="showPage('hp',this)">HP NAS</a>
-    <a href="#" onclick="showPage('sources',this)">Sources</a>
+    <a href="#specs" class="active" onclick="showPage('specs',this)">Specs</a>
+    <a href="#shop" onclick="showPage('shop',this)">Shop</a>
+    <a href="#drives" onclick="showPage('drives',this)">Drive Guide</a>
+    <a href="#arch" onclick="showPage('arch',this)">Architecture</a>
+    <a href="#hp" onclick="showPage('hp',this)">HP NAS</a>
+    <a href="#sources" onclick="showPage('sources',this)">Sources</a>
   </div>
 </div>
 
@@ -327,8 +327,8 @@ mono{font-family:'JetBrains Mono',monospace}
     </div>
 
     <div class="tabs" id="shop-tabs">
-      <button class="tab on" onclick="showShop('eu')">EU / Ireland (EUR)</button>
-      <button class="tab" onclick="showShop('in')">India (INR)</button>
+      <button class="tab on" onclick="showShop('eu')" aria-label="EU Ireland EUR">EU / Ireland (EUR)</button>
+      <button class="tab" onclick="showShop('in')" aria-label="India INR">India (INR)</button>
     </div>
 
     <!-- EU TAB -->
@@ -455,13 +455,15 @@ mono{font-family:'JetBrains Mono',monospace}
       <div class="parts">
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Intel D3-S4510 240GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹2–3K ea</span></div>
-          <div class="part-dets">Intel D3-S4510 (SSDSC2KB240G8) · 240GB · 7mm · Used enterprise from eBay.in or local market. Must verify 7mm thickness. Total: <strong>~₹6–8K</strong></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Boot: Intel D3-S4510 240GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹2.5–4K ea</span></div>
+          <div class="part-dets">Intel D3-S4510 (SSDSC2KB240G8) · 240GB · 7mm · Used enterprise. Import from eBay.de/uk (cheaper) or buy from IndiaMart/local market. Must verify 7mm thickness. Total: <strong>~₹7.5–12K</strong>
+            <br><strong>Note:</strong> eBay.de/uk saves ₹3–6K vs India domestic prices. Shipping ~₹800–1500 per drive.
         </div>
 
         <div class="part">
-          <div class="part-head"><span class="part-name">Talos K8s Cluster — Data: Intel D3-S4510 960GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹3–5K ea</span></div>
-          <div class="part-dets">Intel D3-S4510 (SSDSC2KB960G8) · 960GB · 7mm · Used enterprise from eBay.in or local market. Must verify 7mm thickness. Total: <strong>~₹9–16K</strong></div>
+          <div class="part-head"><span class="part-name">Talos K8s Cluster — Data: Intel D3-S4510 960GB 2.5" SATA SSD (×3)</span><span class="part-price">~₹4–7K ea</span></div>
+          <div class="part-dets">Intel D3-S4510 (SSDSC2KB960G8) · 960GB · 7mm · Used enterprise. Import from eBay.de/uk (cheaper) or buy from IndiaMart/local market. Must verify 7mm thickness. Total: <strong>~₹13–22K</strong>
+            <br><strong>Note:</strong> Buying from eBay.de/uk saves ₹5–10K vs India domestic prices. Shipping ~₹800–1500 per drive.
         </div>
 
         <div class="part">
@@ -550,14 +552,14 @@ mono{font-family:'JetBrains Mono',monospace}
           <thead><tr><th>Component</th><th>Talos Cluster (3×)</th><th>3rd Dell</th><th>HP NAS</th><th>Network</th><th>Total</th></tr></thead>
           <tbody>
             <tr><td class="rl">Boot: D3-S4510 240GB SATA SSD</td><td>~₹6–8K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–8K</strong></td></tr>
-            <tr><td class="rl">Data: D3-S4510 960GB SATA SSD</td><td>~₹9–16K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹9–16K</strong></td></tr>
+            <tr><td class="rl">Data: D3-S4510 960GB SATA SSD</td><td>~₹13–22K</td><td>—</td><td>—</td><td>—</td><td class="mono"><strong>~₹13–22K</strong></td></tr>
             <tr><td class="rl">Boot: Crucial P3 500GB NVMe</td><td>—</td><td>~₹4–5K</td><td>—</td><td>—</td><td class="mono"><strong>~₹4–5K</strong></td></tr>
             <tr><td class="rl">3rd Dell: Backup HDD 4TB</td><td>—</td><td>~₹6–8K</td><td>—</td><td>—</td><td class="mono"><strong>~₹6–8K</strong></td></tr>
             <tr><td class="rl">NAS: 4TB 3.5" HDD ×2 (RAID 1)</td><td>—</td><td>—</td><td>~₹15–25K</td><td>—</td><td class="mono"><strong>~₹15–25K</strong></td></tr>
             <tr><td class="rl">HP RAM 32 GB (DDR4-3200 UDIMM)</td><td>—</td><td>—</td><td>~₹7–9K</td><td>—</td><td class="mono"><strong>~₹7–9K</strong></td></tr>
             <tr><td class="rl">Caddies + brackets + splitter</td><td>~₹1.4–2.4K</td><td>~₹50–150</td><td>—</td><td>—</td><td class="mono"><strong>~₹1.5–2.5K</strong></td></tr>
             <tr><td class="rl">Switch + LAN + Power (×6)</td><td colspan="3">—</td><td>~₹2.4–3.8K</td><td class="mono"><strong>~₹2.4–3.8K</strong></td></tr>
-            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹57–85K</td></tr>
+            <tr class="total"><td>Grand total</td><td></td><td></td><td></td><td></td><td>~₹67–100K</td></tr>
           </tbody>
         </table>
       </div>
@@ -1004,7 +1006,7 @@ mono{font-family:'JetBrains Mono',monospace}
 
 <div class="footer">
   Prices from Dec 2026 — confirm at checkout before buying · All 5 machines verified compatible<br>
-  Talos K8s cluster: 1× Lenovo + 2× Dell · 3rd Dell: Proxmox backup · HP: NAS (2× 4TB RAID 1) · <a href="#" onclick="showPage('drives',this)">Drive Guide</a>
+  Talos K8s cluster: 1× Lenovo + 2× Dell · 3rd Dell: Proxmox backup · HP: NAS (2× 4TB RAID 1) · <a href="#drives" onclick="showPage('drives',this)">Drive Guide</a>
 </div>
 
 <script>
@@ -1013,6 +1015,7 @@ function showPage(id, el){
   document.querySelectorAll('.top .nav a').forEach(a=>a.classList.remove('active'));
   document.getElementById(id).classList.add('on');
   if(el) el.classList.add('active');
+  history.replaceState(null, '', '#' + id);
   window.scrollTo({top:0,behavior:'smooth'});
   return false;
 }
@@ -1021,13 +1024,57 @@ function showShop(id){
   document.querySelectorAll('#shop-tabs .tab').forEach(b=>b.classList.remove('on'));
   document.getElementById('shop-'+id).classList.add('on');
   event.target.classList.add('on');
+  history.replaceState(null, '', '#shop/' + id);
 }
 function showCost(id){
   document.querySelectorAll('#cost-eu,#cost-in').forEach(e=>e.classList.remove('on'));
   document.querySelectorAll('#cost-tabs .tab').forEach(b=>b.classList.remove('on'));
   document.getElementById('cost-'+id).classList.add('on');
   event.target.classList.add('on');
+  history.replaceState(null, '', '#cost/' + id);
 }
+
+// Resolve hash on load: #shop/eu, #shop/in, #cost/eu, #cost/in, #drives, #arch, #hp, #sources
+(function(){
+  var hash = location.hash.slice(1);
+  if(!hash) return;
+
+  // #shop/eu or #shop/in — open shop page + correct currency tab
+  var shopMatch = hash.match(/^shop\/(eu|in)$/);
+  if(shopMatch){
+    showPage('shop', document.querySelector('.top .nav a[href="#shop"]'));
+    document.querySelectorAll('#shop-eu,#shop-in').forEach(e=>e.classList.remove('on'));
+    document.querySelectorAll('#shop-tabs .tab').forEach(b=>b.classList.remove('on'));
+    document.getElementById('shop-'+shopMatch[1]).classList.add('on');
+    document.querySelectorAll('#shop-tabs .tab').forEach(b=>{
+      if((shopMatch[1]==='eu' && b.textContent.includes('EUR')) || (shopMatch[1]==='in' && b.textContent.includes('INR')))
+        b.classList.add('on');
+    });
+    return;
+  }
+
+  // #cost/eu or #cost/in — open shop page + correct cost tab (shop tab stays on EU)
+  var costMatch = hash.match(/^cost\/(eu|in)$/);
+  if(costMatch){
+    showPage('shop', document.querySelector('.top .nav a[href="#shop"]'));
+    // Cost section scrolls into view
+    document.querySelector('#cost-tabs').scrollIntoView({behavior:'smooth', block:'center'});
+    document.querySelectorAll('#cost-eu,#cost-in').forEach(e=>e.classList.remove('on'));
+    document.querySelectorAll('#cost-tabs .tab').forEach(b=>b.classList.remove('on'));
+    document.getElementById('cost-'+costMatch[1]).classList.add('on');
+    document.querySelectorAll('#cost-tabs .tab').forEach(b=>{
+      if((costMatch[1]==='eu' && b.textContent.includes('EUR')) || (costMatch[1]==='in' && b.textContent.includes('INR')))
+        b.classList.add('on');
+    });
+    return;
+  }
+
+  // Plain page hash: #specs, #shop, #drives, #arch, #hp, #sources
+  var link = document.querySelector('.top .nav a[href="#'+hash+'"]');
+  if(link){
+    showPage(hash, link);
+  }
+})();
 </script>
 </body>
 </html>
